@@ -3,183 +3,166 @@
 <!-- FICHEIRO GERADO: editar _fonte_marcadores/_03_marcadores_modelo.qmd e correr python3 _fonte_marcadores/linhas.py -->
 
 
-## Doces para dividir {auto-animate=true}
-
-O **Teodoro**, a **Vanessa** e o **Rudy** ganharam 9 doces num concurso. Os doces estão em fila, por esta ordem:
-
-```{=html}
-<div class="linha"><div class="it " data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
-```
+## Um frasco de doces {auto-animate=true}
 
 ::: {.columns}
-::: {.column width="55%"}
+::: {.column width="58%"}
+A **Alice**, a **Bianca**, a **Carla** e a **Diana** vão dividir entre si este frasco com **20 doces**: chocolates, chupa-chupas e rebuçados.
+
 ::: {.fragment}
-| Valor de cada doce | 🍫 | 🍬 | 🍭 |
-|:-------------------|:--:|:--:|:--:|
-| Teodoro            | 1 €    | 1 €    | 1 €    |
-| Vanessa            | 0 €    | 2 €    | 0 €    |
-| Rudy               | 1,50 € | 0,75 € | 0,75 € |
+- Os doces **não se partem**.
+- **Não há dinheiro** para acertar contas.
+- Cada uma tem os **seus gostos**: o que é ótimo para uma pode não valer nada para outra.
 :::
+
+[Como dividir os doces de forma justa?]{.pergunta .fragment}
 :::
-::: {.column width="45%"}
-[Não há dinheiro para acertar contas e os doces são muitos e pequenos. Como dividir?]{.pergunta .fragment}
+::: {.column width="42%"}
+```{=html}
+<img src="img/doces/frasco.jpg" alt="Frasco com 20 doces" style="height:520px; margin-top:20px">
+```
 :::
 :::
 
 ::: notes
-Adaptado da ficha «Partilha equilibrada – caso discreto» (Snickers, Crunch e Skittles). A Vanessa só gosta de 🍬.
+Exemplo da apresentação «Método dos Marcadores» (imagens de Tannenbaum, *Excursions in Modern Mathematics*).
 :::
 
-## Qual é a parte justa de cada um? {auto-animate=true}
+## Preliminares: os doces em fila {auto-animate=true}
 
 ```{=html}
-<div class="linha"><div class="it " data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+<div class="linha compacta fotos"><div class="it " data-id="cit1"><span class="e"><img src="img/doces/d01.png" alt="doce 1"></span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="cit2"><span class="e"><img src="img/doces/d02.png" alt="doce 2"></span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="cit3"><span class="e"><img src="img/doces/d03.png" alt="doce 3"></span><span class="n">3</span></div><div class="gap"></div><div class="it " data-id="cit4"><span class="e"><img src="img/doces/d04.png" alt="doce 4"></span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="cit5"><span class="e"><img src="img/doces/d05.png" alt="doce 5"></span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="cit6"><span class="e"><img src="img/doces/d06.png" alt="doce 6"></span><span class="n">6</span></div><div class="gap"></div><div class="it " data-id="cit7"><span class="e"><img src="img/doces/d07.png" alt="doce 7"></span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="cit8"><span class="e"><img src="img/doces/d08.png" alt="doce 8"></span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="cit9"><span class="e"><img src="img/doces/d09.png" alt="doce 9"></span><span class="n">9</span></div><div class="gap"></div><div class="it " data-id="cit10"><span class="e"><img src="img/doces/d10.png" alt="doce 10"></span><span class="n">10</span></div><div class="gap"></div><div class="it " data-id="cit11"><span class="e"><img src="img/doces/d11.png" alt="doce 11"></span><span class="n">11</span></div><div class="gap"></div><div class="it " data-id="cit12"><span class="e"><img src="img/doces/d12.png" alt="doce 12"></span><span class="n">12</span></div><div class="gap"></div><div class="it " data-id="cit13"><span class="e"><img src="img/doces/d13.png" alt="doce 13"></span><span class="n">13</span></div><div class="gap"></div><div class="it " data-id="cit14"><span class="e"><img src="img/doces/d14.png" alt="doce 14"></span><span class="n">14</span></div><div class="gap"></div><div class="it " data-id="cit15"><span class="e"><img src="img/doces/d15.png" alt="doce 15"></span><span class="n">15</span></div><div class="gap"></div><div class="it " data-id="cit16"><span class="e"><img src="img/doces/d16.png" alt="doce 16"></span><span class="n">16</span></div><div class="gap"></div><div class="it " data-id="cit17"><span class="e"><img src="img/doces/d17.png" alt="doce 17"></span><span class="n">17</span></div><div class="gap"></div><div class="it " data-id="cit18"><span class="e"><img src="img/doces/d18.png" alt="doce 18"></span><span class="n">18</span></div><div class="gap"></div><div class="it " data-id="cit19"><span class="e"><img src="img/doces/d19.png" alt="doce 19"></span><span class="n">19</span></div><div class="gap"></div><div class="it " data-id="cit20"><span class="e"><img src="img/doces/d20.png" alt="doce 20"></span><span class="n">20</span></div></div>
 ```
 
 ::: {.columns}
-::: {.column width="58%"}
+::: {.column width="50%"}
 ```{=html}
-<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="atual" data-id="r-Teodoro"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Vanessa"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Rudy"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="futuro" data-id="r-Alice"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Alice</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-Bianca"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Bianca</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-Carla"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Carla</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-Diana"><td class="colpasso"></td><td class="rot"><span class="q p4"></span> Diana</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">&nbsp;</td></tr></table></div>
 ```
 :::
-::: {.column width="42%" .texto-passo}
-Cada um soma o valor que dá aos 9 doces e divide por 3:
-
-- Teodoro: $9 : 3 = 3$ €
-- Vanessa: $6 : 3 = 2$ €
-- Rudy: $9 : 3 = 3$ €
+::: {.column width="50%" .texto-passo}
+Os doces são colocados **ao acaso** numa fila. A ordem **não se altera** até ao fim.
 
 ::: {.destaque .fragment}
-Cada um **corta** a fila em **3 segmentos** que, para si, valem o mesmo: coloca **2 marcas**.
+Cada uma vai **cortar** a fila em **4 segmentos** que, **para si**, valem o mesmo: coloca **3 marcas**.
 :::
 :::
 :::
 
-## As marcas do Teodoro {auto-animate=true}
+## Passo 1 · Licitação: as marcas {auto-animate=true}
 
 ```{=html}
-<div class="linha"><div class="it " data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT1">T<sub>1</sub></span></div><div class="barra" data-id="ib3"></div></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT2">T<sub>2</sub></span></div><div class="barra" data-id="ib6"></div></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+<div class="linha compacta fotos"><div class="it " data-id="cit1"><span class="e"><img src="img/doces/d01.png" alt="doce 1"></span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="cit2"><span class="e"><img src="img/doces/d02.png" alt="doce 2"></span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="cit3"><span class="e"><img src="img/doces/d03.png" alt="doce 3"></span><span class="n">3</span></div><div class="gap"></div><div class="it " data-id="cit4"><span class="e"><img src="img/doces/d04.png" alt="doce 4"></span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="cmkB1">B<sub>1</sub></span></div><div class="barra" data-id="cb4"></div></div><div class="it " data-id="cit5"><span class="e"><img src="img/doces/d05.png" alt="doce 5"></span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="cmkA1">A<sub>1</sub></span><span class="mk p4" data-id="cmkD1">D<sub>1</sub></span></div><div class="barra" data-id="cb5"></div></div><div class="it " data-id="cit6"><span class="e"><img src="img/doces/d06.png" alt="doce 6"></span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="cmkC1">C<sub>1</sub></span></div><div class="barra" data-id="cb6"></div></div><div class="it " data-id="cit7"><span class="e"><img src="img/doces/d07.png" alt="doce 7"></span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="cit8"><span class="e"><img src="img/doces/d08.png" alt="doce 8"></span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="cmkB2">B<sub>2</sub></span></div><div class="barra" data-id="cb8"></div></div><div class="it " data-id="cit9"><span class="e"><img src="img/doces/d09.png" alt="doce 9"></span><span class="n">9</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="cmkC2">C<sub>2</sub></span></div><div class="barra" data-id="cb9"></div></div><div class="it " data-id="cit10"><span class="e"><img src="img/doces/d10.png" alt="doce 10"></span><span class="n">10</span></div><div class="gap"><div class="barras"><span class="mk p4" data-id="cmkD2">D<sub>2</sub></span></div><div class="barra" data-id="cb10"></div></div><div class="it " data-id="cit11"><span class="e"><img src="img/doces/d11.png" alt="doce 11"></span><span class="n">11</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="cmkA2">A<sub>2</sub></span></div><div class="barra" data-id="cb11"></div></div><div class="it " data-id="cit12"><span class="e"><img src="img/doces/d12.png" alt="doce 12"></span><span class="n">12</span></div><div class="gap"></div><div class="it " data-id="cit13"><span class="e"><img src="img/doces/d13.png" alt="doce 13"></span><span class="n">13</span></div><div class="gap"></div><div class="it " data-id="cit14"><span class="e"><img src="img/doces/d14.png" alt="doce 14"></span><span class="n">14</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="cmkC3">C<sub>3</sub></span></div><div class="barra" data-id="cb14"></div></div><div class="it " data-id="cit15"><span class="e"><img src="img/doces/d15.png" alt="doce 15"></span><span class="n">15</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="cmkB3">B<sub>3</sub></span></div><div class="barra" data-id="cb15"></div></div><div class="it " data-id="cit16"><span class="e"><img src="img/doces/d16.png" alt="doce 16"></span><span class="n">16</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="cmkA3">A<sub>3</sub></span><span class="mk p4" data-id="cmkD3">D<sub>3</sub></span></div><div class="barra" data-id="cb16"></div></div><div class="it " data-id="cit17"><span class="e"><img src="img/doces/d17.png" alt="doce 17"></span><span class="n">17</span></div><div class="gap"></div><div class="it " data-id="cit18"><span class="e"><img src="img/doces/d18.png" alt="doce 18"></span><span class="n">18</span></div><div class="gap"></div><div class="it " data-id="cit19"><span class="e"><img src="img/doces/d19.png" alt="doce 19"></span><span class="n">19</span></div><div class="gap"></div><div class="it " data-id="cit20"><span class="e"><img src="img/doces/d20.png" alt="doce 20"></span><span class="n">20</span></div></div>
 ```
 
 ::: {.columns}
-::: {.column width="58%"}
+::: {.column width="50%"}
 ```{=html}
-<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="atual" data-id="r-Teodoro"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Vanessa"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Rudy"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="feito" data-id="r-Alice"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Alice</td><td>5, 11, 16</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Bianca"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Bianca</td><td>4, 8, 15</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Carla"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Carla</td><td>6, 9, 14</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Diana"><td class="colpasso"></td><td class="rot"><span class="q p4"></span> Diana</td><td>5, 10, 16</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">&nbsp;</td></tr></table></div>
 ```
 :::
-::: {.column width="42%" .texto-passo}
-🍫🍫🍫 · 🍬🍬🍬 · 🍭🍭🍭 → **3 €** cada segmento.
+::: {.column width="50%" .texto-passo}
+Cada uma coloca as suas 3 marcas **em segredo**, de acordo com os seus gostos. Só depois são reveladas.
 
-As marcas são colocadas **em segredo** e só são reveladas no fim.
-:::
-:::
-
-## As marcas da Vanessa {auto-animate=true}
-
-```{=html}
-<div class="linha"><div class="it " data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT1">T<sub>1</sub></span></div><div class="barra" data-id="ib3"></div></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="imkV1">V<sub>1</sub></span></div><div class="barra" data-id="ib4"></div></div><div class="it " data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="imkV2">V<sub>2</sub></span></div><div class="barra" data-id="ib5"></div></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT2">T<sub>2</sub></span></div><div class="barra" data-id="ib6"></div></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
-```
-
-::: {.columns}
-::: {.column width="58%"}
-```{=html}
-<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Teodoro"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Vanessa"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>4, 5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Rudy"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
-```
-:::
-::: {.column width="42%" .texto-passo}
-A Vanessa só gosta de 🍬: cada segmento tem **um** 🍬 (**2 €**): 1–4 · 5 · 6–9.
-:::
-:::
-
-## As marcas do Rudy {auto-animate=true}
-
-```{=html}
-<div class="linha"><div class="it " data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="imkR1">R<sub>1</sub></span></div><div class="barra" data-id="ib2"></div></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT1">T<sub>1</sub></span></div><div class="barra" data-id="ib3"></div></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="imkV1">V<sub>1</sub></span></div><div class="barra" data-id="ib4"></div></div><div class="it " data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="imkV2">V<sub>2</sub></span><span class="mk p3" data-id="imkR2">R<sub>2</sub></span></div><div class="barra" data-id="ib5"></div></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT2">T<sub>2</sub></span></div><div class="barra" data-id="ib6"></div></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
-```
-
-::: {.columns}
-::: {.column width="58%"}
-```{=html}
-<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Teodoro"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Vanessa"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>4, 5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Rudy"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>2, 5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
-```
-:::
-::: {.column width="42%" .texto-passo}
-🍫🍫 · 🍫🍬🍬 · 🍬🍭🍭🍭 → **3 €** cada segmento.
+Por exemplo, para a **Bianca** ($B_1$, $B_2$, $B_3$), os segmentos 1–4, 5–8, 9–15 e 16–20 valem o mesmo: cada um vale ¼ do frasco.
 
 [E agora? Quem fica com quê?]{.pergunta .fragment}
 :::
 :::
 
-## 1.º: a primeira marca mais à esquerda {auto-animate=true}
+## Passo 2 · A primeira 1.ª marca {auto-animate=true}
 
 ```{=html}
-<div class="linha"><div class="it p3" data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it p3" data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT1">T<sub>1</sub></span></div><div class="barra" data-id="ib3"></div></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="imkV1">V<sub>1</sub></span></div><div class="barra" data-id="ib4"></div></div><div class="it " data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="imkV2">V<sub>2</sub></span></div><div class="barra" data-id="ib5"></div></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT2">T<sub>2</sub></span></div><div class="barra" data-id="ib6"></div></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+<div class="linha compacta fotos"><div class="it p2" data-id="cit1"><span class="e"><img src="img/doces/d01.png" alt="doce 1"></span><span class="n">1</span></div><div class="gap"></div><div class="it p2" data-id="cit2"><span class="e"><img src="img/doces/d02.png" alt="doce 2"></span><span class="n">2</span></div><div class="gap"></div><div class="it p2" data-id="cit3"><span class="e"><img src="img/doces/d03.png" alt="doce 3"></span><span class="n">3</span></div><div class="gap"></div><div class="it p2" data-id="cit4"><span class="e"><img src="img/doces/d04.png" alt="doce 4"></span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="cit5"><span class="e"><img src="img/doces/d05.png" alt="doce 5"></span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="cmkA1">A<sub>1</sub></span><span class="mk p4" data-id="cmkD1">D<sub>1</sub></span></div><div class="barra" data-id="cb5"></div></div><div class="it " data-id="cit6"><span class="e"><img src="img/doces/d06.png" alt="doce 6"></span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="cmkC1">C<sub>1</sub></span></div><div class="barra" data-id="cb6"></div></div><div class="it " data-id="cit7"><span class="e"><img src="img/doces/d07.png" alt="doce 7"></span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="cit8"><span class="e"><img src="img/doces/d08.png" alt="doce 8"></span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="cit9"><span class="e"><img src="img/doces/d09.png" alt="doce 9"></span><span class="n">9</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="cmkC2">C<sub>2</sub></span></div><div class="barra" data-id="cb9"></div></div><div class="it " data-id="cit10"><span class="e"><img src="img/doces/d10.png" alt="doce 10"></span><span class="n">10</span></div><div class="gap"><div class="barras"><span class="mk p4" data-id="cmkD2">D<sub>2</sub></span></div><div class="barra" data-id="cb10"></div></div><div class="it " data-id="cit11"><span class="e"><img src="img/doces/d11.png" alt="doce 11"></span><span class="n">11</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="cmkA2">A<sub>2</sub></span></div><div class="barra" data-id="cb11"></div></div><div class="it " data-id="cit12"><span class="e"><img src="img/doces/d12.png" alt="doce 12"></span><span class="n">12</span></div><div class="gap"></div><div class="it " data-id="cit13"><span class="e"><img src="img/doces/d13.png" alt="doce 13"></span><span class="n">13</span></div><div class="gap"></div><div class="it " data-id="cit14"><span class="e"><img src="img/doces/d14.png" alt="doce 14"></span><span class="n">14</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="cmkC3">C<sub>3</sub></span></div><div class="barra" data-id="cb14"></div></div><div class="it " data-id="cit15"><span class="e"><img src="img/doces/d15.png" alt="doce 15"></span><span class="n">15</span></div><div class="gap"></div><div class="it " data-id="cit16"><span class="e"><img src="img/doces/d16.png" alt="doce 16"></span><span class="n">16</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="cmkA3">A<sub>3</sub></span><span class="mk p4" data-id="cmkD3">D<sub>3</sub></span></div><div class="barra" data-id="cb16"></div></div><div class="it " data-id="cit17"><span class="e"><img src="img/doces/d17.png" alt="doce 17"></span><span class="n">17</span></div><div class="gap"></div><div class="it " data-id="cit18"><span class="e"><img src="img/doces/d18.png" alt="doce 18"></span><span class="n">18</span></div><div class="gap"></div><div class="it " data-id="cit19"><span class="e"><img src="img/doces/d19.png" alt="doce 19"></span><span class="n">19</span></div><div class="gap"></div><div class="it " data-id="cit20"><span class="e"><img src="img/doces/d20.png" alt="doce 20"></span><span class="n">20</span></div></div>
 ```
 
 ::: {.columns}
-::: {.column width="58%"}
+::: {.column width="50%"}
 ```{=html}
-<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Teodoro"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Vanessa"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>4, 5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Rudy"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>2, 5</td><td>1–2 🍫🍫</td><td><span class="pos">3 ✔</span></td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="feito" data-id="r-Alice"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Alice</td><td>5, 11, 16</td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Bianca"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p2"></span> Bianca</td><td>4, 8, 15</td><td>1–4</td></tr><tr class="feito" data-id="r-Carla"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Carla</td><td>6, 9, 14</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Diana"><td class="colpasso"></td><td class="rot"><span class="q p4"></span> Diana</td><td>5, 10, 16</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">&nbsp;</td></tr></table></div>
 ```
 :::
-::: {.column width="42%" .texto-passo}
-Percorre-se a fila da esquerda para a direita. A **primeira das 1.ªs marcas** é a do **Rudy** ($R_1$): fica com o seu 1.º segmento (🍫🍫) e **sai do jogo**.
+::: {.column width="50%" .texto-passo}
+Percorre-se a fila da esquerda para a direita até encontrar a **primeira 1.ª marca**: é $B_1$, depois do doce 4.
+
+A **Bianca** fica com o seu 1.º segmento (doces **1–4**) e **sai do jogo**: as outras marcas dela são retiradas.
 :::
 :::
 
-## 2.º: a segunda marca mais à esquerda {auto-animate=true}
-
-```{=html}
-<div class="linha"><div class="it p3" data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it p3" data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT1">T<sub>1</sub></span></div><div class="barra" data-id="ib3"></div></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"></div><div class="it p2" data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT2">T<sub>2</sub></span></div><div class="barra" data-id="ib6"></div></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
-```
-
-::: {.columns}
-::: {.column width="58%"}
-```{=html}
-<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Teodoro"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Vanessa"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>4, 5</td><td>5 🍬</td><td><span class="pos">2 ✔</span></td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Rudy"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>2, 5</td><td>1–2 🍫🍫</td><td><span class="pos">3 ✔</span></td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
-```
-:::
-::: {.column width="42%" .texto-passo}
-Entre os que restam, $V_2$ (depois do 5) vem antes de $T_2$ (depois do 6): a **Vanessa** fica com o seu 2.º segmento, o doce 5 (🍬).
-:::
-:::
-
-## 3.º: o último fica com o último segmento {auto-animate=true}
+## Passo 2 · A primeira 2.ª marca {auto-animate=true}
 
 ```{=html}
-<div class="linha"><div class="it p3" data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it p3" data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it sobra" data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"></div><div class="it sobra" data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"></div><div class="it p2" data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"></div><div class="it sobra" data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"></div><div class="it p1" data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it p1" data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it p1" data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+<div class="linha compacta fotos"><div class="it p2" data-id="cit1"><span class="e"><img src="img/doces/d01.png" alt="doce 1"></span><span class="n">1</span></div><div class="gap"></div><div class="it p2" data-id="cit2"><span class="e"><img src="img/doces/d02.png" alt="doce 2"></span><span class="n">2</span></div><div class="gap"></div><div class="it p2" data-id="cit3"><span class="e"><img src="img/doces/d03.png" alt="doce 3"></span><span class="n">3</span></div><div class="gap"></div><div class="it p2" data-id="cit4"><span class="e"><img src="img/doces/d04.png" alt="doce 4"></span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="cit5"><span class="e"><img src="img/doces/d05.png" alt="doce 5"></span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="cmkA1">A<sub>1</sub></span><span class="mk p4" data-id="cmkD1">D<sub>1</sub></span></div><div class="barra" data-id="cb5"></div></div><div class="it " data-id="cit6"><span class="e"><img src="img/doces/d06.png" alt="doce 6"></span><span class="n">6</span></div><div class="gap"></div><div class="it p3" data-id="cit7"><span class="e"><img src="img/doces/d07.png" alt="doce 7"></span><span class="n">7</span></div><div class="gap"></div><div class="it p3" data-id="cit8"><span class="e"><img src="img/doces/d08.png" alt="doce 8"></span><span class="n">8</span></div><div class="gap"></div><div class="it p3" data-id="cit9"><span class="e"><img src="img/doces/d09.png" alt="doce 9"></span><span class="n">9</span></div><div class="gap"></div><div class="it " data-id="cit10"><span class="e"><img src="img/doces/d10.png" alt="doce 10"></span><span class="n">10</span></div><div class="gap"><div class="barras"><span class="mk p4" data-id="cmkD2">D<sub>2</sub></span></div><div class="barra" data-id="cb10"></div></div><div class="it " data-id="cit11"><span class="e"><img src="img/doces/d11.png" alt="doce 11"></span><span class="n">11</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="cmkA2">A<sub>2</sub></span></div><div class="barra" data-id="cb11"></div></div><div class="it " data-id="cit12"><span class="e"><img src="img/doces/d12.png" alt="doce 12"></span><span class="n">12</span></div><div class="gap"></div><div class="it " data-id="cit13"><span class="e"><img src="img/doces/d13.png" alt="doce 13"></span><span class="n">13</span></div><div class="gap"></div><div class="it " data-id="cit14"><span class="e"><img src="img/doces/d14.png" alt="doce 14"></span><span class="n">14</span></div><div class="gap"></div><div class="it " data-id="cit15"><span class="e"><img src="img/doces/d15.png" alt="doce 15"></span><span class="n">15</span></div><div class="gap"></div><div class="it " data-id="cit16"><span class="e"><img src="img/doces/d16.png" alt="doce 16"></span><span class="n">16</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="cmkA3">A<sub>3</sub></span><span class="mk p4" data-id="cmkD3">D<sub>3</sub></span></div><div class="barra" data-id="cb16"></div></div><div class="it " data-id="cit17"><span class="e"><img src="img/doces/d17.png" alt="doce 17"></span><span class="n">17</span></div><div class="gap"></div><div class="it " data-id="cit18"><span class="e"><img src="img/doces/d18.png" alt="doce 18"></span><span class="n">18</span></div><div class="gap"></div><div class="it " data-id="cit19"><span class="e"><img src="img/doces/d19.png" alt="doce 19"></span><span class="n">19</span></div><div class="gap"></div><div class="it " data-id="cit20"><span class="e"><img src="img/doces/d20.png" alt="doce 20"></span><span class="n">20</span></div></div>
 ```
 
 ::: {.columns}
-::: {.column width="58%"}
+::: {.column width="50%"}
 ```{=html}
-<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="atual" data-id="r-Teodoro"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>7–9 🍭🍭🍭</td><td><span class="pos">3 ✔</span></td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Vanessa"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>4, 5</td><td>5 🍬</td><td><span class="pos">2 ✔</span></td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Rudy"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>2, 5</td><td>1–2 🍫🍫</td><td><span class="pos">3 ✔</span></td><td>&nbsp;</td></tr><tr class="atual" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">3🍫, 4🍬, 6🍬</td></tr></table></div>
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="feito" data-id="r-Alice"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Alice</td><td>5, 11, 16</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Bianca"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p2"></span> Bianca</td><td>4, 8, 15</td><td>1–4</td></tr><tr class="atual" data-id="r-Carla"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p3"></span> Carla</td><td>6, 9, 14</td><td>7–9</td></tr><tr class="feito" data-id="r-Diana"><td class="colpasso"></td><td class="rot"><span class="q p4"></span> Diana</td><td>5, 10, 16</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">&nbsp;</td></tr></table></div>
 ```
 :::
-::: {.column width="42%" .texto-passo}
-O **Teodoro** fica com 🍭🍭🍭 (da sua última marca até ao fim).
+::: {.column width="50%" .texto-passo}
+Continua-se a percorrer a fila até à **primeira 2.ª marca**: é $C_2$ (depois do 9), antes de $D_2$ (10) e de $A_2$ (11).
 
-Os doces **3, 4 e 6** sobram: são o **excedente**.
+A **Carla** fica com o seu 2.º segmento, de $C_1$ a $C_2$: doces **7–9**. Sai do jogo.
 :::
 :::
 
-## O excedente {auto-animate=true}
+## Passo 2 · A primeira 3.ª marca {auto-animate=true}
 
 ```{=html}
-<div class="linha"><div class="it p3" data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it p3" data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it p3" data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"></div><div class="it p2" data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"></div><div class="it p2" data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"></div><div class="it p1" data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"></div><div class="it p1" data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it p1" data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it p1" data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+<div class="linha compacta fotos"><div class="it p2" data-id="cit1"><span class="e"><img src="img/doces/d01.png" alt="doce 1"></span><span class="n">1</span></div><div class="gap"></div><div class="it p2" data-id="cit2"><span class="e"><img src="img/doces/d02.png" alt="doce 2"></span><span class="n">2</span></div><div class="gap"></div><div class="it p2" data-id="cit3"><span class="e"><img src="img/doces/d03.png" alt="doce 3"></span><span class="n">3</span></div><div class="gap"></div><div class="it p2" data-id="cit4"><span class="e"><img src="img/doces/d04.png" alt="doce 4"></span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="cit5"><span class="e"><img src="img/doces/d05.png" alt="doce 5"></span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p4" data-id="cmkD1">D<sub>1</sub></span></div><div class="barra" data-id="cb5"></div></div><div class="it " data-id="cit6"><span class="e"><img src="img/doces/d06.png" alt="doce 6"></span><span class="n">6</span></div><div class="gap"></div><div class="it p3" data-id="cit7"><span class="e"><img src="img/doces/d07.png" alt="doce 7"></span><span class="n">7</span></div><div class="gap"></div><div class="it p3" data-id="cit8"><span class="e"><img src="img/doces/d08.png" alt="doce 8"></span><span class="n">8</span></div><div class="gap"></div><div class="it p3" data-id="cit9"><span class="e"><img src="img/doces/d09.png" alt="doce 9"></span><span class="n">9</span></div><div class="gap"></div><div class="it " data-id="cit10"><span class="e"><img src="img/doces/d10.png" alt="doce 10"></span><span class="n">10</span></div><div class="gap"><div class="barras"><span class="mk p4" data-id="cmkD2">D<sub>2</sub></span></div><div class="barra" data-id="cb10"></div></div><div class="it " data-id="cit11"><span class="e"><img src="img/doces/d11.png" alt="doce 11"></span><span class="n">11</span></div><div class="gap"></div><div class="it p1" data-id="cit12"><span class="e"><img src="img/doces/d12.png" alt="doce 12"></span><span class="n">12</span></div><div class="gap"></div><div class="it p1" data-id="cit13"><span class="e"><img src="img/doces/d13.png" alt="doce 13"></span><span class="n">13</span></div><div class="gap"></div><div class="it p1" data-id="cit14"><span class="e"><img src="img/doces/d14.png" alt="doce 14"></span><span class="n">14</span></div><div class="gap"></div><div class="it p1" data-id="cit15"><span class="e"><img src="img/doces/d15.png" alt="doce 15"></span><span class="n">15</span></div><div class="gap"></div><div class="it p1" data-id="cit16"><span class="e"><img src="img/doces/d16.png" alt="doce 16"></span><span class="n">16</span></div><div class="gap"><div class="barras"><span class="mk p4" data-id="cmkD3">D<sub>3</sub></span></div><div class="barra" data-id="cb16"></div></div><div class="it " data-id="cit17"><span class="e"><img src="img/doces/d17.png" alt="doce 17"></span><span class="n">17</span></div><div class="gap"></div><div class="it " data-id="cit18"><span class="e"><img src="img/doces/d18.png" alt="doce 18"></span><span class="n">18</span></div><div class="gap"></div><div class="it " data-id="cit19"><span class="e"><img src="img/doces/d19.png" alt="doce 19"></span><span class="n">19</span></div><div class="gap"></div><div class="it " data-id="cit20"><span class="e"><img src="img/doces/d20.png" alt="doce 20"></span><span class="n">20</span></div></div>
 ```
 
 ::: {.columns}
-::: {.column width="58%"}
+::: {.column width="50%"}
 ```{=html}
-<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Teodoro"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>7–9 🍭🍭🍭</td><td><span class="pos">3 ✔</span></td><td><b>4</b></td></tr><tr class="feito" data-id="r-Vanessa"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>4, 5</td><td>5 🍬</td><td><span class="pos">2 ✔</span></td><td><b>4</b></td></tr><tr class="feito" data-id="r-Rudy"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>2, 5</td><td>1–2 🍫🍫</td><td><span class="pos">3 ✔</span></td><td><b>4,50</b></td></tr><tr class="feito" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">3🍫, 4🍬, 6🍬 → Vanessa: 4🍬; Rudy: 3🍫; Teodoro: 6🍬</td></tr></table></div>
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="atual" data-id="r-Alice"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p1"></span> Alice</td><td>5, 11, 16</td><td>12–16</td></tr><tr class="feito" data-id="r-Bianca"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p2"></span> Bianca</td><td>4, 8, 15</td><td>1–4</td></tr><tr class="feito" data-id="r-Carla"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p3"></span> Carla</td><td>6, 9, 14</td><td>7–9</td></tr><tr class="feito" data-id="r-Diana"><td class="colpasso"></td><td class="rot"><span class="q p4"></span> Diana</td><td>5, 10, 16</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">&nbsp;</td></tr></table></div>
 ```
 :::
-::: {.column width="42%" .texto-passo}
-Sorteia-se a ordem de escolha: **Vanessa, Rudy, Teodoro**. A Vanessa escolhe um 🍬, o Rudy o 🍫 e o Teodoro o 🍬 que resta.
+::: {.column width="50%" .texto-passo}
+$A_3$ e $D_3$ estão **no mesmo sítio** (depois do 16): decide-se por **sorteio**, que calhou à Alice.
+
+A **Alice** fica com o seu 3.º segmento, de $A_2$ a $A_3$: doces **12–16**.
+:::
+:::
+
+## Passo 2 · A última fica com o último segmento {auto-animate=true}
+
+```{=html}
+<div class="linha compacta fotos"><div class="it p2" data-id="cit1"><span class="e"><img src="img/doces/d01.png" alt="doce 1"></span><span class="n">1</span></div><div class="gap"></div><div class="it p2" data-id="cit2"><span class="e"><img src="img/doces/d02.png" alt="doce 2"></span><span class="n">2</span></div><div class="gap"></div><div class="it p2" data-id="cit3"><span class="e"><img src="img/doces/d03.png" alt="doce 3"></span><span class="n">3</span></div><div class="gap"></div><div class="it p2" data-id="cit4"><span class="e"><img src="img/doces/d04.png" alt="doce 4"></span><span class="n">4</span></div><div class="gap"></div><div class="it sobra" data-id="cit5"><span class="e"><img src="img/doces/d05.png" alt="doce 5"></span><span class="n">5</span></div><div class="gap"></div><div class="it sobra" data-id="cit6"><span class="e"><img src="img/doces/d06.png" alt="doce 6"></span><span class="n">6</span></div><div class="gap"></div><div class="it p3" data-id="cit7"><span class="e"><img src="img/doces/d07.png" alt="doce 7"></span><span class="n">7</span></div><div class="gap"></div><div class="it p3" data-id="cit8"><span class="e"><img src="img/doces/d08.png" alt="doce 8"></span><span class="n">8</span></div><div class="gap"></div><div class="it p3" data-id="cit9"><span class="e"><img src="img/doces/d09.png" alt="doce 9"></span><span class="n">9</span></div><div class="gap"></div><div class="it sobra" data-id="cit10"><span class="e"><img src="img/doces/d10.png" alt="doce 10"></span><span class="n">10</span></div><div class="gap"></div><div class="it sobra" data-id="cit11"><span class="e"><img src="img/doces/d11.png" alt="doce 11"></span><span class="n">11</span></div><div class="gap"></div><div class="it p1" data-id="cit12"><span class="e"><img src="img/doces/d12.png" alt="doce 12"></span><span class="n">12</span></div><div class="gap"></div><div class="it p1" data-id="cit13"><span class="e"><img src="img/doces/d13.png" alt="doce 13"></span><span class="n">13</span></div><div class="gap"></div><div class="it p1" data-id="cit14"><span class="e"><img src="img/doces/d14.png" alt="doce 14"></span><span class="n">14</span></div><div class="gap"></div><div class="it p1" data-id="cit15"><span class="e"><img src="img/doces/d15.png" alt="doce 15"></span><span class="n">15</span></div><div class="gap"></div><div class="it p1" data-id="cit16"><span class="e"><img src="img/doces/d16.png" alt="doce 16"></span><span class="n">16</span></div><div class="gap"></div><div class="it p4" data-id="cit17"><span class="e"><img src="img/doces/d17.png" alt="doce 17"></span><span class="n">17</span></div><div class="gap"></div><div class="it p4" data-id="cit18"><span class="e"><img src="img/doces/d18.png" alt="doce 18"></span><span class="n">18</span></div><div class="gap"></div><div class="it p4" data-id="cit19"><span class="e"><img src="img/doces/d19.png" alt="doce 19"></span><span class="n">19</span></div><div class="gap"></div><div class="it p4" data-id="cit20"><span class="e"><img src="img/doces/d20.png" alt="doce 20"></span><span class="n">20</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="50%"}
+```{=html}
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="feito" data-id="r-Alice"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p1"></span> Alice</td><td>5, 11, 16</td><td>12–16</td></tr><tr class="feito" data-id="r-Bianca"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p2"></span> Bianca</td><td>4, 8, 15</td><td>1–4</td></tr><tr class="feito" data-id="r-Carla"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p3"></span> Carla</td><td>6, 9, 14</td><td>7–9</td></tr><tr class="atual" data-id="r-Diana"><td class="colpasso"><span class="npasso">4</span></td><td class="rot"><span class="q p4"></span> Diana</td><td>5, 10, 16</td><td>17–20</td></tr><tr class="atual" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">5, 6, 10, 11</td></tr></table></div>
+```
+:::
+::: {.column width="50%" .texto-passo}
+A **Diana**, a última, fica com o seu último segmento, da sua última marca ($D_3$) até ao fim: doces **17–20**.
+
+Os doces **5, 6, 10 e 11** não foram atribuídos: são o **excedente**.
+:::
+:::
+
+## Passo 3 · O excedente {auto-animate=true}
+
+```{=html}
+<div class="linha compacta fotos"><div class="it p2" data-id="cit1"><span class="e"><img src="img/doces/d01.png" alt="doce 1"></span><span class="n">1</span></div><div class="gap"></div><div class="it p2" data-id="cit2"><span class="e"><img src="img/doces/d02.png" alt="doce 2"></span><span class="n">2</span></div><div class="gap"></div><div class="it p2" data-id="cit3"><span class="e"><img src="img/doces/d03.png" alt="doce 3"></span><span class="n">3</span></div><div class="gap"></div><div class="it p2" data-id="cit4"><span class="e"><img src="img/doces/d04.png" alt="doce 4"></span><span class="n">4</span></div><div class="gap"></div><div class="it sobra" data-id="cit5"><span class="e"><img src="img/doces/d05.png" alt="doce 5"></span><span class="n">5</span></div><div class="gap"></div><div class="it sobra" data-id="cit6"><span class="e"><img src="img/doces/d06.png" alt="doce 6"></span><span class="n">6</span></div><div class="gap"></div><div class="it p3" data-id="cit7"><span class="e"><img src="img/doces/d07.png" alt="doce 7"></span><span class="n">7</span></div><div class="gap"></div><div class="it p3" data-id="cit8"><span class="e"><img src="img/doces/d08.png" alt="doce 8"></span><span class="n">8</span></div><div class="gap"></div><div class="it p3" data-id="cit9"><span class="e"><img src="img/doces/d09.png" alt="doce 9"></span><span class="n">9</span></div><div class="gap"></div><div class="it sobra" data-id="cit10"><span class="e"><img src="img/doces/d10.png" alt="doce 10"></span><span class="n">10</span></div><div class="gap"></div><div class="it sobra" data-id="cit11"><span class="e"><img src="img/doces/d11.png" alt="doce 11"></span><span class="n">11</span></div><div class="gap"></div><div class="it p1" data-id="cit12"><span class="e"><img src="img/doces/d12.png" alt="doce 12"></span><span class="n">12</span></div><div class="gap"></div><div class="it p1" data-id="cit13"><span class="e"><img src="img/doces/d13.png" alt="doce 13"></span><span class="n">13</span></div><div class="gap"></div><div class="it p1" data-id="cit14"><span class="e"><img src="img/doces/d14.png" alt="doce 14"></span><span class="n">14</span></div><div class="gap"></div><div class="it p1" data-id="cit15"><span class="e"><img src="img/doces/d15.png" alt="doce 15"></span><span class="n">15</span></div><div class="gap"></div><div class="it p1" data-id="cit16"><span class="e"><img src="img/doces/d16.png" alt="doce 16"></span><span class="n">16</span></div><div class="gap"></div><div class="it p4" data-id="cit17"><span class="e"><img src="img/doces/d17.png" alt="doce 17"></span><span class="n">17</span></div><div class="gap"></div><div class="it p4" data-id="cit18"><span class="e"><img src="img/doces/d18.png" alt="doce 18"></span><span class="n">18</span></div><div class="gap"></div><div class="it p4" data-id="cit19"><span class="e"><img src="img/doces/d19.png" alt="doce 19"></span><span class="n">19</span></div><div class="gap"></div><div class="it p4" data-id="cit20"><span class="e"><img src="img/doces/d20.png" alt="doce 20"></span><span class="n">20</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="50%"}
+```{=html}
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="feito" data-id="r-Alice"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p1"></span> Alice</td><td>5, 11, 16</td><td>12–16</td></tr><tr class="feito" data-id="r-Bianca"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p2"></span> Bianca</td><td>4, 8, 15</td><td>1–4</td></tr><tr class="feito" data-id="r-Carla"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p3"></span> Carla</td><td>6, 9, 14</td><td>7–9</td></tr><tr class="atual" data-id="r-Diana"><td class="colpasso"><span class="npasso">4</span></td><td class="rot"><span class="q p4"></span> Diana</td><td>5, 10, 16</td><td>17–20</td></tr><tr class="atual" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">5, 6, 10, 11</td></tr></table></div>
+```
+:::
+::: {.column width="50%" .texto-passo}
+Os doces que sobram dividem-se por **sorteio** (por uma ordem sorteada, cada uma escolhe um doce) ou, se sobrarem muitos, aplicando **de novo** o método.
 
 ::: {.destaque .teal .fragment}
-Todos acabam **acima** da parte justa: 4 €, 4 € e 4,50 €.
+Cada uma recebeu um segmento que, **para si**, vale pelo menos **¼ do frasco**, e ainda há o excedente. Sem dinheiro e sem partir doces!
 :::
 :::
 :::
@@ -259,8 +242,8 @@ Um jogador pode preferir o segmento de outro (**Problema 4**).
 ## O algoritmo em Python
 
 ```{.python code-line-numbers="|1-4|5-7|8-12|13-16"}
-marcas = {"Teodoro": [3, 6], "Vanessa": [4, 5], "Rudy": [2, 5]}
-n_itens = 9
+marcas = {"Alice": [5, 11, 16], "Bianca": [4, 8, 15], "Carla": [6, 9, 14], "Diana": [5, 10, 16]}
+n_itens = 20
 N = len(marcas)
 em_jogo = list(marcas)
 for j in range(N - 1):
@@ -274,74 +257,14 @@ for j in range(N - 1):
     em_jogo.remove(vencedor)
 ultimo = em_jogo[0]
 print(ultimo, "recebe os itens", marcas[ultimo][N - 2] + 1, "a", n_itens)
-# Rudy 1 a 2 · Vanessa 5 a 5 · Teodoro 7 a 9
+# Bianca 1 a 4 · Carla 7 a 9 · Alice 12 a 16 · Diana 17 a 20
 ```
 
-[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=bWFyY2FzID0geyJUZW9kb3JvIjogWzMsIDZdLCAiVmFuZXNzYSI6IFs0LCA1XSwgIlJ1ZHkiOiBbMiwgNV19Cm5faXRlbnMgPSA5Ck4gPSBsZW4obWFyY2FzKQplbV9qb2dvID0gbGlzdChtYXJjYXMpCmZvciBqIGluIHJhbmdlKE4gLSAxKToKICAgICMgcXVlbSB0ZW0gYSAoaisxKS3DqXNpbWEgbWFyY2EgbWFpcyDDoCBlc3F1ZXJkYT8KICAgIHZlbmNlZG9yID0gbWluKGVtX2pvZ28sIGtleT1sYW1iZGEgcDogbWFyY2FzW3BdW2pdKSAgIyBlbXBhdGU6IG8gMS7CuiAoc29ydGVpbykKICAgIGlmIGogPT0gMDoKICAgICAgICBpbmljaW8gPSAxCiAgICBlbHNlOgogICAgICAgIGluaWNpbyA9IG1hcmNhc1t2ZW5jZWRvcl1baiAtIDFdICsgMQogICAgcHJpbnQodmVuY2Vkb3IsICJyZWNlYmUgb3MgaXRlbnMiLCBpbmljaW8sICJhIiwgbWFyY2FzW3ZlbmNlZG9yXVtqXSkKICAgIGVtX2pvZ28ucmVtb3ZlKHZlbmNlZG9yKQp1bHRpbW8gPSBlbV9qb2dvWzBdCnByaW50KHVsdGltbywgInJlY2ViZSBvcyBpdGVucyIsIG1hcmNhc1t1bHRpbW9dW04gLSAyXSArIDEsICJhIiwgbl9pdGVucykKIyBSdWR5IDEgYSAyIMK3IFZhbmVzc2EgNSBhIDUgwrcgVGVvZG9ybyA3IGEgOQo%3D&nome=marcadores.py){.app-python target="_blank"}
+[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=bWFyY2FzID0geyJBbGljZSI6IFs1LCAxMSwgMTZdLCAiQmlhbmNhIjogWzQsIDgsIDE1XSwgIkNhcmxhIjogWzYsIDksIDE0XSwgIkRpYW5hIjogWzUsIDEwLCAxNl19Cm5faXRlbnMgPSAyMApOID0gbGVuKG1hcmNhcykKZW1fam9nbyA9IGxpc3QobWFyY2FzKQpmb3IgaiBpbiByYW5nZShOIC0gMSk6CiAgICAjIHF1ZW0gdGVtIGEgKGorMSktw6lzaW1hIG1hcmNhIG1haXMgw6AgZXNxdWVyZGE%2FCiAgICB2ZW5jZWRvciA9IG1pbihlbV9qb2dvLCBrZXk9bGFtYmRhIHA6IG1hcmNhc1twXVtqXSkgICMgZW1wYXRlOiBvIDEuwrogKHNvcnRlaW8pCiAgICBpZiBqID09IDA6CiAgICAgICAgaW5pY2lvID0gMQogICAgZWxzZToKICAgICAgICBpbmljaW8gPSBtYXJjYXNbdmVuY2Vkb3JdW2ogLSAxXSArIDEKICAgIHByaW50KHZlbmNlZG9yLCAicmVjZWJlIG9zIGl0ZW5zIiwgaW5pY2lvLCAiYSIsIG1hcmNhc1t2ZW5jZWRvcl1bal0pCiAgICBlbV9qb2dvLnJlbW92ZSh2ZW5jZWRvcikKdWx0aW1vID0gZW1fam9nb1swXQpwcmludCh1bHRpbW8sICJyZWNlYmUgb3MgaXRlbnMiLCBtYXJjYXNbdWx0aW1vXVtOIC0gMl0gKyAxLCAiYSIsIG5faXRlbnMpCiMgQmlhbmNhIDEgYSA0IMK3IENhcmxhIDcgYSA5IMK3IEFsaWNlIDEyIGEgMTYgwrcgRGlhbmEgMTcgYSAyMAo%3D&nome=marcadores.py){.app-python target="_blank"}
 
 ::: notes
 As marcas são dadas pela posição: a marca 3 fica imediatamente à direita do item 3. Em caso de empate, min escolhe o
 primeiro jogador da lista; na prática o empate decide-se por sorteio (Problema 2).
-:::
-
-## Experimenta!
-
-Escolhe onde fica cada marca (número do doce imediatamente à esquerda da marca). [↗ Abrir na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=mk&ex=0){.app-python target="_blank"}
-
-::: {.columns}
-::: {.column width="34%"}
-```{ojs}
-//| echo: false
-viewof MK = Inputs.form({
-  Teodoro: Inputs.form([Inputs.range([1, 8], {value: 3, step: 1, label: "Teodoro 1.ª"}), Inputs.range([1, 8], {value: 6, step: 1, label: "Teodoro 2.ª"})]),
-  Vanessa: Inputs.form([Inputs.range([1, 8], {value: 4, step: 1, label: "Vanessa 1.ª"}), Inputs.range([1, 8], {value: 5, step: 1, label: "Vanessa 2.ª"})]),
-  Rudy:    Inputs.form([Inputs.range([1, 8], {value: 2, step: 1, label: "Rudy 1.ª"}), Inputs.range([1, 8], {value: 5, step: 1, label: "Rudy 2.ª"})])
-})
-```
-:::
-::: {.column width="66%"}
-```{ojs}
-//| echo: false
-doces = ["🍫", "🍫", "🍫", "🍬", "🍬", "🍬", "🍭", "🍭", "🍭"]
-cor = ({Teodoro: "p1", Vanessa: "p2", Rudy: "p3"})
-valores = ({Teodoro: {"🍫": 1, "🍬": 1, "🍭": 1}, Vanessa: {"🍫": 0, "🍬": 2, "🍭": 0}, Rudy: {"🍫": 1.5, "🍬": 0.75, "🍭": 0.75}})
-P = {
-  const jog = Object.keys(MK), N = 3, n = 9
-  const ok = jog.every(p => MK[p][0] < MK[p][1])
-  if (!ok) return {ok}
-  const dono = Array(n + 1).fill(null), seg = {}, emp = []
-  let ativos = [...jog]
-  for (let j = 0; j < N - 1; j++) {
-    const m = Math.min(...ativos.map(p => MK[p][j]))
-    const ws = ativos.filter(p => MK[p][j] === m)
-    if (ws.length > 1) emp.push(ws.join(" e "))
-    const v = ws[0], a = j === 0 ? 1 : MK[v][j - 1] + 1, b = MK[v][j]
-    seg[v] = [a, b]; ativos = ativos.filter(p => p !== v)
-  }
-  const u = ativos[0]; seg[u] = [MK[u][N - 2] + 1, n]
-  for (const p of jog) for (let k = seg[p][0]; k <= seg[p][1]; k++) dono[k] = p
-  return {ok, dono, seg, emp}
-}
-fmtE = x => x.toLocaleString("pt-PT", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €"
-html`${!P.ok ? html`<p class="neg">⚠ A 1.ª marca de cada jogador tem de ficar antes da 2.ª.</p>` : html`
-<div class="linha compacta">${doces.flatMap((d, i) => {
-  const k = i + 1
-  const it = html`<div class="it ${P.dono[k] ? cor[P.dono[k]] : "sobra"}"><span class="e">${d}</span><span class="n">${k}</span></div>`
-  if (k === 9) return [it]
-  const ms = Object.keys(MK).flatMap(p => MK[p].map((m, j) => m === k ? html`<span class="mk ${cor[p]}">${p[0]}<sub>${j + 1}</sub></span>` : null)).filter(x => x)
-  const gap = ms.length ? html`<div class="gap"><div class="barras">${ms}</div><div class="barra"></div></div>` : html`<div class="gap"></div>`
-  return [it, gap]
-})}</div>
-<div class="ojs-tabela"><table><tr><th></th><th>Segmento</th><th>Vale (para si)</th><th>Parte justa</th></tr>
-${Object.keys(MK).map(p => {
-  const [a, b] = P.seg[p]
-  let v = 0; for (let k = a; k <= b; k++) v += valores[p][doces[k - 1]]
-  const pj = {Teodoro: 3, Vanessa: 2, Rudy: 3}[p]
-  return html`<tr><td><span class="q ${cor[p]}" style="display:inline-block;width:.8em;height:.8em;border-radius:3px"></span> ${p}</td><td>${a === b ? a : a + "–" + b}</td><td class="${v >= pj ? "pos" : "neg"}">${fmtE(v)}</td><td>${fmtE(pj)}</td></tr>`
-})}</table>
-${P.emp.length ? html`<p class="neg">⚠ Empate (${P.emp.join("; ")}): seria decidido por sorteio; aqui ficou com o primeiro.</p>` : ""}</div>`}`
-```
-:::
 :::
 
 
@@ -357,6 +280,7 @@ ${P.emp.length ? html`<p class="neg">⚠ Empate (${P.emp.join("; ")}): seria dec
     <li><a href="#/mk-p3">Colocar as marcas — as preferências do Sérgio, do Leonardo e da Paula</a></li>
     <li><a href="#/mk-p4">Há inveja? — a Rita, o Bruno e a Carla</a></li>
     <li><a href="#/mk-p5">Quando não há cortes exatos — banda desenhada e marcas aproximadas</a></li>
+    <li><a href="#/mk-p6">Doces com valores — o Teodoro, a Vanessa e o Rudy</a></li>
   </ol>
 </div>
 ```
@@ -724,3 +648,243 @@ $Q_1$ → **Quintino**: 1–4. $R_2$ → **Ramon**: 6–8. $T_3$ (14) antes de $
 :::
 :::
 
+## Problema 6 · Doces com valores [valores]{.etiqueta} {#mk-p6 auto-animate=true}
+
+O **Teodoro**, a **Vanessa** e o **Rudy** ganharam 9 doces num concurso. Os doces estão em fila, por esta ordem:
+
+```{=html}
+<div class="linha"><div class="it " data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="55%"}
+::: {.fragment}
+| Valor de cada doce | 🍫 | 🍬 | 🍭 |
+|:-------------------|:--:|:--:|:--:|
+| Teodoro            | 1 €    | 1 €    | 1 €    |
+| Vanessa            | 0 €    | 2 €    | 0 €    |
+| Rudy               | 1,50 € | 0,75 € | 0,75 € |
+:::
+:::
+::: {.column width="45%"}
+[Não há dinheiro para acertar contas e os doces são muitos e pequenos. Como dividir?]{.pergunta .fragment}
+:::
+:::
+
+::: notes
+Era o primeiro exemplo do resumo (até 2026-12-03). Adaptado da ficha «Partilha equilibrada – caso discreto» (Snickers, Crunch e Skittles). A Vanessa só gosta de 🍬.
+:::
+
+## Problema 6 · Qual é a parte justa de cada um? {auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it " data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="atual" data-id="r-Teodoro"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Vanessa"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Rudy"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+Cada um soma o valor que dá aos 9 doces e divide por 3:
+
+- Teodoro: $9 : 3 = 3$ €
+- Vanessa: $6 : 3 = 2$ €
+- Rudy: $9 : 3 = 3$ €
+
+::: {.destaque .fragment}
+Cada um **corta** a fila em **3 segmentos** que, para si, valem o mesmo: coloca **2 marcas**.
+:::
+:::
+:::
+
+## Problema 6 · As marcas do Teodoro {auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it " data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT1">T<sub>1</sub></span></div><div class="barra" data-id="ib3"></div></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT2">T<sub>2</sub></span></div><div class="barra" data-id="ib6"></div></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="atual" data-id="r-Teodoro"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Vanessa"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Rudy"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+🍫🍫🍫 · 🍬🍬🍬 · 🍭🍭🍭 → **3 €** cada segmento.
+
+As marcas são colocadas **em segredo** e só são reveladas no fim.
+:::
+:::
+
+## Problema 6 · As marcas da Vanessa {auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it " data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT1">T<sub>1</sub></span></div><div class="barra" data-id="ib3"></div></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="imkV1">V<sub>1</sub></span></div><div class="barra" data-id="ib4"></div></div><div class="it " data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="imkV2">V<sub>2</sub></span></div><div class="barra" data-id="ib5"></div></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT2">T<sub>2</sub></span></div><div class="barra" data-id="ib6"></div></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Teodoro"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Vanessa"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>4, 5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Rudy"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+A Vanessa só gosta de 🍬: cada segmento tem **um** 🍬 (**2 €**): 1–4 · 5 · 6–9.
+:::
+:::
+
+## Problema 6 · As marcas do Rudy {auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it " data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="imkR1">R<sub>1</sub></span></div><div class="barra" data-id="ib2"></div></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT1">T<sub>1</sub></span></div><div class="barra" data-id="ib3"></div></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="imkV1">V<sub>1</sub></span></div><div class="barra" data-id="ib4"></div></div><div class="it " data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="imkV2">V<sub>2</sub></span><span class="mk p3" data-id="imkR2">R<sub>2</sub></span></div><div class="barra" data-id="ib5"></div></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT2">T<sub>2</sub></span></div><div class="barra" data-id="ib6"></div></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Teodoro"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Vanessa"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>4, 5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Rudy"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>2, 5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+🍫🍫 · 🍫🍬🍬 · 🍬🍭🍭🍭 → **3 €** cada segmento.
+
+[E agora? Quem fica com quê?]{.pergunta .fragment}
+:::
+:::
+
+## Problema 6 · 1.º: a primeira marca mais à esquerda {auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it p3" data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it p3" data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT1">T<sub>1</sub></span></div><div class="barra" data-id="ib3"></div></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="imkV1">V<sub>1</sub></span></div><div class="barra" data-id="ib4"></div></div><div class="it " data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="imkV2">V<sub>2</sub></span></div><div class="barra" data-id="ib5"></div></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT2">T<sub>2</sub></span></div><div class="barra" data-id="ib6"></div></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Teodoro"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Vanessa"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>4, 5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Rudy"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>2, 5</td><td>1–2 🍫🍫</td><td><span class="pos">3 ✔</span></td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+Percorre-se a fila da esquerda para a direita. A **primeira das 1.ªs marcas** é a do **Rudy** ($R_1$): fica com o seu 1.º segmento (🍫🍫) e **sai do jogo**.
+:::
+:::
+
+## Problema 6 · 2.º: a segunda marca mais à esquerda {auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it p3" data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it p3" data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT1">T<sub>1</sub></span></div><div class="barra" data-id="ib3"></div></div><div class="it " data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"></div><div class="it p2" data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="imkT2">T<sub>2</sub></span></div><div class="barra" data-id="ib6"></div></div><div class="it " data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Teodoro"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Vanessa"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>4, 5</td><td>5 🍬</td><td><span class="pos">2 ✔</span></td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Rudy"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>2, 5</td><td>1–2 🍫🍫</td><td><span class="pos">3 ✔</span></td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+Entre os que restam, $V_2$ (depois do 5) vem antes de $T_2$ (depois do 6): a **Vanessa** fica com o seu 2.º segmento, o doce 5 (🍬).
+:::
+:::
+
+## Problema 6 · 3.º: o último fica com o último segmento {auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it p3" data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it p3" data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it sobra" data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"></div><div class="it sobra" data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"></div><div class="it p2" data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"></div><div class="it sobra" data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"></div><div class="it p1" data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it p1" data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it p1" data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="atual" data-id="r-Teodoro"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>7–9 🍭🍭🍭</td><td><span class="pos">3 ✔</span></td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Vanessa"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>4, 5</td><td>5 🍬</td><td><span class="pos">2 ✔</span></td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Rudy"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>2, 5</td><td>1–2 🍫🍫</td><td><span class="pos">3 ✔</span></td><td>&nbsp;</td></tr><tr class="atual" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">3🍫, 4🍬, 6🍬</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+O **Teodoro** fica com 🍭🍭🍭 (da sua última marca até ao fim).
+
+Os doces **3, 4 e 6** sobram: são o **excedente**.
+:::
+:::
+
+## Problema 6 · O excedente {auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it p3" data-id="iit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it p3" data-id="iit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it p3" data-id="iit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"></div><div class="it p2" data-id="iit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"></div><div class="it p2" data-id="iit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"></div><div class="it p1" data-id="iit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"></div><div class="it p1" data-id="iit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it p1" data-id="iit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it p1" data-id="iit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Teodoro"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p1"></span> Teodoro</td><td>3</td><td>3, 6</td><td>7–9 🍭🍭🍭</td><td><span class="pos">3 ✔</span></td><td><b>4</b></td></tr><tr class="feito" data-id="r-Vanessa"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p2"></span> Vanessa</td><td>2</td><td>4, 5</td><td>5 🍬</td><td><span class="pos">2 ✔</span></td><td><b>4</b></td></tr><tr class="feito" data-id="r-Rudy"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p3"></span> Rudy</td><td>3</td><td>2, 5</td><td>1–2 🍫🍫</td><td><span class="pos">3 ✔</span></td><td><b>4,50</b></td></tr><tr class="feito" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">3🍫, 4🍬, 6🍬 → Vanessa: 4🍬; Rudy: 3🍫; Teodoro: 6🍬</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+Sorteia-se a ordem de escolha: **Vanessa, Rudy, Teodoro**. A Vanessa escolhe um 🍬, o Rudy o 🍫 e o Teodoro o 🍬 que resta.
+
+::: {.destaque .teal .fragment}
+Todos acabam **acima** da parte justa: 4 €, 4 € e 4,50 €.
+:::
+:::
+:::
+
+## Problema 6 · Experimenta!
+
+Escolhe onde fica cada marca (número do doce imediatamente à esquerda da marca). [↗ Abrir na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=mk&ex=0){.app-python target="_blank"}
+
+::: {.columns}
+::: {.column width="34%"}
+```{ojs}
+//| echo: false
+viewof MK = Inputs.form({
+  Teodoro: Inputs.form([Inputs.range([1, 8], {value: 3, step: 1, label: "Teodoro 1.ª"}), Inputs.range([1, 8], {value: 6, step: 1, label: "Teodoro 2.ª"})]),
+  Vanessa: Inputs.form([Inputs.range([1, 8], {value: 4, step: 1, label: "Vanessa 1.ª"}), Inputs.range([1, 8], {value: 5, step: 1, label: "Vanessa 2.ª"})]),
+  Rudy:    Inputs.form([Inputs.range([1, 8], {value: 2, step: 1, label: "Rudy 1.ª"}), Inputs.range([1, 8], {value: 5, step: 1, label: "Rudy 2.ª"})])
+})
+```
+:::
+::: {.column width="66%"}
+```{ojs}
+//| echo: false
+doces = ["🍫", "🍫", "🍫", "🍬", "🍬", "🍬", "🍭", "🍭", "🍭"]
+cor = ({Teodoro: "p1", Vanessa: "p2", Rudy: "p3"})
+valores = ({Teodoro: {"🍫": 1, "🍬": 1, "🍭": 1}, Vanessa: {"🍫": 0, "🍬": 2, "🍭": 0}, Rudy: {"🍫": 1.5, "🍬": 0.75, "🍭": 0.75}})
+P = {
+  const jog = Object.keys(MK), N = 3, n = 9
+  const ok = jog.every(p => MK[p][0] < MK[p][1])
+  if (!ok) return {ok}
+  const dono = Array(n + 1).fill(null), seg = {}, emp = []
+  let ativos = [...jog]
+  for (let j = 0; j < N - 1; j++) {
+    const m = Math.min(...ativos.map(p => MK[p][j]))
+    const ws = ativos.filter(p => MK[p][j] === m)
+    if (ws.length > 1) emp.push(ws.join(" e "))
+    const v = ws[0], a = j === 0 ? 1 : MK[v][j - 1] + 1, b = MK[v][j]
+    seg[v] = [a, b]; ativos = ativos.filter(p => p !== v)
+  }
+  const u = ativos[0]; seg[u] = [MK[u][N - 2] + 1, n]
+  for (const p of jog) for (let k = seg[p][0]; k <= seg[p][1]; k++) dono[k] = p
+  return {ok, dono, seg, emp}
+}
+fmtE = x => x.toLocaleString("pt-PT", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €"
+html`${!P.ok ? html`<p class="neg">⚠ A 1.ª marca de cada jogador tem de ficar antes da 2.ª.</p>` : html`
+<div class="linha compacta">${doces.flatMap((d, i) => {
+  const k = i + 1
+  const it = html`<div class="it ${P.dono[k] ? cor[P.dono[k]] : "sobra"}"><span class="e">${d}</span><span class="n">${k}</span></div>`
+  if (k === 9) return [it]
+  const ms = Object.keys(MK).flatMap(p => MK[p].map((m, j) => m === k ? html`<span class="mk ${cor[p]}">${p[0]}<sub>${j + 1}</sub></span>` : null)).filter(x => x)
+  const gap = ms.length ? html`<div class="gap"><div class="barras">${ms}</div><div class="barra"></div></div>` : html`<div class="gap"></div>`
+  return [it, gap]
+})}</div>
+<div class="ojs-tabela"><table><tr><th></th><th>Segmento</th><th>Vale (para si)</th><th>Parte justa</th></tr>
+${Object.keys(MK).map(p => {
+  const [a, b] = P.seg[p]
+  let v = 0; for (let k = a; k <= b; k++) v += valores[p][doces[k - 1]]
+  const pj = {Teodoro: 3, Vanessa: 2, Rudy: 3}[p]
+  return html`<tr><td><span class="q ${cor[p]}" style="display:inline-block;width:.8em;height:.8em;border-radius:3px"></span> ${p}</td><td>${a === b ? a : a + "–" + b}</td><td class="${v >= pj ? "pos" : "neg"}">${fmtE(v)}</td><td>${fmtE(pj)}</td></tr>`
+})}</table>
+${P.emp.length ? html`<p class="neg">⚠ Empate (${P.emp.join("; ")}): seria decidido por sorteio; aqui ficou com o primeiro.</p>` : ""}</div>`}`
+```
+:::
+:::

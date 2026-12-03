@@ -6,7 +6,7 @@ import re, pathlib
 def lab(s):
     return f"{s[0]}<sub>{s[1:]}</sub>"
 
-def linha(itens, marcas=(), dono=None, sobras=(), compacta=False, idp="L", letra=False):
+def linha(itens, marcas=(), dono=None, sobras=(), compacta=False, idp="L", letra=False, fotos=False):
     """itens: lista de emojis/letras; marcas: lista (rotulo, classe, posicao) — posição = depois do item k;
     dono: dict item->classe; sobras: itens do excedente."""
     dono = dono or {}
@@ -14,7 +14,7 @@ def linha(itens, marcas=(), dono=None, sobras=(), compacta=False, idp="L", letra
     por_pos = {}
     for r, c, p in marcas:
         por_pos.setdefault(p, []).append((r, c))
-    h = [f'<div class="linha{" compacta" if compacta else ""}">']
+    h = [f'<div class="linha{" compacta" if compacta else ""}{" fotos" if fotos else ""}">']
     for k in range(1, n + 1):
         cls = dono.get(k, "sobra" if k in sobras else "")
         e = f'<span class="e{" letra" if letra else ""}">{itens[k-1]}</span>'
@@ -47,6 +47,18 @@ LINHAS = {
     "i6": linha(doces, [], dono={**faixa(1, 2, "p3"), 5: "p2", **faixa(7, 9, "p1")}, sobras={3, 4, 6}, idp="i"),
     "i7": linha(doces, [], dono={**faixa(1, 3, "p3"), 4: "p2", 5: "p2", **faixa(6, 9, "p1")}, idp="i"),
 }
+# Exemplo do resumo: 20 doces do frasco (imagens de Tannenbaum, «Excursions in Modern Mathematics»,
+# tiradas da apresentação do utilizador Metodo_Marcadores_0.pdf); marcas como na apresentação
+FOTOS = [f'<img src="img/doces/d{k:02d}.png" alt="doce {k}">' for k in range(1, 21)]
+CA, CB, CC, CD = M("A", "p1", [5, 11, 16]), M("B", "p2", [4, 8, 15]), M("C", "p3", [6, 9, 14]), M("D", "p4", [5, 10, 16])
+_cf = dict(compacta=True, fotos=True, idp="c")
+LINHAS["c0"] = linha(FOTOS, **_cf)
+LINHAS["c1"] = linha(FOTOS, CA + CB + CC + CD, **_cf)
+LINHAS["c2"] = linha(FOTOS, CA + CC + CD, dono=faixa(1, 4, "p2"), **_cf)
+LINHAS["c3"] = linha(FOTOS, CA + CD, dono={**faixa(1, 4, "p2"), **faixa(7, 9, "p3")}, **_cf)
+LINHAS["c4"] = linha(FOTOS, CD, dono={**faixa(1, 4, "p2"), **faixa(7, 9, "p3"), **faixa(12, 16, "p1")}, **_cf)
+LINHAS["c5"] = linha(FOTOS, [], dono={**faixa(1, 4, "p2"), **faixa(7, 9, "p3"), **faixa(12, 16, "p1"), **faixa(17, 20, "p4")},
+                     sobras={5, 6, 10, 11}, **_cf)
 # Problema 1 (16 itens)
 g16 = ["🎁"] * 16
 P1M = M("A", "p1", [1, 6, 12]) + M("B", "p2", [3, 8, 15]) + M("C", "p3", [2, 9, 14]) + M("D", "p4", [2, 7, 12])
@@ -218,7 +230,13 @@ _vc = {"Quintino": dict(W=12, S=7, G=4, B=6), "Ramon": dict(W=9, S=5, G=5, B=11)
 def_sintese("p5", [("Quintino", "p1"), ("Ramon", "p2"), ("Stephanie", "p3"), ("Tim", "p4")], bd,
             {"Quintino": [4, 7, 13], "Ramon": [5, 8, 14], "Stephanie": [5, 9, 15], "Tim": [5, 9, 14]}, _vc)
 
+def_sintese("choc", [("Alice", "p1"), ("Bianca", "p2"), ("Carla", "p3"), ("Diana", "p4")], FOTOS,
+            {"Alice": [5, 11, 16], "Bianca": [4, 8, 15], "Carla": [6, 9, 14], "Diana": [5, 10, 16]},
+            desempate={2: "Alice"}, mostrar_itens=False)
+
 # verificações
+assert SINTESE["choc"]["seg"] == {"Bianca": (1, 4), "Carla": (7, 9), "Alice": (12, 16), "Diana": (17, 20)}
+assert SINTESE["choc"]["sobras"] == [5, 6, 10, 11]
 assert SINTESE["intro"]["seg"] == {"Rudy": (1, 2), "Vanessa": (5, 5), "Teodoro": (7, 9)} and SINTESE["intro"]["sobras"] == [3, 4, 6]
 assert SINTESE["intro"]["final"] == {"Teodoro": 4, "Vanessa": 4, "Rudy": F(9, 2)}
 assert SINTESE["p1"]["sobras"] == [2, 8, 9, 15] and SINTESE["p2B"]["sobras"] == [4, 8, 9] and SINTESE["p2A"]["sobras"] == [4, 8]

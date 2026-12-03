@@ -139,6 +139,12 @@ $p1: $azul; $p2: $vermelho; $p3: $laranja; $p4: $violeta;
 .reveal .linha.compacta .gap { width: 20px; }
 .reveal .linha.compacta .mk { font-size: 12px; padding: 0 2px; }
 .reveal .linha .it .e.letra { font-weight: 700; font-size: 24px; color: #111; }
+// fila com imagens dos doces (exemplo do resumo)
+.reveal .linha.fotos .it { width: 58px; margin-top: 78px; padding: 6px 0 2px; }
+.reveal .linha.fotos .it .e { line-height: 0; height: 82px; display: flex; align-items: flex-end; }
+.reveal .linha.fotos .it .e img { height: auto; max-height: 82px; max-width: 52px; margin: 0; border: none; box-shadow: none; background: none; }
+.reveal .linha.fotos .gap { width: 18px; }
+.reveal .linha.fotos .mk { font-size: 14px; padding: 0 3px; }
 .reveal .legenda { font-size: .65em; text-align: center; color: #334155; }
 .reveal .legenda span { display: inline-block; margin: 0 .5em; }
 .reveal .legenda .q { display: inline-block; width: .9em; height: .9em; border-radius: 3px; vertical-align: middle; margin-right: .25em; }
