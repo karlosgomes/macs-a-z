@@ -224,3 +224,6 @@ $p1: $azul; $p2: $vermelho; $p3: $laranja; $p4: $violeta;
 .reveal .lista-problemas .indice ol.duas-colunas li { break-inside: avoid; margin: 0 0 .55em; padding: 0; }
 .reveal .lista-problemas .indice a { color: $link-color; }
 
+
+// MathJax 3 aumenta as fórmulas (~113 %) para igualar a altura-x da letra do texto: fica grande demais
+.reveal mjx-container[jax="CHTML"] { font-size: 100% !important; }
