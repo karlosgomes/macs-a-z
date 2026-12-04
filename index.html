@@ -229,6 +229,28 @@
   </style>
   <!-- GoatCounter: contagem de visitas, sem cookies (não conta em localhost) -->
   <script data-goatcounter="https://karlosgomes.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+  <script>
+    // O Quarto carrega o MathJax 3, mas o plugin de matemática do reveal.js chama a API do MathJax 2
+    // (MathJax.Hub.Config/Queue) e dava o erro «Cannot read properties of undefined (reading 'Config')».
+    // Quando o MathJax 3 fica pronto, cria-se um MathJax.Hub mínimo que traduz essas chamadas.
+    window.MathJax = {
+      startup: {
+        ready() {
+          MathJax.startup.defaultReady();
+          const depois = f => MathJax.startup.promise.then(f);
+          MathJax.Hub = {
+            Config() {},
+            Queue(...tarefas) {
+              tarefas.forEach(t => {
+                if (typeof t === "function") depois(t);
+                else if (Array.isArray(t) && t[0] === "Typeset" && t[2]) depois(() => MathJax.typesetPromise([t[2]]));
+              });
+            }
+          };
+        }
+      }
+    };
+  </script>
   <script type="module" src="libs/quarto-ojs/quarto-ojs-runtime.js"></script>
   <link href="libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 </head>
