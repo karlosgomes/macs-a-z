@@ -802,6 +802,8 @@ A **Laura**, o **Paulo** e a **Rita** vão criar um blogue. A primeira página t
 ::: {.destaque .fragment}
 **Sorteio:** C3 e C8.
 :::
+
+[↗ Ver na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=mk&ex=8){.app-python target="_blank"}
 :::
 :::
 
@@ -846,6 +848,8 @@ $F_2$ e $H_2$ estão no mesmo sítio, mas o Fernando já tem a sua parte: não h
 ::: {.destaque .fragment}
 Sorteio: L3, L4, L5 e L8. **I** b) · **II** b) · **III** a) · **IV** a)
 :::
+
+[↗ Ver na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=mk&ex=7){.app-python target="_blank"}
 :::
 :::
 
@@ -885,6 +889,8 @@ d) Se o carro C9 for atribuído à Paula, com quantos carros fica ela, no mínim
 3. **Paula**: C12 a C14.
 
 Sorteio: C5, C6 e C11.
+
+[↗ Ver na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=mk&ex=6){.app-python target="_blank"}
 :::
 :::
 
@@ -902,6 +908,8 @@ Troca só quem fica com C7–C10 e quem fica com C12–C14; a Manuela e o sortei
 ::: {.destaque .fragment}
 a) **três** (C12 a C14) · b) **C1 a C4** · c) **C5, C6** (e C11) · d) C9 está em C7–C10, por isso X é da Paula: **quatro** carros.
 :::
+
+[↗ Ver na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=mk&j=%C3%81lvaro%3BManuela%3BPaula&t=%F0%9F%9A%97&l=00000000000000&mk=6%2C11%3B4%2C8%3B6%2C10&pre=C){.app-python target="_blank"}
 :::
 :::
 
@@ -969,11 +977,13 @@ Excedente: **5, 6 (G) e 7, 9 (B)**.
 {{S:p10:5}}
 :::
 ::: {.column width="42%" .texto-passo}
-A Queenie escolhe um B (7 ou 9), a Sophie um G (5 ou 6) e a Roxy fica com um G ou um B, que para ela valem o mesmo. Sobra um CD.
+Pela ordem Queenie, Sophie, Roxy: a Queenie escolhe um B (7), a Sophie um G (5) e a Roxy o outro G (6), que para ela vale o mesmo que um B. Sobra o 9 (B): na volta seguinte, a Queenie fica com ele.
 
 ::: {.destaque .teal .fragment}
-Todas acabam **acima** da parte justa: Queenie 2 (parte justa 1), Roxy 4 (3), Sophie 5 (4).
+Todas acabam **acima** da parte justa: Queenie 3 (parte justa 1), Roxy 4 (3), Sophie 5 (4).
 :::
+
+[↗ Ver na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=mk&ex=9){.app-python target="_blank"}
 :::
 :::
 
@@ -1046,6 +1056,8 @@ A Belle escolhe um 🍬 (4), a Chloe o 🍭 (7) e a Ana fica com o outro 🍬 (6
 ::: {.destaque .teal .fragment}
 Todas acabam **acima** da parte justa: Ana 4 (parte justa 3), Belle 2 (1), Chloe 6 (4).
 :::
+
+[↗ Ver na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=mk&ex=10){.app-python target="_blank"}
 :::
 :::
 
@@ -1131,5 +1143,7 @@ No excedente há 2 🍫 e 4 🍪.
 ::: {.destaque .teal .fragment}
 **Não:** chega para todos, seja qual for a ordem de escolha.
 :::
+
+[↗ Ver na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=mk&ex=11){.app-python target="_blank"}
 :::
 :::

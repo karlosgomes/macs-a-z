@@ -303,14 +303,14 @@ P10K = {j: marcas_exatas(cds, _v10[j], 3) for j in _v10}
 assert P10K == {"Queenie": [7, 8], "Roxy": [6, 9], "Sophie": [4, 11]}
 P10M = M("Q", "p1", P10K["Queenie"]) + M("R", "p2", P10K["Roxy"]) + M("S", "p3", P10K["Sophie"])
 _d10 = def_sintese("p10", [("Queenie", "p1"), ("Roxy", "p2"), ("Sophie", "p3")], cds, P10K, _v10,
-                   escolhas=[("Queenie", 7), ("Sophie", 5), ("Roxy", 6)], compacta=True)
+                   escolhas=[("Queenie", 7), ("Sophie", 5), ("Roxy", 6), ("Queenie", 9)], compacta=True)
 LINHAS["p10v"] = linha(cds, [], compacta=True, letra=True, idp="m")
 LINHAS["p10m"] = linha(cds, P10M, compacta=True, letra=True, idp="m")
 LINHAS["p10s"] = linha(cds, P10M, dono={**faixa(1, 4, "p3"), 8: "p1", **faixa(10, 15, "p2")}, sobras={5, 6, 7, 9},
                        compacta=True, letra=True, idp="m")
 assert _d10["seg"] == {"Sophie": (1, 4), "Queenie": (8, 8), "Roxy": (10, 15)} and _d10["sobras"] == [5, 6, 7, 9]
 assert _d10["vale"] == {"Queenie": 1, "Roxy": 3, "Sophie": 4} == {j: _d10["pj"][j] for j in _d10["pj"]}
-assert _d10["final"] == {"Queenie": 2, "Roxy": 4, "Sophie": 5}
+assert _d10["final"] == {"Queenie": 3, "Roxy": 4, "Sophie": 5}
 
 # Problema 11 — Tannenbaum, ex. 59: 3 Choko (🍫), 3 Minto (🍬), 3 Frooto (🍭)
 _v11 = {"Ana": {S: 1, C: 1, K: 1}, "Belle": {S: 0, C: 1, K: 0}, "Chloe": {S: 1, C: 1, K: 2}}
