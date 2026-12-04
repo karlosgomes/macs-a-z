@@ -244,6 +244,109 @@ assert SINTESE["p3"]["sobras"] == [3, 7] and SINTESE["p4"]["sobras"] == [3, 7, 8
 assert SINTESE["p5"]["vale"] == {"Quintino": 30, "Ramon": 29, "Stephanie": 35, "Tim": 20} and SINTESE["p5"]["sobras"] == [5, 9, 15]
 
 
+# ================================================================ Problemas 7–12 (2026-12-04, pedido do utilizador)
+# 7–9: itens de exame (2019 1.ª F, 2024 Ép. esp., 2026 2.ª F); 10–12: Tannenbaum, Excursions, cap. 3, ex. 58–60
+# Problema 7 — Exame 2019, 1.ª fase: blogue com 10 caixas (Laura, Paulo, Rita)
+cx10 = ["📦"] * 10
+P7J = [("Laura", "p1"), ("Paulo", "p2"), ("Rita", "p3")]
+P7K = {"Laura": [2, 7], "Paulo": [3, 7], "Rita": [4, 8]}
+P7M = M("L", "p1", [2, 7]) + M("P", "p2", [3, 7]) + M("R", "p3", [4, 8])
+_d7 = def_sintese("p7", P7J, cx10, P7K, mostrar_itens=False)
+LINHAS["p7m"] = linha(cx10, P7M, idp="g")
+LINHAS["p7s"] = linha(cx10, P7M, dono={**faixa(1, 2, "p1"), **faixa(4, 7, "p2"), **faixa(9, 10, "p3")}, sobras={3, 8}, idp="g")
+assert _d7["seg"] == {"Laura": (1, 2), "Paulo": (4, 7), "Rita": (9, 10)} and _d7["sobras"] == [3, 8]
+
+# Problema 8 — Exame 2024, Época especial: 12 levadas (Fernando, Helena, Joana)
+lv12 = ["💧"] * 12
+P8J = [("Fernando", "p1"), ("Helena", "p2"), ("Joana", "p3")]
+P8K = {"Fernando": [2, 8], "Helena": [3, 8], "Joana": [5, 7]}
+P8M = M("F", "p1", [2, 8]) + M("H", "p2", [3, 8]) + M("J", "p3", [5, 7])
+_d8 = def_sintese("p8", P8J, lv12, P8K, mostrar_itens=False)
+LINHAS["p8m"] = linha(lv12, P8M, compacta=True, idp="h")
+LINHAS["p8s"] = linha(lv12, P8M, dono={**faixa(1, 2, "p1"), **faixa(6, 7, "p3"), **faixa(9, 12, "p2")},
+                      sobras={3, 4, 5, 8}, compacta=True, idp="h")
+assert _d8["seg"] == {"Fernando": (1, 2), "Joana": (6, 7), "Helena": (9, 12)} and _d8["sobras"] == [3, 4, 5, 8]
+
+# Problema 9 — Exame 2026, 2.ª fase: 14 carros (Álvaro, Manuela, Paula); X e Y são as 2.ªs marcas do Álvaro e da Paula,
+# não se sabe de quem é cada uma (classe px = cinzento)
+ca14 = ["🚗"] * 14
+P9J = [("Álvaro", "p1"), ("Manuela", "p2"), ("Paula", "p3")]
+_m9 = M("M", "p2", [4, 8]) + [("A1", "p1", 6), ("P1", "p3", 6)]
+LINHAS["p9m"] = linha(ca14, _m9 + [("X", "px", 10), ("Y", "px", 11)], compacta=True, idp="k")
+_d9a = def_sintese("p9a", P9J, ca14, {"Álvaro": [6, 10], "Manuela": [4, 8], "Paula": [6, 11]}, mostrar_itens=False)
+_d9b = def_sintese("p9b", P9J, ca14, {"Álvaro": [6, 11], "Manuela": [4, 8], "Paula": [6, 10]}, mostrar_itens=False)
+LINHAS["p9a"] = linha(ca14, _m9 + [("X", "p1", 10), ("Y", "p3", 11)],
+                      dono={**faixa(1, 4, "p2"), **faixa(7, 10, "p1"), **faixa(12, 14, "p3")}, sobras={5, 6, 11}, compacta=True, idp="k")
+LINHAS["p9b"] = linha(ca14, _m9 + [("X", "p3", 10), ("Y", "p1", 11)],
+                      dono={**faixa(1, 4, "p2"), **faixa(7, 10, "p3"), **faixa(12, 14, "p1")}, sobras={5, 6, 11}, compacta=True, idp="k")
+assert _d9a["seg"] == {"Manuela": (1, 4), "Álvaro": (7, 10), "Paula": (12, 14)} and _d9a["sobras"] == [5, 6, 11]
+assert _d9b["seg"] == {"Manuela": (1, 4), "Paula": (7, 10), "Álvaro": (12, 14)} and _d9b["sobras"] == [5, 6, 11]
+# (a) mínimo 3 carros; (d) se a Paula fica com o C9, é ela que tem X: 4 carros
+assert min(b - a + 1 for a, b in _d9a["seg"].values()) == 3 and _d9b["seg"]["Paula"][0] <= 9 <= _d9b["seg"]["Paula"][1]
+
+
+def marcas_exatas(itens, val, N):
+    """marcas de quem divide em N segmentos de valor exatamente igual (a marca fica logo a seguir ao item que
+    completa o segmento); devolve None se não houver cortes exatos"""
+    tot = sum(val[t] for t in itens); alvo = F(tot, N); acc = 0; res = []
+    for k, t in enumerate(itens, 1):
+        acc += val[t]
+        if len(res) < N - 1 and acc == alvo * (len(res) + 1):
+            res.append(k)
+    return res if len(res) == N - 1 else None
+
+
+# Problema 10 — Tannenbaum, ex. 58: 15 CD (O = ópera, G = Grateful Dead, B = Beach Boys)
+cds = list("OOOGGGBBBGGGOOO")
+_v10 = {"Queenie": dict(O=0, G=0, B=1), "Roxy": dict(O=0, G=1, B=1), "Sophie": dict(O=1, G=1, B=0)}
+P10K = {j: marcas_exatas(cds, _v10[j], 3) for j in _v10}
+assert P10K == {"Queenie": [7, 8], "Roxy": [6, 9], "Sophie": [4, 11]}
+P10M = M("Q", "p1", P10K["Queenie"]) + M("R", "p2", P10K["Roxy"]) + M("S", "p3", P10K["Sophie"])
+_d10 = def_sintese("p10", [("Queenie", "p1"), ("Roxy", "p2"), ("Sophie", "p3")], cds, P10K, _v10,
+                   escolhas=[("Queenie", 7), ("Sophie", 5), ("Roxy", 6)], compacta=True)
+LINHAS["p10v"] = linha(cds, [], compacta=True, letra=True, idp="m")
+LINHAS["p10m"] = linha(cds, P10M, compacta=True, letra=True, idp="m")
+LINHAS["p10s"] = linha(cds, P10M, dono={**faixa(1, 4, "p3"), 8: "p1", **faixa(10, 15, "p2")}, sobras={5, 6, 7, 9},
+                       compacta=True, letra=True, idp="m")
+assert _d10["seg"] == {"Sophie": (1, 4), "Queenie": (8, 8), "Roxy": (10, 15)} and _d10["sobras"] == [5, 6, 7, 9]
+assert _d10["vale"] == {"Queenie": 1, "Roxy": 3, "Sophie": 4} == {j: _d10["pj"][j] for j in _d10["pj"]}
+assert _d10["final"] == {"Queenie": 2, "Roxy": 4, "Sophie": 5}
+
+# Problema 11 — Tannenbaum, ex. 59: 3 Choko (🍫), 3 Minto (🍬), 3 Frooto (🍭)
+_v11 = {"Ana": {S: 1, C: 1, K: 1}, "Belle": {S: 0, C: 1, K: 0}, "Chloe": {S: 1, C: 1, K: 2}}
+P11K = {j: marcas_exatas(doces, _v11[j], 3) for j in _v11}
+assert P11K == {"Ana": [3, 6], "Belle": [4, 5], "Chloe": [4, 7]}
+P11M = M("A", "p1", P11K["Ana"]) + M("B", "p2", P11K["Belle"]) + M("C", "p3", P11K["Chloe"])
+_d11 = def_sintese("p11", [("Ana", "p1"), ("Belle", "p2"), ("Chloe", "p3")], doces, P11K, _v11,
+                   escolhas=[("Belle", 4), ("Chloe", 7), ("Ana", 6)])
+LINHAS["p11v"] = linha(doces, [], idp="n")
+LINHAS["p11m"] = linha(doces, P11M, idp="n")
+LINHAS["p11s"] = linha(doces, P11M, dono={**faixa(1, 3, "p1"), 5: "p2", **faixa(8, 9, "p3")}, sobras={4, 6, 7}, idp="n")
+assert _d11["seg"] == {"Ana": (1, 3), "Belle": (5, 5), "Chloe": (8, 9)} and _d11["sobras"] == [4, 6, 7]
+assert _d11["vale"] == {"Ana": 3, "Belle": 1, "Chloe": 4} == _d11["pj"]
+assert _d11["final"] == {"Ana": 4, "Belle": 2, "Chloe": 6}
+
+# Problema 12 — Tannenbaum, ex. 60: 3 Choko (🍫), 3 Frooto (🍭), 6 Rollo (🍪), 3 Minto (🍬), quatro jogadores
+RO = "🍪"
+d15 = [S] * 3 + [K] * 3 + [RO] * 6 + [C] * 3
+_v12 = {"Arne": {S: 0, C: 1, K: 1, RO: 1}, "Bruno": {S: 1, C: 0, K: 1, RO: 1},
+        "Chloe": {S: 3, C: 1, K: 0, RO: 0}, "Daphne": {S: 0, C: 0, K: 2, RO: 3}}
+P12K = {j: marcas_exatas(d15, _v12[j], 4) for j in _v12}
+assert P12K == {"Arne": [6, 9, 12], "Bruno": [3, 6, 9], "Chloe": [1, 2, 3], "Daphne": [6, 8, 10]}
+P12M = (M("A", "p1", P12K["Arne"]) + M("B", "p2", P12K["Bruno"]) + M("C", "p3", P12K["Chloe"]) +
+        M("D", "p4", P12K["Daphne"]))
+_d12 = def_sintese("p12", [("Arne", "p1"), ("Bruno", "p2"), ("Chloe", "p3"), ("Daphne", "p4")], d15, P12K, _v12, compacta=True)
+LINHAS["p12v"] = linha(d15, [], compacta=True, idp="o")
+LINHAS["p12m"] = linha(d15, P12M, compacta=True, idp="o")
+LINHAS["p12s"] = linha(d15, P12M, dono={1: "p3", **faixa(4, 6, "p2"), **faixa(9, 10, "p4"), **faixa(13, 15, "p1")},
+                       sobras={2, 3, 7, 8, 11, 12}, compacta=True, idp="o")
+assert _d12["seg"] == {"Chloe": (1, 1), "Bruno": (4, 6), "Daphne": (9, 10), "Arne": (13, 15)}
+assert _d12["sobras"] == [2, 3, 7, 8, 11, 12] and _d12["vale"] == _d12["pj"] == {"Arne": 3, "Bruno": 3, "Chloe": 3, "Daphne": 6}
+# (c) no excedente há 2 🍫 e 4 🍪: a Chloe quer 🍫; o Arne e a Daphne querem 🍪; ao Bruno é indiferente → chega para todos
+_sob12 = [d15[k - 1] for k in _d12["sobras"]]
+assert _sob12.count(S) == 2 and _sob12.count(RO) == 4
+
+
 if __name__ == "__main__":
     aqui = pathlib.Path(__file__).parent
     modelo = (aqui / "_03_marcadores_modelo.qmd").read_text()

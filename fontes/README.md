@@ -60,7 +60,7 @@ Para publicar: `git commit` e `git push` em `~/site/macs-a-z`. Perguntar antes a
 | **Ajuste na Partilha** | 2025 Ép. esp. · 2023 1.ª F · 2021 1.ª F · 2020 1.ª F · 2018 1.ª F · 2016 Ép. esp. · 2015 Ép. esp. · 2015 2.ª F |
 | **Marcadores** | 2026 2.ª F · 2024 Ép. esp. · 2019 1.ª F |
 
-Os problemas das licitações são itens de exame. Os do Ajuste e dos Marcadores vêm das fichas e testes da ESA e de livros (Tannenbaum; Brams e Taylor).
+Os problemas das licitações são itens de exame. Os do Ajuste vêm das fichas e testes da ESA e de livros (Tannenbaum; Brams e Taylor). Nos Marcadores, os Problemas 1–6 vêm das fichas, testes e livros; desde 2026-12-04 há também os três itens de exame (7 = 2019 1.ª F, 8 = 2024 Ép. esp., 9 = 2026 2.ª F; no 9, X e Y são marcas de dono desconhecido, classe `.mk.px`, resolvido nos dois casos) e os exercícios 58–60 do cap. 3 de Tannenbaum, *Excursions in Modern Mathematics* (10–12; marcas calculadas por `marcas_exatas` em `linhas.py`, com `assert`).
 
 ## Erros encontrados nas fontes antigas
 - **Teste de 06/12/2018 (V2.5), q. 5 (Ajuste na Partilha):** as opções usam 53 em vez de 55, por isso nenhuma está correta.

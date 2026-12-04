@@ -129,6 +129,7 @@ $p1: $azul; $p2: $vermelho; $p3: $laranja; $p4: $violeta;
 .reveal .linha .mk sub { font-size: 10px; }
 .reveal .linha .mk.p1 { background: $p1; } .reveal .linha .mk.p2 { background: $p2; }
 .reveal .linha .mk.p3 { background: $p3; } .reveal .linha .mk.p4 { background: $p4; }
+.reveal .linha .mk.px { background: #64748b; }   // marca de dono desconhecido (marcadores, Problema 9: X e Y)
 .reveal .linha .it.p1 { background: lighten($p1, 45%); border-color: $p1; }
 .reveal .linha .it.p2 { background: lighten($p2, 42%); border-color: $p2; }
 .reveal .linha .it.p3 { background: lighten($p3, 45%); border-color: $p3; }

@@ -281,6 +281,12 @@ primeiro jogador da lista; na prática o empate decide-se por sorteio (Problema 
     <li><a href="#/mk-p4">Há inveja? — a Rita, o Bruno e a Carla</a></li>
     <li><a href="#/mk-p5">Quando não há cortes exatos — banda desenhada e marcas aproximadas</a></li>
     <li><a href="#/mk-p6">Doces com valores — o Teodoro, a Vanessa e o Rudy</a></li>
+    <li><a href="#/mk-p7">O blogue — Exame 2019, 1.ª fase: dez caixas e um sorteio</a></li>
+    <li><a href="#/mk-p8">As levadas da Madeira — Exame 2024, Época especial: duas marcas no mesmo sítio</a></li>
+    <li><a href="#/mk-p9">Os carros de apoio da Volta — Exame 2026, 2.ª fase: marcas de dono desconhecido</a></li>
+    <li><a href="#/mk-p10">Ópera, Grateful Dead e Beach Boys — colocar as marcas e escolher do excedente</a></li>
+    <li><a href="#/mk-p11">Choko, Minto e Frooto — um doce que vale o dobro</a></li>
+    <li><a href="#/mk-p12">Quatro amigos, quatro doces — haverá discussões no excedente?</a></li>
   </ol>
 </div>
 ```
@@ -886,5 +892,446 @@ ${Object.keys(MK).map(p => {
 })}</table>
 ${P.emp.length ? html`<p class="neg">⚠ Empate (${P.emp.join("; ")}): seria decidido por sorteio; aqui ficou com o primeiro.</p>` : ""}</div>`}`
 ```
+:::
+:::
+
+## Problema 7 · O blogue [exame]{.etiqueta} {#mk-p7 auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it " data-id="git1"><span class="e">📦</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="git2"><span class="e">📦</span><span class="n">2</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="gmkL1">L<sub>1</sub></span></div><div class="barra" data-id="gb2"></div></div><div class="it " data-id="git3"><span class="e">📦</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="gmkP1">P<sub>1</sub></span></div><div class="barra" data-id="gb3"></div></div><div class="it " data-id="git4"><span class="e">📦</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="gmkR1">R<sub>1</sub></span></div><div class="barra" data-id="gb4"></div></div><div class="it " data-id="git5"><span class="e">📦</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="git6"><span class="e">📦</span><span class="n">6</span></div><div class="gap"></div><div class="it " data-id="git7"><span class="e">📦</span><span class="n">7</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="gmkL2">L<sub>2</sub></span><span class="mk p2" data-id="gmkP2">P<sub>2</sub></span></div><div class="barra" data-id="gb7"></div></div><div class="it " data-id="git8"><span class="e">📦</span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="gmkR2">R<sub>2</sub></span></div><div class="barra" data-id="gb8"></div></div><div class="it " data-id="git9"><span class="e">📦</span><span class="n">9</span></div><div class="gap"></div><div class="it " data-id="git10"><span class="e">📦</span><span class="n">10</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="55%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="feito" data-id="r-Laura"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Laura</td><td>2, 7</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Paulo"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Paulo</td><td>3, 7</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Rita"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Rita</td><td>4, 8</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="45%" .texto-passo}
+A **Laura**, o **Paulo** e a **Rita** vão criar um blogue. A primeira página tem **10 caixas**, de C1 a C10, e cada um fica responsável pelo conteúdo de algumas. Para as dividir, dispõem as caixas em linha, por ordem crescente, e usam o método dos marcadores. As caixas que sobrarem são sorteadas.
+
+[Distribui as caixas pelos três amigos e indica as que vão a sorteio.]{.pergunta .fragment}
+
+[Exame Nacional de MACS, 2019, 1.ª fase (adaptado)]{.fonte}
+:::
+:::
+
+## Problema 7 · Resolução {auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it p1" data-id="git1"><span class="e">📦</span><span class="n">1</span></div><div class="gap"></div><div class="it p1" data-id="git2"><span class="e">📦</span><span class="n">2</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="gmkL1">L<sub>1</sub></span></div><div class="barra" data-id="gb2"></div></div><div class="it sobra" data-id="git3"><span class="e">📦</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="gmkP1">P<sub>1</sub></span></div><div class="barra" data-id="gb3"></div></div><div class="it p2" data-id="git4"><span class="e">📦</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="gmkR1">R<sub>1</sub></span></div><div class="barra" data-id="gb4"></div></div><div class="it p2" data-id="git5"><span class="e">📦</span><span class="n">5</span></div><div class="gap"></div><div class="it p2" data-id="git6"><span class="e">📦</span><span class="n">6</span></div><div class="gap"></div><div class="it p2" data-id="git7"><span class="e">📦</span><span class="n">7</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="gmkL2">L<sub>2</sub></span><span class="mk p2" data-id="gmkP2">P<sub>2</sub></span></div><div class="barra" data-id="gb7"></div></div><div class="it sobra" data-id="git8"><span class="e">📦</span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="gmkR2">R<sub>2</sub></span></div><div class="barra" data-id="gb8"></div></div><div class="it p3" data-id="git9"><span class="e">📦</span><span class="n">9</span></div><div class="gap"></div><div class="it p3" data-id="git10"><span class="e">📦</span><span class="n">10</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="55%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="atual" data-id="r-Laura"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p1"></span> Laura</td><td>2, 7</td><td>1–2</td></tr><tr class="atual" data-id="r-Paulo"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p2"></span> Paulo</td><td>3, 7</td><td>4–7</td></tr><tr class="atual" data-id="r-Rita"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p3"></span> Rita</td><td>4, 8</td><td>9–10</td></tr><tr class="atual" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">3, 8</td></tr></table></div>
+```
+:::
+::: {.column width="45%" .texto-passo}
+1. Primeira 1.ª marca: $L_1$ (depois da C2) → **Laura**: C1 e C2.
+2. Primeira 2.ª marca do Paulo e da Rita: $P_2$ (7) antes de $R_2$ (8) → **Paulo**: C4 a C7.
+3. **Rita**: C9 e C10.
+
+::: {.destaque .fragment}
+**Sorteio:** C3 e C8.
+:::
+:::
+:::
+
+## Problema 8 · As levadas da Madeira [exame]{.etiqueta} {#mk-p8 auto-animate=true}
+
+```{=html}
+<div class="linha compacta"><div class="it " data-id="hit1"><span class="e">💧</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="hit2"><span class="e">💧</span><span class="n">2</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="hmkF1">F<sub>1</sub></span></div><div class="barra" data-id="hb2"></div></div><div class="it " data-id="hit3"><span class="e">💧</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="hmkH1">H<sub>1</sub></span></div><div class="barra" data-id="hb3"></div></div><div class="it " data-id="hit4"><span class="e">💧</span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="hit5"><span class="e">💧</span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="hmkJ1">J<sub>1</sub></span></div><div class="barra" data-id="hb5"></div></div><div class="it " data-id="hit6"><span class="e">💧</span><span class="n">6</span></div><div class="gap"></div><div class="it " data-id="hit7"><span class="e">💧</span><span class="n">7</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="hmkJ2">J<sub>2</sub></span></div><div class="barra" data-id="hb7"></div></div><div class="it " data-id="hit8"><span class="e">💧</span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="hmkF2">F<sub>2</sub></span><span class="mk p2" data-id="hmkH2">H<sub>2</sub></span></div><div class="barra" data-id="hb8"></div></div><div class="it " data-id="hit9"><span class="e">💧</span><span class="n">9</span></div><div class="gap"></div><div class="it " data-id="hit10"><span class="e">💧</span><span class="n">10</span></div><div class="gap"></div><div class="it " data-id="hit11"><span class="e">💧</span><span class="n">11</span></div><div class="gap"></div><div class="it " data-id="hit12"><span class="e">💧</span><span class="n">12</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="52%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="feito" data-id="r-Fernando"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Fernando</td><td>2, 8</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Helena"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Helena</td><td>3, 8</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Joana"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Joana</td><td>5, 7</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="48%" .texto-passo .compacto}
+Uma empresa vai dividir **12 levadas**, de L1 a L12, pelos guias **Fernando**, **Helena** e **Joana**, com o método dos marcadores. As levadas que sobrarem são sorteadas.
+
+Completa: *Antes do sorteio, à Joana são atribuídas as levadas* **I**, *à Helena* **II** *levadas e ao Fernando* **III** *levadas. As levadas* **IV** *são duas das que vão a sorteio.*
+
+|      | I        | II     | III    | IV      |
+|:-----|:---------|:-------|:-------|:--------|
+| a)   | L1 a L5  | três   | duas   | L3 e L8 |
+| b)   | L6 e L7  | quatro | quatro | L3 e L6 |
+| c)   | L8 a L12 | cinco  | oito   | L8 e L9 |
+
+[Exame Nacional de MACS, 2024, Época especial (adaptado)]{.fonte}
+:::
+:::
+
+## Problema 8 · Resolução {auto-animate=true}
+
+```{=html}
+<div class="linha compacta"><div class="it p1" data-id="hit1"><span class="e">💧</span><span class="n">1</span></div><div class="gap"></div><div class="it p1" data-id="hit2"><span class="e">💧</span><span class="n">2</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="hmkF1">F<sub>1</sub></span></div><div class="barra" data-id="hb2"></div></div><div class="it sobra" data-id="hit3"><span class="e">💧</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="hmkH1">H<sub>1</sub></span></div><div class="barra" data-id="hb3"></div></div><div class="it sobra" data-id="hit4"><span class="e">💧</span><span class="n">4</span></div><div class="gap"></div><div class="it sobra" data-id="hit5"><span class="e">💧</span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="hmkJ1">J<sub>1</sub></span></div><div class="barra" data-id="hb5"></div></div><div class="it p3" data-id="hit6"><span class="e">💧</span><span class="n">6</span></div><div class="gap"></div><div class="it p3" data-id="hit7"><span class="e">💧</span><span class="n">7</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="hmkJ2">J<sub>2</sub></span></div><div class="barra" data-id="hb7"></div></div><div class="it sobra" data-id="hit8"><span class="e">💧</span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="hmkF2">F<sub>2</sub></span><span class="mk p2" data-id="hmkH2">H<sub>2</sub></span></div><div class="barra" data-id="hb8"></div></div><div class="it p2" data-id="hit9"><span class="e">💧</span><span class="n">9</span></div><div class="gap"></div><div class="it p2" data-id="hit10"><span class="e">💧</span><span class="n">10</span></div><div class="gap"></div><div class="it p2" data-id="hit11"><span class="e">💧</span><span class="n">11</span></div><div class="gap"></div><div class="it p2" data-id="hit12"><span class="e">💧</span><span class="n">12</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="55%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="atual" data-id="r-Fernando"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p1"></span> Fernando</td><td>2, 8</td><td>1–2</td></tr><tr class="atual" data-id="r-Helena"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p2"></span> Helena</td><td>3, 8</td><td>9–12</td></tr><tr class="atual" data-id="r-Joana"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p3"></span> Joana</td><td>5, 7</td><td>6–7</td></tr><tr class="atual" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">3, 4, 5, 8</td></tr></table></div>
+```
+:::
+::: {.column width="45%" .texto-passo}
+1. Primeira 1.ª marca: $F_1$ (depois da L2) → **Fernando**: L1 e L2.
+2. Primeira 2.ª marca da Helena e da Joana: $J_2$ (7) antes de $H_2$ (8) → **Joana**: L6 e L7.
+3. **Helena**: L9 a L12.
+
+$F_2$ e $H_2$ estão no mesmo sítio, mas o Fernando já tem a sua parte: não há empate a decidir.
+
+::: {.destaque .fragment}
+Sorteio: L3, L4, L5 e L8. **I** b) · **II** b) · **III** a) · **IV** a)
+:::
+:::
+:::
+
+## Problema 9 · Os carros de apoio da Volta [exame]{.etiqueta} {#mk-p9 auto-animate=true}
+
+```{=html}
+<div class="linha compacta"><div class="it " data-id="kit1"><span class="e">🚗</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="kit2"><span class="e">🚗</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="kit3"><span class="e">🚗</span><span class="n">3</span></div><div class="gap"></div><div class="it " data-id="kit4"><span class="e">🚗</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="kmkM1">M<sub>1</sub></span></div><div class="barra" data-id="kb4"></div></div><div class="it " data-id="kit5"><span class="e">🚗</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="kit6"><span class="e">🚗</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="kmkA1">A<sub>1</sub></span><span class="mk p3" data-id="kmkP1">P<sub>1</sub></span></div><div class="barra" data-id="kb6"></div></div><div class="it " data-id="kit7"><span class="e">🚗</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="kit8"><span class="e">🚗</span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="kmkM2">M<sub>2</sub></span></div><div class="barra" data-id="kb8"></div></div><div class="it " data-id="kit9"><span class="e">🚗</span><span class="n">9</span></div><div class="gap"></div><div class="it " data-id="kit10"><span class="e">🚗</span><span class="n">10</span></div><div class="gap"><div class="barras"><span class="mk px" data-id="kmkX">X<sub></sub></span></div><div class="barra" data-id="kb10"></div></div><div class="it " data-id="kit11"><span class="e">🚗</span><span class="n">11</span></div><div class="gap"><div class="barras"><span class="mk px" data-id="kmkY">Y<sub></sub></span></div><div class="barra" data-id="kb11"></div></div><div class="it " data-id="kit12"><span class="e">🚗</span><span class="n">12</span></div><div class="gap"></div><div class="it " data-id="kit13"><span class="e">🚗</span><span class="n">13</span></div><div class="gap"></div><div class="it " data-id="kit14"><span class="e">🚗</span><span class="n">14</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="52%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="futuro" data-id="r-Álvaro"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Álvaro</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-Manuela"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Manuela</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-Paula"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Paula</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="48%" .texto-passo .compacto}
+O **Álvaro**, a **Manuela** e a **Paula** dividem **14 carros** de apoio, de C1 a C14, pelo método dos marcadores; os que sobrarem são sorteados. Conhecem-se as marcas da Manuela, $M_1$ e $M_2$, e as primeiras do Álvaro e da Paula, $A_1$ e $P_1$. **X** e **Y** são as segundas marcas do Álvaro e da Paula, **não necessariamente por esta ordem**.
+
+::: {.incremental .pequeno}
+a) Sem contar o sorteio, qual é o número mínimo de carros atribuídos a um voluntário?
+b) Com que carros fica a Manuela?
+c) Que carros vão a sorteio?
+d) Se o carro C9 for atribuído à Paula, com quantos carros fica ela, no mínimo?
+:::
+
+[Exame Nacional de MACS, 2026, 2.ª fase (adaptado; no exame era um item de completamento)]{.fonte}
+:::
+:::
+
+## Problema 9 · Se X for do Álvaro {auto-animate=true}
+
+```{=html}
+<div class="linha compacta"><div class="it p2" data-id="kit1"><span class="e">🚗</span><span class="n">1</span></div><div class="gap"></div><div class="it p2" data-id="kit2"><span class="e">🚗</span><span class="n">2</span></div><div class="gap"></div><div class="it p2" data-id="kit3"><span class="e">🚗</span><span class="n">3</span></div><div class="gap"></div><div class="it p2" data-id="kit4"><span class="e">🚗</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="kmkM1">M<sub>1</sub></span></div><div class="barra" data-id="kb4"></div></div><div class="it sobra" data-id="kit5"><span class="e">🚗</span><span class="n">5</span></div><div class="gap"></div><div class="it sobra" data-id="kit6"><span class="e">🚗</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="kmkA1">A<sub>1</sub></span><span class="mk p3" data-id="kmkP1">P<sub>1</sub></span></div><div class="barra" data-id="kb6"></div></div><div class="it p1" data-id="kit7"><span class="e">🚗</span><span class="n">7</span></div><div class="gap"></div><div class="it p1" data-id="kit8"><span class="e">🚗</span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="kmkM2">M<sub>2</sub></span></div><div class="barra" data-id="kb8"></div></div><div class="it p1" data-id="kit9"><span class="e">🚗</span><span class="n">9</span></div><div class="gap"></div><div class="it p1" data-id="kit10"><span class="e">🚗</span><span class="n">10</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="kmkX">X<sub></sub></span></div><div class="barra" data-id="kb10"></div></div><div class="it sobra" data-id="kit11"><span class="e">🚗</span><span class="n">11</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="kmkY">Y<sub></sub></span></div><div class="barra" data-id="kb11"></div></div><div class="it p3" data-id="kit12"><span class="e">🚗</span><span class="n">12</span></div><div class="gap"></div><div class="it p3" data-id="kit13"><span class="e">🚗</span><span class="n">13</span></div><div class="gap"></div><div class="it p3" data-id="kit14"><span class="e">🚗</span><span class="n">14</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="55%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="atual" data-id="r-Álvaro"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p1"></span> Álvaro</td><td>6, 10</td><td>7–10</td></tr><tr class="atual" data-id="r-Manuela"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p2"></span> Manuela</td><td>4, 8</td><td>1–4</td></tr><tr class="atual" data-id="r-Paula"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p3"></span> Paula</td><td>6, 11</td><td>12–14</td></tr><tr class="atual" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">5, 6, 11</td></tr></table></div>
+```
+:::
+::: {.column width="45%" .texto-passo}
+1. Primeira 1.ª marca: $M_1$ (depois do C4) → **Manuela**: C1 a C4. ($A_1$ e $P_1$ estão no mesmo sítio, mas $M_1$ vem antes: não há empate.)
+2. Segundas marcas do Álvaro e da Paula: X (10) antes de Y (11) → **Álvaro**: C7 a C10.
+3. **Paula**: C12 a C14.
+
+Sorteio: C5, C6 e C11.
+:::
+:::
+
+## Problema 9 · Se X for da Paula {auto-animate=true}
+
+```{=html}
+<div class="linha compacta"><div class="it p2" data-id="kit1"><span class="e">🚗</span><span class="n">1</span></div><div class="gap"></div><div class="it p2" data-id="kit2"><span class="e">🚗</span><span class="n">2</span></div><div class="gap"></div><div class="it p2" data-id="kit3"><span class="e">🚗</span><span class="n">3</span></div><div class="gap"></div><div class="it p2" data-id="kit4"><span class="e">🚗</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="kmkM1">M<sub>1</sub></span></div><div class="barra" data-id="kb4"></div></div><div class="it sobra" data-id="kit5"><span class="e">🚗</span><span class="n">5</span></div><div class="gap"></div><div class="it sobra" data-id="kit6"><span class="e">🚗</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="kmkA1">A<sub>1</sub></span><span class="mk p3" data-id="kmkP1">P<sub>1</sub></span></div><div class="barra" data-id="kb6"></div></div><div class="it p3" data-id="kit7"><span class="e">🚗</span><span class="n">7</span></div><div class="gap"></div><div class="it p3" data-id="kit8"><span class="e">🚗</span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="kmkM2">M<sub>2</sub></span></div><div class="barra" data-id="kb8"></div></div><div class="it p3" data-id="kit9"><span class="e">🚗</span><span class="n">9</span></div><div class="gap"></div><div class="it p3" data-id="kit10"><span class="e">🚗</span><span class="n">10</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="kmkX">X<sub></sub></span></div><div class="barra" data-id="kb10"></div></div><div class="it sobra" data-id="kit11"><span class="e">🚗</span><span class="n">11</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="kmkY">Y<sub></sub></span></div><div class="barra" data-id="kb11"></div></div><div class="it p1" data-id="kit12"><span class="e">🚗</span><span class="n">12</span></div><div class="gap"></div><div class="it p1" data-id="kit13"><span class="e">🚗</span><span class="n">13</span></div><div class="gap"></div><div class="it p1" data-id="kit14"><span class="e">🚗</span><span class="n">14</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="55%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Marcas</th><th>Recebe</th></tr><tr class="atual" data-id="r-Álvaro"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p1"></span> Álvaro</td><td>6, 11</td><td>12–14</td></tr><tr class="atual" data-id="r-Manuela"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p2"></span> Manuela</td><td>4, 8</td><td>1–4</td></tr><tr class="atual" data-id="r-Paula"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p3"></span> Paula</td><td>6, 10</td><td>7–10</td></tr><tr class="atual" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="2" class="span">5, 6, 11</td></tr></table></div>
+```
+:::
+::: {.column width="45%" .texto-passo}
+Troca só quem fica com C7–C10 e quem fica com C12–C14; a Manuela e o sorteio não mudam.
+
+::: {.destaque .fragment}
+a) **três** (C12 a C14) · b) **C1 a C4** · c) **C5, C6** (e C11) · d) C9 está em C7–C10, por isso X é da Paula: **quatro** carros.
+:::
+:::
+:::
+
+## Problema 10 · Ópera, Grateful Dead e Beach Boys [preferências]{.etiqueta} {#mk-p10 auto-animate=true}
+
+```{=html}
+<div class="linha compacta"><div class="it " data-id="mit1"><span class="e letra">O</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="mit2"><span class="e letra">O</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="mit3"><span class="e letra">O</span><span class="n">3</span></div><div class="gap"></div><div class="it " data-id="mit4"><span class="e letra">G</span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="mit5"><span class="e letra">G</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="mit6"><span class="e letra">G</span><span class="n">6</span></div><div class="gap"></div><div class="it " data-id="mit7"><span class="e letra">B</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="mit8"><span class="e letra">B</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="mit9"><span class="e letra">B</span><span class="n">9</span></div><div class="gap"></div><div class="it " data-id="mit10"><span class="e letra">G</span><span class="n">10</span></div><div class="gap"></div><div class="it " data-id="mit11"><span class="e letra">G</span><span class="n">11</span></div><div class="gap"></div><div class="it " data-id="mit12"><span class="e letra">G</span><span class="n">12</span></div><div class="gap"></div><div class="it " data-id="mit13"><span class="e letra">O</span><span class="n">13</span></div><div class="gap"></div><div class="it " data-id="mit14"><span class="e letra">O</span><span class="n">14</span></div><div class="gap"></div><div class="it " data-id="mit15"><span class="e letra">O</span><span class="n">15</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="futuro" data-id="r-Queenie"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Queenie</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-Roxy"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Roxy</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-Sophie"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Sophie</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo .compacto}
+A **Queenie**, a **Roxy** e a **Sophie** dividem 15 CD: 6 de ópera (**O**), 6 dos Grateful Dead (**G**) e 3 dos Beach Boys (**B**).
+
+- A **Queenie** adora os B e detesta os G e os O.
+- A **Roxy** gosta dos G e dos B por igual e detesta os O.
+- A **Sophie** gosta dos O e dos G por igual e detesta os B.
+
+::: {.incremental .pequeno}
+a) Coloca as marcas de cada uma ($Q_1$, $Q_2$, $R_1$, …).
+b) Faz a atribuição e indica o excedente.
+c) Cada uma escolhe um CD do excedente: primeiro a Queenie, depois a Sophie e por fim a Roxy. Que CD escolhe cada uma?
+:::
+
+[Adaptado de Tannenbaum, *Excursions in Modern Mathematics*, cap. 3, ex. 58]{.fonte}
+:::
+:::
+
+## Problema 10 · a) As marcas {auto-animate=true}
+
+```{=html}
+<div class="linha compacta"><div class="it " data-id="mit1"><span class="e letra">O</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="mit2"><span class="e letra">O</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="mit3"><span class="e letra">O</span><span class="n">3</span></div><div class="gap"></div><div class="it " data-id="mit4"><span class="e letra">G</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="mmkS1">S<sub>1</sub></span></div><div class="barra" data-id="mb4"></div></div><div class="it " data-id="mit5"><span class="e letra">G</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="mit6"><span class="e letra">G</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="mmkR1">R<sub>1</sub></span></div><div class="barra" data-id="mb6"></div></div><div class="it " data-id="mit7"><span class="e letra">B</span><span class="n">7</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="mmkQ1">Q<sub>1</sub></span></div><div class="barra" data-id="mb7"></div></div><div class="it " data-id="mit8"><span class="e letra">B</span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="mmkQ2">Q<sub>2</sub></span></div><div class="barra" data-id="mb8"></div></div><div class="it " data-id="mit9"><span class="e letra">B</span><span class="n">9</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="mmkR2">R<sub>2</sub></span></div><div class="barra" data-id="mb9"></div></div><div class="it " data-id="mit10"><span class="e letra">G</span><span class="n">10</span></div><div class="gap"></div><div class="it " data-id="mit11"><span class="e letra">G</span><span class="n">11</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="mmkS2">S<sub>2</sub></span></div><div class="barra" data-id="mb11"></div></div><div class="it " data-id="mit12"><span class="e letra">G</span><span class="n">12</span></div><div class="gap"></div><div class="it " data-id="mit13"><span class="e letra">O</span><span class="n">13</span></div><div class="gap"></div><div class="it " data-id="mit14"><span class="e letra">O</span><span class="n">14</span></div><div class="gap"></div><div class="it " data-id="mit15"><span class="e letra">O</span><span class="n">15</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Queenie"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Queenie</td><td>1</td><td>7, 8</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Roxy"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Roxy</td><td>3</td><td>6, 9</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Sophie"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Sophie</td><td>4</td><td>4, 11</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+- **Queenie:** 3 B → **1** em cada segmento: depois do 7 e do 8.
+- **Roxy:** 9 CD de que gosta (4 a 12) → **3** em cada: depois do 6 e do 9.
+- **Sophie:** 12 CD de que gosta → **4** em cada: depois do 4 e do 11 (os B, do 7 ao 9, não contam).
+:::
+:::
+
+## Problema 10 · b) Atribuição {auto-animate=true}
+
+```{=html}
+<div class="linha compacta"><div class="it p3" data-id="mit1"><span class="e letra">O</span><span class="n">1</span></div><div class="gap"></div><div class="it p3" data-id="mit2"><span class="e letra">O</span><span class="n">2</span></div><div class="gap"></div><div class="it p3" data-id="mit3"><span class="e letra">O</span><span class="n">3</span></div><div class="gap"></div><div class="it p3" data-id="mit4"><span class="e letra">G</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="mmkS1">S<sub>1</sub></span></div><div class="barra" data-id="mb4"></div></div><div class="it sobra" data-id="mit5"><span class="e letra">G</span><span class="n">5</span></div><div class="gap"></div><div class="it sobra" data-id="mit6"><span class="e letra">G</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="mmkR1">R<sub>1</sub></span></div><div class="barra" data-id="mb6"></div></div><div class="it sobra" data-id="mit7"><span class="e letra">B</span><span class="n">7</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="mmkQ1">Q<sub>1</sub></span></div><div class="barra" data-id="mb7"></div></div><div class="it p1" data-id="mit8"><span class="e letra">B</span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="mmkQ2">Q<sub>2</sub></span></div><div class="barra" data-id="mb8"></div></div><div class="it sobra" data-id="mit9"><span class="e letra">B</span><span class="n">9</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="mmkR2">R<sub>2</sub></span></div><div class="barra" data-id="mb9"></div></div><div class="it p2" data-id="mit10"><span class="e letra">G</span><span class="n">10</span></div><div class="gap"></div><div class="it p2" data-id="mit11"><span class="e letra">G</span><span class="n">11</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="mmkS2">S<sub>2</sub></span></div><div class="barra" data-id="mb11"></div></div><div class="it p2" data-id="mit12"><span class="e letra">G</span><span class="n">12</span></div><div class="gap"></div><div class="it p2" data-id="mit13"><span class="e letra">O</span><span class="n">13</span></div><div class="gap"></div><div class="it p2" data-id="mit14"><span class="e letra">O</span><span class="n">14</span></div><div class="gap"></div><div class="it p2" data-id="mit15"><span class="e letra">O</span><span class="n">15</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="atual" data-id="r-Queenie"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p1"></span> Queenie</td><td>1</td><td>7, 8</td><td>8 B</td><td><span class="pos">1 ✔</span></td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Roxy"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p2"></span> Roxy</td><td>3</td><td>6, 9</td><td>10–15 GGGOOO</td><td><span class="pos">3 ✔</span></td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Sophie"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p3"></span> Sophie</td><td>4</td><td>4, 11</td><td>1–4 OOOG</td><td><span class="pos">4 ✔</span></td><td>&nbsp;</td></tr><tr class="atual" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">5G, 6G, 7B, 9B</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+$S_1$ (4) → **Sophie**: 1–4. Depois, $Q_2$ (8) antes de $R_2$ (9) → **Queenie**: 8. **Roxy**: 10–15.
+
+Excedente: **5, 6 (G) e 7, 9 (B)**.
+:::
+:::
+
+## Problema 10 · c) O excedente {auto-animate=true}
+
+```{=html}
+<div class="linha compacta"><div class="it p3" data-id="mit1"><span class="e letra">O</span><span class="n">1</span></div><div class="gap"></div><div class="it p3" data-id="mit2"><span class="e letra">O</span><span class="n">2</span></div><div class="gap"></div><div class="it p3" data-id="mit3"><span class="e letra">O</span><span class="n">3</span></div><div class="gap"></div><div class="it p3" data-id="mit4"><span class="e letra">G</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="mmkS1">S<sub>1</sub></span></div><div class="barra" data-id="mb4"></div></div><div class="it sobra" data-id="mit5"><span class="e letra">G</span><span class="n">5</span></div><div class="gap"></div><div class="it sobra" data-id="mit6"><span class="e letra">G</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="mmkR1">R<sub>1</sub></span></div><div class="barra" data-id="mb6"></div></div><div class="it sobra" data-id="mit7"><span class="e letra">B</span><span class="n">7</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="mmkQ1">Q<sub>1</sub></span></div><div class="barra" data-id="mb7"></div></div><div class="it p1" data-id="mit8"><span class="e letra">B</span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="mmkQ2">Q<sub>2</sub></span></div><div class="barra" data-id="mb8"></div></div><div class="it sobra" data-id="mit9"><span class="e letra">B</span><span class="n">9</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="mmkR2">R<sub>2</sub></span></div><div class="barra" data-id="mb9"></div></div><div class="it p2" data-id="mit10"><span class="e letra">G</span><span class="n">10</span></div><div class="gap"></div><div class="it p2" data-id="mit11"><span class="e letra">G</span><span class="n">11</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="mmkS2">S<sub>2</sub></span></div><div class="barra" data-id="mb11"></div></div><div class="it p2" data-id="mit12"><span class="e letra">G</span><span class="n">12</span></div><div class="gap"></div><div class="it p2" data-id="mit13"><span class="e letra">O</span><span class="n">13</span></div><div class="gap"></div><div class="it p2" data-id="mit14"><span class="e letra">O</span><span class="n">14</span></div><div class="gap"></div><div class="it p2" data-id="mit15"><span class="e letra">O</span><span class="n">15</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Queenie"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p1"></span> Queenie</td><td>1</td><td>7, 8</td><td>8 B</td><td><span class="pos">1 ✔</span></td><td><b>2</b></td></tr><tr class="feito" data-id="r-Roxy"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p2"></span> Roxy</td><td>3</td><td>6, 9</td><td>10–15 GGGOOO</td><td><span class="pos">3 ✔</span></td><td><b>4</b></td></tr><tr class="feito" data-id="r-Sophie"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p3"></span> Sophie</td><td>4</td><td>4, 11</td><td>1–4 OOOG</td><td><span class="pos">4 ✔</span></td><td><b>5</b></td></tr><tr class="feito" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">5G, 6G, 7B, 9B → Queenie: 7B; Sophie: 5G; Roxy: 6G</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+A Queenie escolhe um B (7 ou 9), a Sophie um G (5 ou 6) e a Roxy fica com um G ou um B, que para ela valem o mesmo. Sobra um CD.
+
+::: {.destaque .teal .fragment}
+Todas acabam **acima** da parte justa: Queenie 2 (parte justa 1), Roxy 4 (3), Sophie 5 (4).
+:::
+:::
+:::
+
+## Problema 11 · Choko, Minto e Frooto [valores]{.etiqueta} {#mk-p11 auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it " data-id="nit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="nit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="nit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"></div><div class="it " data-id="nit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="nit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="nit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"></div><div class="it " data-id="nit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="nit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="nit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="futuro" data-id="r-Ana"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Ana</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-Belle"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Belle</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-Chloe"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Chloe</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+A **Ana**, a **Belle** e a **Chloe** dividem 3 Choko (🍫), 3 Minto (🍬) e 3 Frooto (🍭).
+
+- A **Ana** gosta dos três por igual.
+- A **Belle** adora 🍬 e detesta 🍫 e 🍭.
+- A **Chloe** gosta de 🍭 o dobro de 🍫 e de 🍬.
+
+::: {.incremental .pequeno}
+a) Coloca as marcas de cada uma. (Sugestão: calcula primeiro o valor de cada doce, para cada uma.)
+b) Faz a atribuição e indica o excedente.
+c) No excedente, escolhe primeiro a Belle, depois a Chloe e por fim a Ana. Com que doces fica cada uma?
+:::
+
+[Adaptado de Tannenbaum, *Excursions in Modern Mathematics*, cap. 3, ex. 59]{.fonte}
+:::
+:::
+
+## Problema 11 · a) As marcas {auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it " data-id="nit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="nit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="nit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="nmkA1">A<sub>1</sub></span></div><div class="barra" data-id="nb3"></div></div><div class="it " data-id="nit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="nmkB1">B<sub>1</sub></span><span class="mk p3" data-id="nmkC1">C<sub>1</sub></span></div><div class="barra" data-id="nb4"></div></div><div class="it " data-id="nit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="nmkB2">B<sub>2</sub></span></div><div class="barra" data-id="nb5"></div></div><div class="it " data-id="nit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="nmkA2">A<sub>2</sub></span></div><div class="barra" data-id="nb6"></div></div><div class="it " data-id="nit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="nmkC2">C<sub>2</sub></span></div><div class="barra" data-id="nb7"></div></div><div class="it " data-id="nit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="nit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Ana"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Ana</td><td>3</td><td>3, 6</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Belle"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Belle</td><td>1</td><td>4, 5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Chloe"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Chloe</td><td>4</td><td>4, 7</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+- **Ana:** 9 doces → **3** em cada: depois do 3 e do 6.
+- **Belle:** 3 🍬 → **1** em cada: depois do 4 e do 5.
+- **Chloe:** 🍫 e 🍬 valem 1, 🍭 vale 2 → total 12, parte justa **4**: 1–4 ($1+1+1+1$), 5–7 ($1+1+2$), 8–9 ($2+2$). Marcas depois do 4 e do 7.
+:::
+:::
+
+## Problema 11 · b) Atribuição {auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it p1" data-id="nit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it p1" data-id="nit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it p1" data-id="nit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="nmkA1">A<sub>1</sub></span></div><div class="barra" data-id="nb3"></div></div><div class="it sobra" data-id="nit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="nmkB1">B<sub>1</sub></span><span class="mk p3" data-id="nmkC1">C<sub>1</sub></span></div><div class="barra" data-id="nb4"></div></div><div class="it p2" data-id="nit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="nmkB2">B<sub>2</sub></span></div><div class="barra" data-id="nb5"></div></div><div class="it sobra" data-id="nit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="nmkA2">A<sub>2</sub></span></div><div class="barra" data-id="nb6"></div></div><div class="it sobra" data-id="nit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="nmkC2">C<sub>2</sub></span></div><div class="barra" data-id="nb7"></div></div><div class="it p3" data-id="nit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it p3" data-id="nit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="atual" data-id="r-Ana"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p1"></span> Ana</td><td>3</td><td>3, 6</td><td>1–3 🍫🍫🍫</td><td><span class="pos">3 ✔</span></td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Belle"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p2"></span> Belle</td><td>1</td><td>4, 5</td><td>5 🍬</td><td><span class="pos">1 ✔</span></td><td>&nbsp;</td></tr><tr class="atual" data-id="r-Chloe"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p3"></span> Chloe</td><td>4</td><td>4, 7</td><td>8–9 🍭🍭</td><td><span class="pos">4 ✔</span></td><td>&nbsp;</td></tr><tr class="atual" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">4🍬, 6🍬, 7🍭</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+$A_1$ (3) → **Ana**: 1–3. Depois, $B_2$ (5) antes de $C_2$ (7) → **Belle**: 5. **Chloe**: 8–9.
+
+Excedente: **4 (🍬), 6 (🍬) e 7 (🍭)**.
+:::
+:::
+
+## Problema 11 · c) O excedente {auto-animate=true}
+
+```{=html}
+<div class="linha"><div class="it p1" data-id="nit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it p1" data-id="nit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it p1" data-id="nit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="nmkA1">A<sub>1</sub></span></div><div class="barra" data-id="nb3"></div></div><div class="it sobra" data-id="nit4"><span class="e">🍬</span><span class="n">4</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="nmkB1">B<sub>1</sub></span><span class="mk p3" data-id="nmkC1">C<sub>1</sub></span></div><div class="barra" data-id="nb4"></div></div><div class="it p2" data-id="nit5"><span class="e">🍬</span><span class="n">5</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="nmkB2">B<sub>2</sub></span></div><div class="barra" data-id="nb5"></div></div><div class="it sobra" data-id="nit6"><span class="e">🍬</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="nmkA2">A<sub>2</sub></span></div><div class="barra" data-id="nb6"></div></div><div class="it sobra" data-id="nit7"><span class="e">🍭</span><span class="n">7</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="nmkC2">C<sub>2</sub></span></div><div class="barra" data-id="nb7"></div></div><div class="it p3" data-id="nit8"><span class="e">🍭</span><span class="n">8</span></div><div class="gap"></div><div class="it p3" data-id="nit9"><span class="e">🍭</span><span class="n">9</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<div class="tabela-metodo marcadores" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th><th>Com o excedente</th></tr><tr class="feito" data-id="r-Ana"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p1"></span> Ana</td><td>3</td><td>3, 6</td><td>1–3 🍫🍫🍫</td><td><span class="pos">3 ✔</span></td><td><b>4</b></td></tr><tr class="feito" data-id="r-Belle"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p2"></span> Belle</td><td>1</td><td>4, 5</td><td>5 🍬</td><td><span class="pos">1 ✔</span></td><td><b>2</b></td></tr><tr class="feito" data-id="r-Chloe"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p3"></span> Chloe</td><td>4</td><td>4, 7</td><td>8–9 🍭🍭</td><td><span class="pos">4 ✔</span></td><td><b>6</b></td></tr><tr class="feito" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="5" class="span">4🍬, 6🍬, 7🍭 → Belle: 4🍬; Chloe: 7🍭; Ana: 6🍬</td></tr></table></div>
+```
+:::
+::: {.column width="42%" .texto-passo}
+A Belle escolhe um 🍬 (4), a Chloe o 🍭 (7) e a Ana fica com o outro 🍬 (6).
+
+::: {.destaque .teal .fragment}
+Todas acabam **acima** da parte justa: Ana 4 (parte justa 3), Belle 2 (1), Chloe 6 (4).
+:::
+:::
+:::
+
+## Problema 12 · Quatro amigos, quatro doces [quatro jogadores]{.etiqueta} {#mk-p12 auto-animate=true}
+
+```{=html}
+<div class="linha compacta"><div class="it " data-id="oit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"></div><div class="it " data-id="oit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"></div><div class="it " data-id="oit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"></div><div class="it " data-id="oit4"><span class="e">🍭</span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="oit5"><span class="e">🍭</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="oit6"><span class="e">🍭</span><span class="n">6</span></div><div class="gap"></div><div class="it " data-id="oit7"><span class="e">🍪</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="oit8"><span class="e">🍪</span><span class="n">8</span></div><div class="gap"></div><div class="it " data-id="oit9"><span class="e">🍪</span><span class="n">9</span></div><div class="gap"></div><div class="it " data-id="oit10"><span class="e">🍪</span><span class="n">10</span></div><div class="gap"></div><div class="it " data-id="oit11"><span class="e">🍪</span><span class="n">11</span></div><div class="gap"></div><div class="it " data-id="oit12"><span class="e">🍪</span><span class="n">12</span></div><div class="gap"></div><div class="it " data-id="oit13"><span class="e">🍬</span><span class="n">13</span></div><div class="gap"></div><div class="it " data-id="oit14"><span class="e">🍬</span><span class="n">14</span></div><div class="gap"></div><div class="it " data-id="oit15"><span class="e">🍬</span><span class="n">15</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="55%"}
+```{=html}
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th></tr><tr class="futuro" data-id="r-Arne"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Arne</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-Bruno"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Bruno</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-Chloe"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Chloe</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-Daphne"><td class="colpasso"></td><td class="rot"><span class="q p4"></span> Daphne</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="4" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="45%" .texto-passo .compacto}
+O **Arne**, o **Bruno**, a **Chloe** e a **Daphne** dividem 3 Choko (🍫), 3 Frooto (🍭), 6 Rollo (🍪) e 3 Minto (🍬).
+
+- O **Arne** detesta 🍫 e gosta de 🍬, 🍭 e 🍪 por igual.
+- O **Bruno** detesta 🍬 e gosta de 🍫, 🍭 e 🍪 por igual.
+- A **Chloe** detesta 🍭 e 🍪 e gosta de 🍫 o triplo de 🍬.
+- A **Daphne** detesta 🍫 e 🍬; para ela, 3 🍭 valem o mesmo que 2 🍪.
+
+::: {.incremental .pequeno}
+a) Coloca as marcas de cada um.
+b) Faz a atribuição e indica o excedente.
+c) Depois, cada um pode escolher um doce do excedente. Haverá discussões?
+:::
+
+[Adaptado de Tannenbaum, *Excursions in Modern Mathematics*, cap. 3, ex. 60]{.fonte}
+:::
+:::
+
+## Problema 12 · a) As marcas {auto-animate=true}
+
+```{=html}
+<div class="linha compacta"><div class="it " data-id="oit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="omkC1">C<sub>1</sub></span></div><div class="barra" data-id="ob1"></div></div><div class="it " data-id="oit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="omkC2">C<sub>2</sub></span></div><div class="barra" data-id="ob2"></div></div><div class="it " data-id="oit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="omkB1">B<sub>1</sub></span><span class="mk p3" data-id="omkC3">C<sub>3</sub></span></div><div class="barra" data-id="ob3"></div></div><div class="it " data-id="oit4"><span class="e">🍭</span><span class="n">4</span></div><div class="gap"></div><div class="it " data-id="oit5"><span class="e">🍭</span><span class="n">5</span></div><div class="gap"></div><div class="it " data-id="oit6"><span class="e">🍭</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="omkA1">A<sub>1</sub></span><span class="mk p2" data-id="omkB2">B<sub>2</sub></span><span class="mk p4" data-id="omkD1">D<sub>1</sub></span></div><div class="barra" data-id="ob6"></div></div><div class="it " data-id="oit7"><span class="e">🍪</span><span class="n">7</span></div><div class="gap"></div><div class="it " data-id="oit8"><span class="e">🍪</span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p4" data-id="omkD2">D<sub>2</sub></span></div><div class="barra" data-id="ob8"></div></div><div class="it " data-id="oit9"><span class="e">🍪</span><span class="n">9</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="omkA2">A<sub>2</sub></span><span class="mk p2" data-id="omkB3">B<sub>3</sub></span></div><div class="barra" data-id="ob9"></div></div><div class="it " data-id="oit10"><span class="e">🍪</span><span class="n">10</span></div><div class="gap"><div class="barras"><span class="mk p4" data-id="omkD3">D<sub>3</sub></span></div><div class="barra" data-id="ob10"></div></div><div class="it " data-id="oit11"><span class="e">🍪</span><span class="n">11</span></div><div class="gap"></div><div class="it " data-id="oit12"><span class="e">🍪</span><span class="n">12</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="omkA3">A<sub>3</sub></span></div><div class="barra" data-id="ob12"></div></div><div class="it " data-id="oit13"><span class="e">🍬</span><span class="n">13</span></div><div class="gap"></div><div class="it " data-id="oit14"><span class="e">🍬</span><span class="n">14</span></div><div class="gap"></div><div class="it " data-id="oit15"><span class="e">🍬</span><span class="n">15</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="55%"}
+```{=html}
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th></tr><tr class="feito" data-id="r-Arne"><td class="colpasso"></td><td class="rot"><span class="q p1"></span> Arne</td><td>3</td><td>6, 9, 12</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Bruno"><td class="colpasso"></td><td class="rot"><span class="q p2"></span> Bruno</td><td>3</td><td>3, 6, 9</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Chloe"><td class="colpasso"></td><td class="rot"><span class="q p3"></span> Chloe</td><td>3</td><td>1, 2, 3</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="feito" data-id="r-Daphne"><td class="colpasso"></td><td class="rot"><span class="q p4"></span> Daphne</td><td>6</td><td>6, 8, 10</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr class="futuro" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="4" class="span">&nbsp;</td></tr></table></div>
+```
+:::
+::: {.column width="45%" .texto-passo .compacto}
+- **Arne:** 12 doces de que gosta (4 a 15) → **3** em cada: 6, 9, 12.
+- **Bruno:** 12 doces de que gosta (1 a 12) → **3** em cada: 3, 6, 9.
+- **Chloe:** 🍫 vale 3, 🍬 vale 1 → total 12, parte justa **3**: um 🍫 em cada um dos três primeiros segmentos: 1, 2, 3.
+- **Daphne:** 🍭 vale 2, 🍪 vale 3 → total 24, parte justa **6**: 🍭🍭🍭, 🍪🍪, 🍪🍪, 🍪🍪: 6, 8, 10.
+
+::: {.fragment .pequeno}
+$C_3$ podia ficar em qualquer sítio entre o 3 e o 12 (os doces 4 a 12 não valem nada para a Chloe); a partilha não muda.
+:::
+:::
+:::
+
+## Problema 12 · b) Atribuição {auto-animate=true}
+
+```{=html}
+<div class="linha compacta"><div class="it p3" data-id="oit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="omkC1">C<sub>1</sub></span></div><div class="barra" data-id="ob1"></div></div><div class="it sobra" data-id="oit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="omkC2">C<sub>2</sub></span></div><div class="barra" data-id="ob2"></div></div><div class="it sobra" data-id="oit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="omkB1">B<sub>1</sub></span><span class="mk p3" data-id="omkC3">C<sub>3</sub></span></div><div class="barra" data-id="ob3"></div></div><div class="it p2" data-id="oit4"><span class="e">🍭</span><span class="n">4</span></div><div class="gap"></div><div class="it p2" data-id="oit5"><span class="e">🍭</span><span class="n">5</span></div><div class="gap"></div><div class="it p2" data-id="oit6"><span class="e">🍭</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="omkA1">A<sub>1</sub></span><span class="mk p2" data-id="omkB2">B<sub>2</sub></span><span class="mk p4" data-id="omkD1">D<sub>1</sub></span></div><div class="barra" data-id="ob6"></div></div><div class="it sobra" data-id="oit7"><span class="e">🍪</span><span class="n">7</span></div><div class="gap"></div><div class="it sobra" data-id="oit8"><span class="e">🍪</span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p4" data-id="omkD2">D<sub>2</sub></span></div><div class="barra" data-id="ob8"></div></div><div class="it p4" data-id="oit9"><span class="e">🍪</span><span class="n">9</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="omkA2">A<sub>2</sub></span><span class="mk p2" data-id="omkB3">B<sub>3</sub></span></div><div class="barra" data-id="ob9"></div></div><div class="it p4" data-id="oit10"><span class="e">🍪</span><span class="n">10</span></div><div class="gap"><div class="barras"><span class="mk p4" data-id="omkD3">D<sub>3</sub></span></div><div class="barra" data-id="ob10"></div></div><div class="it sobra" data-id="oit11"><span class="e">🍪</span><span class="n">11</span></div><div class="gap"></div><div class="it sobra" data-id="oit12"><span class="e">🍪</span><span class="n">12</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="omkA3">A<sub>3</sub></span></div><div class="barra" data-id="ob12"></div></div><div class="it p1" data-id="oit13"><span class="e">🍬</span><span class="n">13</span></div><div class="gap"></div><div class="it p1" data-id="oit14"><span class="e">🍬</span><span class="n">14</span></div><div class="gap"></div><div class="it p1" data-id="oit15"><span class="e">🍬</span><span class="n">15</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="55%"}
+```{=html}
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th></tr><tr class="atual" data-id="r-Arne"><td class="colpasso"><span class="npasso">4</span></td><td class="rot"><span class="q p1"></span> Arne</td><td>3</td><td>6, 9, 12</td><td>13–15 🍬🍬🍬</td><td><span class="pos">3 ✔</span></td></tr><tr class="atual" data-id="r-Bruno"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p2"></span> Bruno</td><td>3</td><td>3, 6, 9</td><td>4–6 🍭🍭🍭</td><td><span class="pos">3 ✔</span></td></tr><tr class="atual" data-id="r-Chloe"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p3"></span> Chloe</td><td>3</td><td>1, 2, 3</td><td>1 🍫</td><td><span class="pos">3 ✔</span></td></tr><tr class="atual" data-id="r-Daphne"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p4"></span> Daphne</td><td>6</td><td>6, 8, 10</td><td>9–10 🍪🍪</td><td><span class="pos">6 ✔</span></td></tr><tr class="atual" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="4" class="span">2🍫, 3🍫, 7🍪, 8🍪, 11🍪, 12🍪</td></tr></table></div>
+```
+:::
+::: {.column width="45%" .texto-passo}
+1. $C_1$ (1) → **Chloe**: 1.
+2. Entre $A_2$ (9), $B_2$ (6) e $D_2$ (8): $B_2$ → **Bruno**: 4–6.
+3. Entre $A_3$ (12) e $D_3$ (10): $D_3$ → **Daphne**: 9–10.
+4. **Arne**: 13–15.
+
+Excedente: **2, 3 (🍫) e 7, 8, 11, 12 (🍪)**.
+:::
+:::
+
+## Problema 12 · c) Haverá discussões? {auto-animate=true}
+
+```{=html}
+<div class="linha compacta"><div class="it p3" data-id="oit1"><span class="e">🍫</span><span class="n">1</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="omkC1">C<sub>1</sub></span></div><div class="barra" data-id="ob1"></div></div><div class="it sobra" data-id="oit2"><span class="e">🍫</span><span class="n">2</span></div><div class="gap"><div class="barras"><span class="mk p3" data-id="omkC2">C<sub>2</sub></span></div><div class="barra" data-id="ob2"></div></div><div class="it sobra" data-id="oit3"><span class="e">🍫</span><span class="n">3</span></div><div class="gap"><div class="barras"><span class="mk p2" data-id="omkB1">B<sub>1</sub></span><span class="mk p3" data-id="omkC3">C<sub>3</sub></span></div><div class="barra" data-id="ob3"></div></div><div class="it p2" data-id="oit4"><span class="e">🍭</span><span class="n">4</span></div><div class="gap"></div><div class="it p2" data-id="oit5"><span class="e">🍭</span><span class="n">5</span></div><div class="gap"></div><div class="it p2" data-id="oit6"><span class="e">🍭</span><span class="n">6</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="omkA1">A<sub>1</sub></span><span class="mk p2" data-id="omkB2">B<sub>2</sub></span><span class="mk p4" data-id="omkD1">D<sub>1</sub></span></div><div class="barra" data-id="ob6"></div></div><div class="it sobra" data-id="oit7"><span class="e">🍪</span><span class="n">7</span></div><div class="gap"></div><div class="it sobra" data-id="oit8"><span class="e">🍪</span><span class="n">8</span></div><div class="gap"><div class="barras"><span class="mk p4" data-id="omkD2">D<sub>2</sub></span></div><div class="barra" data-id="ob8"></div></div><div class="it p4" data-id="oit9"><span class="e">🍪</span><span class="n">9</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="omkA2">A<sub>2</sub></span><span class="mk p2" data-id="omkB3">B<sub>3</sub></span></div><div class="barra" data-id="ob9"></div></div><div class="it p4" data-id="oit10"><span class="e">🍪</span><span class="n">10</span></div><div class="gap"><div class="barras"><span class="mk p4" data-id="omkD3">D<sub>3</sub></span></div><div class="barra" data-id="ob10"></div></div><div class="it sobra" data-id="oit11"><span class="e">🍪</span><span class="n">11</span></div><div class="gap"></div><div class="it sobra" data-id="oit12"><span class="e">🍪</span><span class="n">12</span></div><div class="gap"><div class="barras"><span class="mk p1" data-id="omkA3">A<sub>3</sub></span></div><div class="barra" data-id="ob12"></div></div><div class="it p1" data-id="oit13"><span class="e">🍬</span><span class="n">13</span></div><div class="gap"></div><div class="it p1" data-id="oit14"><span class="e">🍬</span><span class="n">14</span></div><div class="gap"></div><div class="it p1" data-id="oit15"><span class="e">🍬</span><span class="n">15</span></div></div>
+```
+
+::: {.columns}
+::: {.column width="55%"}
+```{=html}
+<div class="tabela-metodo marcadores quatro" data-id="tabmetodo"><table><tr><th></th><th>Jogador</th><th>Parte justa</th><th>Marcas</th><th>Recebe</th><th>Vale</th></tr><tr class="atual" data-id="r-Arne"><td class="colpasso"><span class="npasso">4</span></td><td class="rot"><span class="q p1"></span> Arne</td><td>3</td><td>6, 9, 12</td><td>13–15 🍬🍬🍬</td><td><span class="pos">3 ✔</span></td></tr><tr class="feito" data-id="r-Bruno"><td class="colpasso"><span class="npasso">2</span></td><td class="rot"><span class="q p2"></span> Bruno</td><td>3</td><td>3, 6, 9</td><td>4–6 🍭🍭🍭</td><td><span class="pos">3 ✔</span></td></tr><tr class="feito" data-id="r-Chloe"><td class="colpasso"><span class="npasso">1</span></td><td class="rot"><span class="q p3"></span> Chloe</td><td>3</td><td>1, 2, 3</td><td>1 🍫</td><td><span class="pos">3 ✔</span></td></tr><tr class="feito" data-id="r-Daphne"><td class="colpasso"><span class="npasso">3</span></td><td class="rot"><span class="q p4"></span> Daphne</td><td>6</td><td>6, 8, 10</td><td>9–10 🍪🍪</td><td><span class="pos">6 ✔</span></td></tr><tr class="atual" data-id="r-exc"><td class="colpasso"><span class="npasso">★</span></td><td class="rot">Excedente</td><td colspan="4" class="span">2🍫, 3🍫, 7🍪, 8🍪, 11🍪, 12🍪</td></tr></table></div>
+```
+:::
+::: {.column width="45%" .texto-passo}
+No excedente há 2 🍫 e 4 🍪.
+
+- A **Chloe** quer um 🍫.
+- O **Arne** e a **Daphne** querem um 🍪.
+- Ao **Bruno**, 🍫 ou 🍪 é indiferente.
+
+::: {.destaque .teal .fragment}
+**Não:** chega para todos, seja qual for a ordem de escolha.
+:::
 :::
 :::
