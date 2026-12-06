@@ -377,6 +377,48 @@ assert [sw(a, a + 3, *L) for a in (3, 6, 9)] == [Fr(1, 6), Fr(1, 3), Fr(1, 3)]
 assert sw(0, 1, *L) == Fr(1, 18) and Fr(1, 3) + Fr(1, 18) == Fr(7, 18)
 assert sw(3, 6, Fr(1, 2), Fr(1, 2)) + sw(9, 12, Fr(1, 2), Fr(1, 2)) == Fr(1, 2) and sw(1, 3, 1, 0) == Fr(1, 3)
 
+# 2.4 · Último a Diminuir (versão dos exames): a volta seguinte começa no jogador a seguir ao que recebeu
+def ultimo_a_diminuir(ordem, diminuem):
+    """diminuem: conjunto dos que diminuem (retificam) em cada volta. Devolve [(jogadores da volta, quem recebe)]
+    e os dois que ficam no fim (pela ordem da última volta)."""
+    ordem = list(ordem); inicio = 0; voltas = []
+    for d in diminuem:
+        jog = ordem[inicio:] + ordem[:inicio]
+        recebe = jog[0]
+        for j in jog[1:]:
+            if j in d:
+                recebe = j
+        voltas.append((jog, recebe))
+        k = ordem.index(recebe); ordem.remove(recebe); inicio = k % len(ordem)
+    return voltas, ordem[inicio:] + ordem[:inicio]
+v, fim = ultimo_a_diminuir(["Ana", "Bruno", "Carla", "Diogo", "Eva"], [{"Carla", "Diogo"}, set(), {"Bruno"}])
+assert [r for _, r in v] == ["Diogo", "Eva", "Bruno"] and [j[0] for j, _ in v] == ["Ana", "Eva", "Ana"] and fim == ["Carla", "Ana"]
+# exames
+v, _ = ultimo_a_diminuir(["Barros", "Fernão", "Gomes", "Lemos", "Santos"], [{"Gomes"}, set(), {"Fernão", "Barros"}])
+assert [r for _, r in v] == ["Gomes", "Lemos", "Fernão"]                                   # 2016, 1.ª F
+v, _ = ultimo_a_diminuir(["Carlos", "Maria", "Elsa", "Pedro", "Sara"], [{"Elsa", "Pedro"}, {"Maria"}, {"Carlos"}])
+assert [r for _, r in v] == ["Pedro", "Maria", "Carlos"] and v[2][0][0] == "Elsa"          # 2020, 2.ª F
+v, _ = ultimo_a_diminuir(["Manuel", "Tomás", "Lara", "Vasco", "Paula"], [{"Tomás"}, {"Vasco"}, {"Manuel", "Lara"}])
+assert [r for _, r in v] == ["Tomás", "Vasco", "Lara"] and [j[0] for j, _ in v] == ["Manuel", "Lara", "Paula"]   # 2022
+v, fim = ultimo_a_diminuir(["Lurdes", "Carla", "José", "Edgar", "Paula"],
+                           [{"Carla", "José", "Edgar", "Paula"}, {"José"}, {"Lurdes", "Carla"}])
+assert [r for _, r in v] == ["Paula", "José", "Carla"] and [j[0] for j, _ in v] == ["Lurdes", "Lurdes", "Edgar"]
+assert fim == ["Edgar", "Lurdes"]                                                            # 2025, 1.ª F
+# P1 (ex. 41): 300 000 €, 4 jogadores (parte justa 75 000); P2 (ex. 42): 5 jogadores (60 000)
+def dim(valores, justa):           # quem diminui: valor da parte R, no momento, maior do que a parte justa
+    return {j for j, x in valores.items() if x > justa}
+d = dim({"J2": 65000, "J3": 85000, "J4": 80000}, 75000)
+v, _ = ultimo_a_diminuir(["J1", "J2", "J3", "J4"], [d]); assert d == {"J3", "J4"} and v[0][1] == "J4"
+d = dim({"J2": 50000, "J3": 55000, "J4": 85000, "J5": 70000}, 60000)
+v, _ = ultimo_a_diminuir(["J1", "J2", "J3", "J4", "J5"], [d]); assert d == {"J4", "J5"} and v[0][1] == "J5"
+# P3 (ex. 47): sandwich XXL de 12 cm; Lori (vegetariana vale 3 vezes o rosbife), Karla (só vegetariana), Joana (igual)
+LO = (Fr(3, 4), Fr(1, 4)); KA = (1, 0); JO = (Fr(1, 2), Fr(1, 2))
+x = Fr(1, 3) / (LO[0] / 6); assert x == Fr(8, 3)                     # a Lori reclama [0, 8/3]
+assert sw(0, x, *KA) == Fr(4, 9) and sw(0, 2, *KA) == Fr(1, 3)       # a Karla diminui para [0, 2]
+assert sw(0, 2, *JO) == Fr(1, 6)                                     # a Joana passa: a Karla recebe [0, 2]
+assert sw(2, 7, *JO) == sw(7, 12, *JO) == Fr(5, 12)                   # a Joana divide [2, 12] em [2, 7] e [7, 12]
+assert sw(2, 7, *LO) == Fr(13, 24) and sw(7, 12, *LO) == Fr(5, 24)   # a Lori escolhe [2, 7]
+
 # ---------------------------------------------------------------- figuras
 # bolo do Jacinto: chocolate em cima (0°–180°), baunilha em baixo (180°–360°)
 ZJ = [(0, 180, CHOC, "chocolate"), (180, 360, BAUN, "baunilha")]
@@ -504,6 +546,19 @@ FIG["xxl_sol"] = barra(12, [(0, 6, VEG, ""), (6, 12, "#c97b63", "")], rot_cima=[
                        cortes=[1, 2, 3, 6, 9], passo=1,
                        rot_pecas=[(0, 1, "K1"), (1, 2, "K2"), (2, 3, "K3"), (3, 6, "J1"), (6, 9, "J2"), (9, 12, "J3")],
                        destaque=[(6, 9), (0, 1)])
+
+# 2.4 · Último a Diminuir
+ZUD = [(0, 360, "#fde68a", "")]
+FIG["ud_ana"] = bolo(ZUD, pecas=[(10, 100, "R")], destaque=("R",), afastar=16, R=120, largura=250)
+FIG["ud_carla"] = bolo(ZUD, pecas=[(10, 85, "R"), (85, 100, "")], destaque=("R",), afastar=16, R=120, largura=250)
+FIG["ud_diogo"] = bolo(ZUD, pecas=[(10, 75, "R"), (75, 100, "")], destaque=("R",), afastar=16, R=120, largura=250)
+ZXL = [(0, 6, VEG, ""), (6, 12, "#c97b63", "")]
+CXL = [(0, 6, "vegetariana"), (6, 12, "rosbife")]
+FIG["ud_xxl"] = barra(12, [(0, 6, VEG, "Vegetariana"), (6, 12, "#c97b63", "Rosbife")], passo=1)
+FIG["ud_xxl_lori"] = barra(12, ZXL, rot_cima=CXL, cortes=[8 / 3], passo=1, rot_pecas=[(0, 8 / 3, "R (Lori)")], destaque=[(0, 8 / 3)])
+FIG["ud_xxl_karla"] = barra(12, ZXL, rot_cima=CXL, cortes=[2], passo=1, rot_pecas=[(0, 2, "R (Karla)")], destaque=[(0, 2)])
+FIG["ud_xxl_fim"] = barra(12, ZXL, rot_cima=CXL, cortes=[2, 7], passo=1,
+                          rot_pecas=[(0, 2, "Karla"), (2, 7, "Lori"), (7, 12, "Joana")])
 
 # ---------------------------------------------------------------- gerar os corpos
 aqui = pathlib.Path(__file__).resolve().parent

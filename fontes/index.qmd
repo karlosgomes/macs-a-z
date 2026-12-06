@@ -19,6 +19,7 @@ pagetitle: "MACS A...Z — Matemática Aplicada às Ciências Sociais"
     <p class="links-topico"><span class="metodo">Divisor-Selecionador</span> · <a href="#/ds">Resumo</a> · <a href="#/ds-problemas">Problemas</a></p>
     <p class="links-topico"><span class="metodo">Divisor Único</span> · <a href="#/du">Resumo</a> · <a href="#/du-problemas">Problemas</a></p>
     <p class="links-topico"><span class="metodo">Selecionador Único</span> · <a href="#/su">Resumo</a> · <a href="#/su-problemas">Problemas</a></p>
+    <p class="links-topico"><span class="metodo">Último a Diminuir</span> · <a href="#/ud">Resumo</a> · <a href="#/ud-problemas">Problemas</a></p>
   </div>
 </div>
 <table class="ajuda">
@@ -48,3 +49,5 @@ pagetitle: "MACS A...Z — Matemática Aplicada às Ciências Sociais"
 {{< include _corpo_06_divisor_unico.qmd >}}
 
 {{< include _corpo_07_selecionador_unico.qmd >}}
+
+{{< include _corpo_08_ultimo_a_diminuir.qmd >}}

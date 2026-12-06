@@ -1,0 +1,506 @@
+# Método Último a Diminuir {#ud .capitulo data-rotulo="2.4 · Resumo"}
+
+<!-- FICHEIRO GERADO: editar _fonte_continuo/_08_ultimo_a_diminuir_modelo.qmd e correr python3 _fonte_continuo/figuras.py -->
+
+
+## Um de cada vez
+
+::: {.columns}
+::: {.column width="55%" .texto-passo}
+No Último a Diminuir, os jogadores **não** dividem tudo de uma vez: em cada **volta** (ronda), um jogador sai com a sua parte e o jogo continua com os outros.
+
+::: {.fragment}
+O método foi proposto por **Stefan Banach** e **Bronisław Knaster**, também da Escola de Lviv, nos anos 40 do século XX.
+:::
+
+::: {.destaque .teal .fragment}
+É o método do caso contínuo que mais tem saído nos **exames** (2016, 2020, 2022 e 2025).
+:::
+:::
+::: {.column width="45%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 382 382" xmlns="http://www.w3.org/2000/svg" style="width:325px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#fde68a" opacity=".35"><circle cx="191.0" cy="191.0" r="120.0"/></g><circle cx="191" cy="191" r="120" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 5" opacity=".6"/><g fill="#fde68a" stroke="none"><path d="M191.0,191.0 L309.2,170.2 A120.0,120.0 0 0 0 170.2,72.8 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M191.0,191.0 L309.2,170.2 A120.0,120.0 0 0 0 170.2,72.8 Z"/></g><text x="269.0" y="82.0" text-anchor="start" font-size="26" font-weight="700" fill="#ea580c">R</text></svg></div>
+```
+:::
+:::
+
+## O método
+
+[$N$ jogadores e um item contínuo. Sorteia-se a **ordem** dos jogadores.]{.pequeno}
+
+::: {.passo .fragment}
+[1]{.num} **Reclamar.** O primeiro jogador corta uma parte $R$ que, **para si**, vale $\frac1N$ do item.
+:::
+::: {.passo .fragment}
+[2]{.num} **Diminuir ou passar.** Cada um dos seguintes, na sua vez: se acha que $R$ vale **mais** do que $\frac1N$, **diminui-a** (apara-a até valer $\frac1N$ para si); se não, **passa**.
+:::
+::: {.passo .fragment}
+[3]{.num} **Fim da volta.** $R$ fica com o **último que a diminuiu** (se ninguém a diminuiu, com quem a cortou). Esse jogador sai com $R$.
+:::
+::: {.passo .fragment}
+[4]{.num} **Voltas seguintes.** Repete-se com o que sobra e com menos um jogador, até restarem **dois**: um divide e o outro escolhe (**Divisor-Selecionador**).
+:::
+
+## A versão dos exames
+
+::: {.columns}
+::: {.column width="55%" .texto-passo}
+Nos exames, os passos vêm escritos no enunciado (fala-se em «retificar» a parcela). Repara em duas regras:
+
+::: {.fragment}
+- a **volta seguinte** começa no jogador **a seguir** ao que acabou de receber a parte, mantendo a ordem (depois do último vem o primeiro);
+- se **ninguém** retificar, a parte fica para quem **começou** a volta.
+:::
+:::
+::: {.column width="45%"}
+::: {.destaque .coral .fragment}
+No livro de Tannenbaum (e em algumas fichas), cada volta começa no **primeiro** jogador da ordem que ainda está em jogo. Num exame, segue **sempre** o algoritmo do enunciado.
+:::
+
+::: {.cartao .fragment}
+[📋 Como resolver]{.tcartao}
+Faz uma **tabela por volta**: a ordem, quem retificou e a quem foi atribuída a parcela.
+:::
+:::
+:::
+
+## Exemplo · Volta 1
+
+::: {.columns}
+::: {.column width="25%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 382 382" xmlns="http://www.w3.org/2000/svg" style="width:325px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#fde68a" opacity=".35"><circle cx="191.0" cy="191.0" r="120.0"/></g><circle cx="191" cy="191" r="120" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 5" opacity=".6"/><g fill="#fde68a" stroke="none"><path d="M191.0,191.0 L309.2,170.2 A120.0,120.0 0 0 0 170.2,72.8 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M191.0,191.0 L309.2,170.2 A120.0,120.0 0 0 0 170.2,72.8 Z"/></g><text x="269.0" y="82.0" text-anchor="start" font-size="26" font-weight="700" fill="#ea580c">R</text></svg></div>
+```
+[A Ana corta]{.pequeno}
+:::
+::: {.column width="25%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 382 382" xmlns="http://www.w3.org/2000/svg" style="width:325px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#fde68a" opacity=".35"><circle cx="191.0" cy="191.0" r="120.0"/></g><circle cx="191" cy="191" r="120" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 5" opacity=".6"/><g fill="#fde68a" stroke="none"><path d="M201.8,179.2 L320.0,158.4 A120.0,120.0 0 0 0 212.3,59.7 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M201.8,179.2 L320.0,158.4 A120.0,120.0 0 0 0 212.3,59.7 Z"/></g><text x="293.7" y="82.0" text-anchor="start" font-size="26" font-weight="700" fill="#ea580c">R</text><g fill="#fde68a" stroke="none"><path d="M191.0,191.0 L201.5,71.5 A120.0,120.0 0 0 0 170.2,72.8 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M191.0,191.0 L201.5,71.5 A120.0,120.0 0 0 0 170.2,72.8 Z"/></g></svg></div>
+```
+[A Carla diminui]{.pequeno}
+:::
+::: {.column width="25%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 382 382" xmlns="http://www.w3.org/2000/svg" style="width:325px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#fde68a" opacity=".35"><circle cx="191.0" cy="191.0" r="120.0"/></g><circle cx="191" cy="191" r="120" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 5" opacity=".6"/><g fill="#fde68a" stroke="none"><path d="M202.8,180.2 L321.0,159.4 A120.0,120.0 0 0 0 233.9,64.3 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M202.8,180.2 L321.0,159.4 A120.0,120.0 0 0 0 233.9,64.3 Z"/></g><text x="303.1" y="91.9" text-anchor="start" font-size="26" font-weight="700" fill="#ea580c">R</text><g fill="#fde68a" stroke="none"><path d="M191.0,191.0 L222.1,75.1 A120.0,120.0 0 0 0 170.2,72.8 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M191.0,191.0 L222.1,75.1 A120.0,120.0 0 0 0 170.2,72.8 Z"/></g></svg></div>
+```
+[O Diogo diminui]{.pequeno}
+:::
+::: {.column width="25%" .texto-passo .compacto}
+Cinco amigos dividem um bolo. Ordem sorteada: **Ana, Bruno, Carla, Diogo, Eva**.
+
+O Bruno e a Eva **passam** (para eles, $R$ vale $\frac15$ ou menos).
+:::
+:::
+
+::: {.fragment}
+| Volta 1 | Ana | Bruno | Carla | Diogo | Eva |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Diminuiu | (corta) | | ✓ | ✓ | |
+| Recebe | | | | [Diogo]{.max} | |
+:::
+
+## Exemplo · As voltas seguintes
+
+::: {.texto-passo}
+::: {.fragment}
+**Volta 2** (começa na **Eva**, a seguir ao Diogo): ninguém diminui → a parte fica com a **Eva**, que a cortou.
+
+| Volta 2 | Eva | Ana | Bruno | Carla |
+|:--|:--:|:--:|:--:|:--:|
+| Diminuiu | (corta) | | | |
+| Recebe | [Eva]{.max} | | | |
+:::
+
+::: {.fragment}
+**Volta 3** (começa na **Ana**, a seguir à Eva): só o Bruno diminui → recebe o **Bruno**.
+:::
+
+::: {.destaque .fragment}
+Restam a **Carla** e a **Ana** (a volta começa na Carla, a seguir ao Bruno): dividem o resto pelo **Divisor-Selecionador**.
+:::
+:::
+
+## Porque é que é justo?
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.cartao .fragment}
+[✂️ Quem recebe $R$]{.tcartao}
+Foi o último a cortá-la ou a apará-la para que valesse, **para si**, exatamente $\frac1N$.
+:::
+::: {.cartao .verde .fragment}
+[⏳ Quem fica no jogo]{.tcartao}
+Passou ou foi «ultrapassado»: para si, $R$ vale **no máximo** $\frac1N$. Logo o que sobra vale **pelo menos** $\frac{N-1}{N}$, a dividir por $N-1$ jogadores.
+:::
+:::
+::: {.column width="50%"}
+::: {.destaque .teal .fragment}
+Em cada volta, o argumento repete-se. No fim, os dois que restam usam o Divisor-Selecionador: cada um recebe pelo menos metade de um resto que, para si, vale pelo menos $\frac2N$.
+:::
+
+::: {.cartao .mostarda .fragment}
+[🔒 Não vale a pena fazer batota]{.tcartao}
+Quem diminui demais pode ficar com uma parte que, para si, vale menos de $\frac1N$, se ninguém mais a diminuir.
+:::
+:::
+:::
+
+## As voltas em Python
+
+```{.python code-line-numbers="|1-2|3-11|12"}
+ordem = ["Ana", "Bruno", "Carla", "Diogo", "Eva"]
+diminuem = [{"Carla", "Diogo"}, set(), {"Bruno"}]    # quem diminui em cada volta
+inicio = 0
+for volta, d in enumerate(diminuem, start=1):
+    jogadores = ordem[inicio:] + ordem[:inicio]       # a volta começa em ordem[inicio]
+    recebe = jogadores[0]                             # se ninguém diminuir, fica com quem cortou
+    for j in jogadores[1:]:
+        if j in d:
+            recebe = j                                # o último a diminuir
+    print("Volta", volta, jogadores, "->", recebe)
+    k = ordem.index(recebe); ordem.remove(recebe); inicio = k % len(ordem)
+print("Divisor-Selecionador:", ordem[inicio:] + ordem[:inicio])
+```
+
+[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=b3JkZW0gPSBbIkFuYSIsICJCcnVubyIsICJDYXJsYSIsICJEaW9nbyIsICJFdmEiXQpkaW1pbnVlbSA9IFt7IkNhcmxhIiwgIkRpb2dvIn0sIHNldCgpLCB7IkJydW5vIn1dICAgICMgcXVlbSBkaW1pbnVpIGVtIGNhZGEgdm9sdGEKaW5pY2lvID0gMApmb3Igdm9sdGEsIGQgaW4gZW51bWVyYXRlKGRpbWludWVtLCBzdGFydD0xKToKICAgIGpvZ2Fkb3JlcyA9IG9yZGVtW2luaWNpbzpdICsgb3JkZW1bOmluaWNpb10gICAgICAgIyBhIHZvbHRhIGNvbWXDp2EgZW0gb3JkZW1baW5pY2lvXQogICAgcmVjZWJlID0gam9nYWRvcmVzWzBdICAgICAgICAgICAgICAgICAgICAgICAgICAgICAjIHNlIG5pbmd1w6ltIGRpbWludWlyLCBmaWNhIGNvbSBxdWVtIGNvcnRvdQogICAgZm9yIGogaW4gam9nYWRvcmVzWzE6XToKICAgICAgICBpZiBqIGluIGQ6CiAgICAgICAgICAgIHJlY2ViZSA9IGogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICMgbyDDumx0aW1vIGEgZGltaW51aXIKICAgIHByaW50KCJWb2x0YSIsIHZvbHRhLCBqb2dhZG9yZXMsICItPiIsIHJlY2ViZSkKICAgIGsgPSBvcmRlbS5pbmRleChyZWNlYmUpOyBvcmRlbS5yZW1vdmUocmVjZWJlKTsgaW5pY2lvID0gayAlIGxlbihvcmRlbSkKcHJpbnQoIkRpdmlzb3ItU2VsZWNpb25hZG9yOiIsIG9yZGVtW2luaWNpbzpdICsgb3JkZW1bOmluaWNpb10pCg%3D%3D&nome=ultimo_a_diminuir.py){.app-python target="_blank"}
+
+
+# Último a Diminuir — Problemas {#ud-problemas .lista-problemas}
+
+```{=html}
+<div class="indice largo">
+  <p class="links-topico"><a href="#/ud">Ver o resumo teórico</a></p>
+  <ol class="duas-colunas">
+    <li><a href="#/ud-p1">O terreno de 300 000 € — quatro jogadores, uma volta</a></li>
+    <li><a href="#/ud-p2">O terreno de 300 000 € — cinco jogadores, uma volta</a></li>
+    <li><a href="#/ud-p3">A sandwich XXL — onde corta a Lori?</a></li>
+    <li><a href="#/ud-p4">O MaréFest — Exame 2016, 1.ª fase</a></li>
+    <li><a href="#/ud-p5">O Interrail — Exame 2020, 2.ª fase</a></li>
+    <li><a href="#/ud-p6">O parque de campismo — Exame 2022, 2.ª fase</a></li>
+    <li><a href="#/ud-p7">A piza dos cinco primos — Exame 2025, 1.ª fase</a></li>
+  </ol>
+</div>
+```
+
+## Problema 1 · Quatro jogadores [básico]{.etiqueta} {#ud-p1}
+
+::: {.texto-passo}
+Um terreno com valor de mercado de **300 000 €** vai ser dividido por quatro jogadores ($J_1$, $J_2$, $J_3$ e $J_4$, por esta ordem) pelo método Último a Diminuir.
+
+Na primeira volta, $J_1$ corta e reclama uma parte $R$. A tabela mostra o valor da parte $R$, **no momento em que cada jogador joga**, aos olhos desse jogador.
+
+| | $J_2$ | $J_3$ | $J_4$ |
+|:--|:--:|:--:|:--:|
+| Valor de $R$ | 65 000 € | 85 000 € | 80 000 € |
+
+[a)]{style="color:#db2777;font-weight:700"} Que jogadores diminuem na 1.ª volta?\
+[b)]{style="color:#db2777;font-weight:700"} Quem recebe uma parte no fim da 1.ª volta, e quanto vale para ele?\
+[c)]{style="color:#db2777;font-weight:700"} Quanto vale o resto, no mínimo, para os outros? Quem corta primeiro na 2.ª volta?
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+
+## Problema 1 · Resolução
+
+::: {.texto-passo}
+A parte justa é $300\,000 \div 4 = 75\,000$ €.
+
+::: {.fragment}
+| | $J_2$ | $J_3$ | $J_4$ |
+|:--|:--:|:--:|:--:|
+| Valor de $R$ | 65 000 € | [85 000 €]{.max} | [80 000 €]{.max} |
+| | passa | diminui | diminui |
+
+a) $J_3$ e $J_4$ (para eles, $R$ vale **mais** de 75 000 €).
+:::
+
+::: {.fragment}
+b) $J_4$, o último a diminuir: apara $R$ até valer, para si, **75 000 €**.
+:::
+
+::: {.destaque .fragment}
+c) Para $J_1$, $J_2$ e $J_3$, o resto vale **pelo menos 225 000 €**. A 2.ª volta começa em $J_1$ (a seguir a $J_4$ vem o primeiro).
+:::
+:::
+
+## Problema 2 · Cinco jogadores [básico]{.etiqueta} {#ud-p2}
+
+::: {.texto-passo}
+O mesmo terreno de **300 000 €**, agora dividido por cinco jogadores ($J_1$ a $J_5$, por esta ordem) pelo método Último a Diminuir. Na primeira volta, $J_1$ corta e reclama $R$; o valor de $R$, no momento em que cada jogador joga, é:
+
+| | $J_2$ | $J_3$ | $J_4$ | $J_5$ |
+|:--|:--:|:--:|:--:|:--:|
+| Valor de $R$ | 50 000 € | 55 000 € | 85 000 € | 70 000 € |
+
+[a)]{style="color:#db2777;font-weight:700"} Que jogadores diminuem na 1.ª volta?\
+[b)]{style="color:#db2777;font-weight:700"} Quem recebe uma parte no fim da 1.ª volta, e quanto vale para ele?\
+[c)]{style="color:#db2777;font-weight:700"} Quanto vale o resto, no mínimo, para os outros? Quem corta primeiro na 2.ª volta?
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+
+## Problema 2 · Resolução
+
+::: {.texto-passo}
+A parte justa é $300\,000 \div 5 = 60\,000$ €.
+
+::: {.fragment}
+| | $J_2$ | $J_3$ | $J_4$ | $J_5$ |
+|:--|:--:|:--:|:--:|:--:|
+| Valor de $R$ | 50 000 € | 55 000 € | [85 000 €]{.max} | [70 000 €]{.max} |
+| | passa | passa | diminui | diminui |
+
+a) $J_4$ e $J_5$. b) $J_5$, que fica com uma parte que vale, para si, **60 000 €**.
+:::
+
+::: {.destaque .fragment}
+c) Para os outros, o resto vale **pelo menos 240 000 €**. A 2.ª volta começa em $J_1$.
+:::
+
+[Repara: $J_2$ e $J_3$ passaram, porque para eles $R$ valia **menos** de 60 000 €. Ficam satisfeitos por $R$ sair do jogo!]{.pequeno .fragment}
+:::
+
+## Problema 3 · A sandwich XXL [preferências]{.etiqueta} {#ud-p3}
+
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 980 170" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><rect x="30.0" y="14" width="460.0" height="86" fill="#7cc26b"/><rect x="490.0" y="14" width="460.0" height="86" fill="#c97b63"/><rect x="30.0" y="14" width="920.0" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><text x="260.0" y="65.0" text-anchor="middle" font-size="24" font-weight="600" fill="#111">Vegetariana</text><text x="720.0" y="65.0" text-anchor="middle" font-size="24" font-weight="600" fill="#111">Rosbife</text><line x1="30.0" y1="114" x2="950.0" y2="114" stroke="#111" stroke-width="2"/><line x1="30.0" y1="108" x2="30.0" y2="120" stroke="#111" stroke-width="2"/><text x="30.0" y="144" text-anchor="middle" font-size="20" fill="#334155">0</text><line x1="106.7" y1="108" x2="106.7" y2="120" stroke="#111" stroke-width="2"/><text x="106.7" y="144" text-anchor="middle" font-size="20" fill="#334155">1</text><line x1="183.3" y1="108" x2="183.3" y2="120" stroke="#111" stroke-width="2"/><text x="183.3" y="144" text-anchor="middle" font-size="20" fill="#334155">2</text><line x1="260.0" y1="108" x2="260.0" y2="120" stroke="#111" stroke-width="2"/><text x="260.0" y="144" text-anchor="middle" font-size="20" fill="#334155">3</text><line x1="336.7" y1="108" x2="336.7" y2="120" stroke="#111" stroke-width="2"/><text x="336.7" y="144" text-anchor="middle" font-size="20" fill="#334155">4</text><line x1="413.3" y1="108" x2="413.3" y2="120" stroke="#111" stroke-width="2"/><text x="413.3" y="144" text-anchor="middle" font-size="20" fill="#334155">5</text><line x1="490.0" y1="108" x2="490.0" y2="120" stroke="#111" stroke-width="2"/><text x="490.0" y="144" text-anchor="middle" font-size="20" fill="#334155">6</text><line x1="566.7" y1="108" x2="566.7" y2="120" stroke="#111" stroke-width="2"/><text x="566.7" y="144" text-anchor="middle" font-size="20" fill="#334155">7</text><line x1="643.3" y1="108" x2="643.3" y2="120" stroke="#111" stroke-width="2"/><text x="643.3" y="144" text-anchor="middle" font-size="20" fill="#334155">8</text><line x1="720.0" y1="108" x2="720.0" y2="120" stroke="#111" stroke-width="2"/><text x="720.0" y="144" text-anchor="middle" font-size="20" fill="#334155">9</text><line x1="796.7" y1="108" x2="796.7" y2="120" stroke="#111" stroke-width="2"/><text x="796.7" y="144" text-anchor="middle" font-size="20" fill="#334155">10</text><line x1="873.3" y1="108" x2="873.3" y2="120" stroke="#111" stroke-width="2"/><text x="873.3" y="144" text-anchor="middle" font-size="20" fill="#334155">11</text><line x1="950.0" y1="108" x2="950.0" y2="120" stroke="#111" stroke-width="2"/><text x="950.0" y="144" text-anchor="middle" font-size="20" fill="#334155">12</text><text x="954.0" y="166" text-anchor="end" font-size="18" fill="#64748b">cm</text></svg></div>
+```
+
+::: {.texto-passo .compacto}
+A **Lori**, a **Karla** e a **Joana** (por esta ordem) dividem esta sandwich pelo método Último a Diminuir, com cortes perpendiculares ao comprimento. A Joana gosta **de igual modo** das duas metades; a Karla é **vegetariana**; a Lori gosta **três vezes mais** da metade vegetariana do que da de rosbife.
+
+Na primeira volta, a Lori reclama a parte $R = [0, x]$.
+
+[a)]{style="color:#db2777;font-weight:700"} Determina $x$.\
+[b)]{style="color:#db2777;font-weight:700"} Quem é o último a diminuir na 1.ª volta? Descreve a sua parte.\
+[c)]{style="color:#db2777;font-weight:700"} Descreve uma divisão justa final da sandwich.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+
+## Problema 3 · Resolução
+
+::: {.columns}
+::: {.column width="50%"}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 980 220" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><rect x="30.0" y="46" width="200.4" height="86" fill="#7cc26b"/><rect x="30.0" y="46" width="200.4" height="86" rx="6" fill="none" stroke="#ea580c" stroke-width="5"/><rect x="238.4" y="46" width="251.6" height="86" fill="#7cc26b"/><rect x="490.0" y="46" width="460.0" height="86" fill="#c97b63"/><rect x="238.4" y="46" width="711.6" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><line x1="30.0" y1="146" x2="950.0" y2="146" stroke="#111" stroke-width="2"/><line x1="30.0" y1="140" x2="30.0" y2="152" stroke="#111" stroke-width="2"/><text x="30.0" y="176" text-anchor="middle" font-size="20" fill="#334155">0</text><line x1="106.7" y1="140" x2="106.7" y2="152" stroke="#111" stroke-width="2"/><text x="106.7" y="176" text-anchor="middle" font-size="20" fill="#334155">1</text><line x1="183.3" y1="140" x2="183.3" y2="152" stroke="#111" stroke-width="2"/><text x="183.3" y="176" text-anchor="middle" font-size="20" fill="#334155">2</text><line x1="260.0" y1="140" x2="260.0" y2="152" stroke="#111" stroke-width="2"/><text x="260.0" y="176" text-anchor="middle" font-size="20" fill="#334155">3</text><line x1="336.7" y1="140" x2="336.7" y2="152" stroke="#111" stroke-width="2"/><text x="336.7" y="176" text-anchor="middle" font-size="20" fill="#334155">4</text><line x1="413.3" y1="140" x2="413.3" y2="152" stroke="#111" stroke-width="2"/><text x="413.3" y="176" text-anchor="middle" font-size="20" fill="#334155">5</text><line x1="490.0" y1="140" x2="490.0" y2="152" stroke="#111" stroke-width="2"/><text x="490.0" y="176" text-anchor="middle" font-size="20" fill="#334155">6</text><line x1="566.7" y1="140" x2="566.7" y2="152" stroke="#111" stroke-width="2"/><text x="566.7" y="176" text-anchor="middle" font-size="20" fill="#334155">7</text><line x1="643.3" y1="140" x2="643.3" y2="152" stroke="#111" stroke-width="2"/><text x="643.3" y="176" text-anchor="middle" font-size="20" fill="#334155">8</text><line x1="720.0" y1="140" x2="720.0" y2="152" stroke="#111" stroke-width="2"/><text x="720.0" y="176" text-anchor="middle" font-size="20" fill="#334155">9</text><line x1="796.7" y1="140" x2="796.7" y2="152" stroke="#111" stroke-width="2"/><text x="796.7" y="176" text-anchor="middle" font-size="20" fill="#334155">10</text><line x1="873.3" y1="140" x2="873.3" y2="152" stroke="#111" stroke-width="2"/><text x="873.3" y="176" text-anchor="middle" font-size="20" fill="#334155">11</text><line x1="950.0" y1="140" x2="950.0" y2="152" stroke="#111" stroke-width="2"/><text x="950.0" y="176" text-anchor="middle" font-size="20" fill="#334155">12</text><text x="954.0" y="198" text-anchor="end" font-size="18" fill="#64748b">cm</text><text x="132.2" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#ea580c">R (Lori)</text><line x1="32.0" y1="22" x2="488.0" y2="22" stroke="#111" stroke-width="1.5"/><line x1="32.0" y1="15" x2="32.0" y2="29" stroke="#111" stroke-width="1.5"/><line x1="488.0" y1="15" x2="488.0" y2="29" stroke="#111" stroke-width="1.5"/><text x="260.0" y="14" text-anchor="middle" font-size="20" fill="#111">vegetariana</text><line x1="492.0" y1="22" x2="948.0" y2="22" stroke="#111" stroke-width="1.5"/><line x1="492.0" y1="15" x2="492.0" y2="29" stroke="#111" stroke-width="1.5"/><line x1="948.0" y1="15" x2="948.0" y2="29" stroke="#111" stroke-width="1.5"/><text x="720.0" y="14" text-anchor="middle" font-size="20" fill="#111">rosbife</text></svg></div>
+```
+
+::: {.fragment}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 980 220" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><rect x="30.0" y="46" width="149.3" height="86" fill="#7cc26b"/><rect x="30.0" y="46" width="149.3" height="86" rx="6" fill="none" stroke="#ea580c" stroke-width="5"/><rect x="187.3" y="46" width="302.7" height="86" fill="#7cc26b"/><rect x="490.0" y="46" width="460.0" height="86" fill="#c97b63"/><rect x="187.3" y="46" width="762.7" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><line x1="30.0" y1="146" x2="950.0" y2="146" stroke="#111" stroke-width="2"/><line x1="30.0" y1="140" x2="30.0" y2="152" stroke="#111" stroke-width="2"/><text x="30.0" y="176" text-anchor="middle" font-size="20" fill="#334155">0</text><line x1="106.7" y1="140" x2="106.7" y2="152" stroke="#111" stroke-width="2"/><text x="106.7" y="176" text-anchor="middle" font-size="20" fill="#334155">1</text><line x1="183.3" y1="140" x2="183.3" y2="152" stroke="#111" stroke-width="2"/><text x="183.3" y="176" text-anchor="middle" font-size="20" fill="#334155">2</text><line x1="260.0" y1="140" x2="260.0" y2="152" stroke="#111" stroke-width="2"/><text x="260.0" y="176" text-anchor="middle" font-size="20" fill="#334155">3</text><line x1="336.7" y1="140" x2="336.7" y2="152" stroke="#111" stroke-width="2"/><text x="336.7" y="176" text-anchor="middle" font-size="20" fill="#334155">4</text><line x1="413.3" y1="140" x2="413.3" y2="152" stroke="#111" stroke-width="2"/><text x="413.3" y="176" text-anchor="middle" font-size="20" fill="#334155">5</text><line x1="490.0" y1="140" x2="490.0" y2="152" stroke="#111" stroke-width="2"/><text x="490.0" y="176" text-anchor="middle" font-size="20" fill="#334155">6</text><line x1="566.7" y1="140" x2="566.7" y2="152" stroke="#111" stroke-width="2"/><text x="566.7" y="176" text-anchor="middle" font-size="20" fill="#334155">7</text><line x1="643.3" y1="140" x2="643.3" y2="152" stroke="#111" stroke-width="2"/><text x="643.3" y="176" text-anchor="middle" font-size="20" fill="#334155">8</text><line x1="720.0" y1="140" x2="720.0" y2="152" stroke="#111" stroke-width="2"/><text x="720.0" y="176" text-anchor="middle" font-size="20" fill="#334155">9</text><line x1="796.7" y1="140" x2="796.7" y2="152" stroke="#111" stroke-width="2"/><text x="796.7" y="176" text-anchor="middle" font-size="20" fill="#334155">10</text><line x1="873.3" y1="140" x2="873.3" y2="152" stroke="#111" stroke-width="2"/><text x="873.3" y="176" text-anchor="middle" font-size="20" fill="#334155">11</text><line x1="950.0" y1="140" x2="950.0" y2="152" stroke="#111" stroke-width="2"/><text x="950.0" y="176" text-anchor="middle" font-size="20" fill="#334155">12</text><text x="954.0" y="198" text-anchor="end" font-size="18" fill="#64748b">cm</text><text x="106.7" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#ea580c">R (Karla)</text><line x1="32.0" y1="22" x2="488.0" y2="22" stroke="#111" stroke-width="1.5"/><line x1="32.0" y1="15" x2="32.0" y2="29" stroke="#111" stroke-width="1.5"/><line x1="488.0" y1="15" x2="488.0" y2="29" stroke="#111" stroke-width="1.5"/><text x="260.0" y="14" text-anchor="middle" font-size="20" fill="#111">vegetariana</text><line x1="492.0" y1="22" x2="948.0" y2="22" stroke="#111" stroke-width="1.5"/><line x1="492.0" y1="15" x2="492.0" y2="29" stroke="#111" stroke-width="1.5"/><line x1="948.0" y1="15" x2="948.0" y2="29" stroke="#111" stroke-width="1.5"/><text x="720.0" y="14" text-anchor="middle" font-size="20" fill="#111">rosbife</text></svg></div>
+```
+:::
+:::
+::: {.column width="50%" .texto-passo .compacto}
+a) Para a Lori, a parte vegetariana vale $\frac34$ (em 6 cm): cada cm vale $\frac18$. Para valer $\frac13$: $x = \frac13 \div \frac18 = \frac83 \approx 2{,}67$ cm.
+
+::: {.fragment}
+b) Para a **Karla**, $[0, \frac83]$ vale $\frac{8/3}{6} = \frac49 > \frac13$: diminui para $[0, 2]$ ($\frac26 = \frac13$). Para a **Joana**, $[0, 2]$ vale $\frac2{12} = \frac16$: passa. A **Karla** é a última a diminuir e recebe $[0, 2]$.
+:::
+:::
+:::
+
+## Problema 3 · c) A divisão final
+
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 980 220" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><rect x="30.0" y="46" width="149.3" height="86" fill="#7cc26b"/><rect x="30.0" y="46" width="149.3" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><rect x="187.3" y="46" width="302.7" height="86" fill="#7cc26b"/><rect x="490.0" y="46" width="72.7" height="86" fill="#c97b63"/><rect x="187.3" y="46" width="375.3" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><rect x="570.7" y="46" width="379.3" height="86" fill="#c97b63"/><rect x="570.7" y="46" width="379.3" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><line x1="30.0" y1="146" x2="950.0" y2="146" stroke="#111" stroke-width="2"/><line x1="30.0" y1="140" x2="30.0" y2="152" stroke="#111" stroke-width="2"/><text x="30.0" y="176" text-anchor="middle" font-size="20" fill="#334155">0</text><line x1="106.7" y1="140" x2="106.7" y2="152" stroke="#111" stroke-width="2"/><text x="106.7" y="176" text-anchor="middle" font-size="20" fill="#334155">1</text><line x1="183.3" y1="140" x2="183.3" y2="152" stroke="#111" stroke-width="2"/><text x="183.3" y="176" text-anchor="middle" font-size="20" fill="#334155">2</text><line x1="260.0" y1="140" x2="260.0" y2="152" stroke="#111" stroke-width="2"/><text x="260.0" y="176" text-anchor="middle" font-size="20" fill="#334155">3</text><line x1="336.7" y1="140" x2="336.7" y2="152" stroke="#111" stroke-width="2"/><text x="336.7" y="176" text-anchor="middle" font-size="20" fill="#334155">4</text><line x1="413.3" y1="140" x2="413.3" y2="152" stroke="#111" stroke-width="2"/><text x="413.3" y="176" text-anchor="middle" font-size="20" fill="#334155">5</text><line x1="490.0" y1="140" x2="490.0" y2="152" stroke="#111" stroke-width="2"/><text x="490.0" y="176" text-anchor="middle" font-size="20" fill="#334155">6</text><line x1="566.7" y1="140" x2="566.7" y2="152" stroke="#111" stroke-width="2"/><text x="566.7" y="176" text-anchor="middle" font-size="20" fill="#334155">7</text><line x1="643.3" y1="140" x2="643.3" y2="152" stroke="#111" stroke-width="2"/><text x="643.3" y="176" text-anchor="middle" font-size="20" fill="#334155">8</text><line x1="720.0" y1="140" x2="720.0" y2="152" stroke="#111" stroke-width="2"/><text x="720.0" y="176" text-anchor="middle" font-size="20" fill="#334155">9</text><line x1="796.7" y1="140" x2="796.7" y2="152" stroke="#111" stroke-width="2"/><text x="796.7" y="176" text-anchor="middle" font-size="20" fill="#334155">10</text><line x1="873.3" y1="140" x2="873.3" y2="152" stroke="#111" stroke-width="2"/><text x="873.3" y="176" text-anchor="middle" font-size="20" fill="#334155">11</text><line x1="950.0" y1="140" x2="950.0" y2="152" stroke="#111" stroke-width="2"/><text x="950.0" y="176" text-anchor="middle" font-size="20" fill="#334155">12</text><text x="954.0" y="198" text-anchor="end" font-size="18" fill="#64748b">cm</text><text x="106.7" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#111">Karla</text><text x="375.0" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#111">Lori</text><text x="758.3" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#111">Joana</text><line x1="32.0" y1="22" x2="488.0" y2="22" stroke="#111" stroke-width="1.5"/><line x1="32.0" y1="15" x2="32.0" y2="29" stroke="#111" stroke-width="1.5"/><line x1="488.0" y1="15" x2="488.0" y2="29" stroke="#111" stroke-width="1.5"/><text x="260.0" y="14" text-anchor="middle" font-size="20" fill="#111">vegetariana</text><line x1="492.0" y1="22" x2="948.0" y2="22" stroke="#111" stroke-width="1.5"/><line x1="492.0" y1="15" x2="492.0" y2="29" stroke="#111" stroke-width="1.5"/><line x1="948.0" y1="15" x2="948.0" y2="29" stroke="#111" stroke-width="1.5"/><text x="720.0" y="14" text-anchor="middle" font-size="20" fill="#111">rosbife</text></svg></div>
+```
+
+::: {.texto-passo}
+Restam a **Lori** e a **Joana**, com $[2, 12]$: um divide e o outro escolhe.
+
+::: {.fragment}
+Por exemplo, a **Joana** divide em duas partes do mesmo comprimento, $[2, 7]$ e $[7, 12]$ ($\frac5{12}$ cada, para ela). Para a **Lori**: $[2, 7] = \frac{4}{8} + \frac{1}{24} = \frac{13}{24}$ e $[7, 12] = \frac5{24}$ → escolhe $[2, 7]$.
+:::
+
+::: {.destaque .fragment}
+Karla $[0, 2]$: $\frac13$ · Lori $[2, 7]$: $\frac{13}{24}$ · Joana $[7, 12]$: $\frac5{12}$. Todos recebem pelo menos $\frac13$, **na sua avaliação**.
+:::
+:::
+
+## Problema 4 · O MaréFest [exame]{.etiqueta} {#ud-p4}
+
+::: {.texto-passo}
+Uma área do recinto do MaréFest vai ser dividida por cinco patrocinadores (**Santos**, **Fernão**, **Barros**, **Lemos** e **Gomes**) com o algoritmo do Último a Diminuir, na versão dos exames: em cada volta, a parcela fica com o último que a retificou (ou com quem a escolheu, se ninguém a retificou); a volta seguinte começa no representante a seguir ao que recebeu; no fim, com dois, um divide e o outro escolhe.
+
+A ordem sorteada foi **Barros, Fernão, Gomes, Lemos, Santos**. Na primeira volta, só o Gomes retificou; na segunda, ninguém retificou; na terceira, retificaram o Fernão e o Barros.
+
+[Identifica os representantes a quem foram atribuídas parcelas nas três primeiras voltas.]{.pergunta}
+
+[Exame Nacional de MACS, 2016, 1.ª fase (adaptado)]{.fonte}
+:::
+
+## Problema 4 · Resolução
+
+::: {.texto-passo}
+::: {.fragment}
+| Volta 1 | Barros | Fernão | Gomes | Lemos | Santos |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Retificou | | | ✓ | | |
+| Recebe | | | [Gomes]{.max} | | |
+:::
+
+::: {.fragment}
+| Volta 2 | Lemos | Santos | Barros | Fernão |
+|:--|:--:|:--:|:--:|:--:|
+| Retificou | | | | |
+| Recebe | [Lemos]{.max} | | | |
+:::
+
+::: {.fragment}
+| Volta 3 | Santos | Barros | Fernão |
+|:--|:--:|:--:|:--:|
+| Retificou | | ✓ | ✓ |
+| Recebe | | | [Fernão]{.max} |
+:::
+
+[**Gomes**, **Lemos** e **Fernão**.]{.pergunta .fragment}
+:::
+
+## Problema 5 · O Interrail [exame]{.etiqueta} {#ud-p5}
+
+::: {.texto-passo}
+A **Maria**, o **Carlos**, a **Elsa**, o **Pedro** e a **Sara** dividem o mapa de França em cinco parcelas, para pesquisar sobre o país, com o algoritmo do Último a Diminuir (versão dos exames).
+
+A ordem sorteada foi **Carlos, Maria, Elsa, Pedro e Sara**. Admita que:
+
+- na primeira volta, apenas a Elsa e o Pedro retificaram a parcela;
+- a Elsa não voltou a retificar;
+- o Carlos só retificou uma vez, quando a Elsa começou a volta;
+- a Elsa começou a 3.ª volta.
+
+<!-- -->
+
+[Identifica, justificando, os amigos a quem foram atribuídas parcelas nas três primeiras voltas.]{.pergunta}
+
+[Exame Nacional de MACS, 2020, 2.ª fase (adaptado)]{.fonte}
+:::
+
+## Problema 5 · Resolução
+
+::: {.texto-passo .compacto}
+::: {.fragment}
+**Volta 1:** retificaram a Elsa e o Pedro; o último foi o **Pedro**, que recebe a parcela.
+:::
+
+::: {.fragment}
+**Volta 2:** começa na Sara (a seguir ao Pedro): Sara, Carlos, Maria, Elsa. Como a **Elsa** começou a 3.ª volta, a parcela da 2.ª foi para quem está **antes** dela: a **Maria**.
+:::
+
+::: {.fragment}
+**Volta 3:** começa na Elsa: Elsa, Sara, Carlos. O Carlos retificou (é a volta que a Elsa começou) e é o último a jogar: recebe o **Carlos**.
+:::
+
+::: {.fragment}
+| Volta 3 | Elsa | Sara | Carlos |
+|:--|:--:|:--:|:--:|
+| Retificou | | | ✓ |
+| Recebe | | | [Carlos]{.max} |
+:::
+
+[**Pedro**, **Maria** e **Carlos**.]{.pergunta .fragment}
+:::
+
+## Problema 6 · O parque de campismo [exame]{.etiqueta} {#ud-p6}
+
+::: {.texto-passo .compacto}
+A **Lara**, o **Manuel**, a **Paula**, o **Vasco** e o **Tomás** dividem o recinto do parque de campismo em cinco parcelas para a inspeção diária, com o algoritmo do Último a Diminuir (versão dos exames). A ordem sorteada foi **Manuel, Tomás, Lara, Vasco e Paula**. Admita que:
+
+- a segunda volta se iniciou com a Lara;
+- na segunda volta, a parcela foi atribuída ao Vasco;
+- na terceira volta, houve retificações por parte de dois responsáveis.
+
+<!-- -->
+
+Associa a cada nome (**Lara**, **Paula**, **Tomás**) as afirmações que lhe correspondem (cada afirmação a um só nome; usam-se todas):
+
+::: {.columns}
+::: {.column width="50%"}
+- **(1)** Na 1.ª volta, foi-lhe atribuída uma parcela.
+- **(2)** Na 2.ª volta, pronunciou-se depois de a parcela ter sido retificada.
+- **(3)** Inicia a 3.ª volta.
+- **(4)** Na 3.ª volta, foi-lhe atribuída uma parcela.
+:::
+::: {.column width="50%"}
+- **(5)** Na 3.ª volta, retificou a parcela.
+- **(6)** Nunca retificou.
+- **(7)** Nunca iniciou uma volta.
+:::
+:::
+
+[Exame Nacional de MACS, 2022, 2.ª fase (adaptado)]{.fonte}
+:::
+
+## Problema 6 · Resolução
+
+::: {.columns}
+::: {.column width="55%" .texto-passo .compacto}
+::: {.fragment}
+**Volta 1:** a 2.ª volta começou na Lara, por isso a parcela foi para o **Tomás** (antes da Lara).
+:::
+
+::: {.fragment}
+**Volta 2:** Lara, Vasco, Paula, Manuel. A parcela foi para o **Vasco** (retificou; a Paula e o Manuel pronunciaram-se a seguir).
+:::
+
+::: {.fragment}
+**Volta 3:** Paula, Manuel, Lara. Dois retificaram: só podem ser o **Manuel** e a **Lara** (a Paula escolheu a parcela). A Lara foi a última: recebe a **Lara**.
+:::
+:::
+::: {.column width="45%" .texto-passo}
+::: {.destaque .fragment}
+- **Lara:** 4, 5
+- **Paula:** 2, 3, 6
+- **Tomás:** 1, 7
+:::
+:::
+:::
+
+## Problema 7 · A piza dos cinco primos [exame]{.etiqueta} {#ud-p7}
+
+::: {.texto-passo .compacto}
+A **Carla**, o **Edgar**, o **José**, a **Lurdes** e a **Paula** dividem uma piza com o algoritmo do Último a Diminuir (versão dos exames). A ordem sorteada foi **Lurdes, Carla, José, Edgar e Paula**. Admita que:
+
+- na primeira e na terceira voltas, **todos** retificaram a parte da piza na sua vez;
+- na segunda volta, o José foi o **único** que retificou.
+
+<!-- -->
+
+Completa: *O José ficou com a sua parte da piza na* **I** *volta. A* **II** *iniciou duas voltas. O número de primos que não iniciaram qualquer volta foi igual a* **III**. *O Edgar foi um dos primos que, juntamente com a* **IV**, *obtiveram a sua parte na última volta.*
+
+| | I | II | III | IV |
+|:--|:--|:--|:--|:--|
+| a) | primeira | Lurdes | um | Lurdes |
+| b) | segunda | Carla | dois | Carla |
+| c) | terceira | Paula | três | Paula |
+
+[Exame Nacional de MACS, 2025, 1.ª fase (adaptado)]{.fonte}
+:::
+
+## Problema 7 · Resolução
+
+::: {.columns}
+::: {.column width="55%" .texto-passo .compacto}
+::: {.fragment}
+**Volta 1:** Lurdes, Carla, José, Edgar, Paula; todos retificaram → **Paula** (a última).
+:::
+
+::: {.fragment}
+**Volta 2:** começa na **Lurdes** (a seguir à Paula vem a primeira): Lurdes, Carla, José, Edgar; só o José retificou → **José**.
+:::
+
+::: {.fragment}
+**Volta 3:** começa no **Edgar**: Edgar, Lurdes, Carla; todos retificaram → **Carla**.
+:::
+
+::: {.fragment}
+**Volta 4:** o Edgar e a Lurdes: um divide e o outro escolhe.
+:::
+:::
+::: {.column width="45%" .texto-passo}
+::: {.destaque .fragment}
+**I** b) segunda · **II** a) Lurdes · **III** c) três (a Carla, o José e a Paula) · **IV** a) Lurdes
+:::
+:::
+:::
