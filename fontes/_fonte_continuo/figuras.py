@@ -165,6 +165,33 @@ def barra(total, zonas, cortes=(), rot_pecas=(), unidade="cm", passo=4, W=980, H
     altura = yr + (74 if rot_pecas else 56)
     return svg(W, altura, "".join(g), largura)
 
+# terreno dividido em três parcelas (exemplo do Divisor Único)
+_TERRENO = {
+    "P1": [(20, 40), (190, 22), (165, 293), (30, 270)],
+    "P2": [(190, 22), (300, 10), (370, 27), (385, 295), (260, 310), (165, 293)],
+    "P3": [(370, 27), (500, 60), (510, 280), (385, 295)],
+}
+_DX = {"P1": -9, "P2": 0, "P3": 9}
+JOG = {"Ana": ("#dbeafe", "#1d4ed8"), "Berta": ("#fee2e2", "#dc2626"), "Carla": ("#ffedd5", "#ea580c"),
+       "?": ("#f1f5f9", "#64748b")}
+
+def terreno(dono=None, rotulos=None, largura=430):
+    """dono: {parcela: jogador} (pinta a parcela com a cor do jogador e escreve o nome);
+    rotulos: {parcela: texto} para substituir o nome da parcela."""
+    dono = dono or {}; rotulos = rotulos or {}
+    g = []
+    for k, pts in _TERRENO.items():
+        dx = _DX[k]
+        fundo, borda = JOG.get(dono.get(k), ("#dcfce7", LINHA))
+        d = " ".join(f"{x + dx + 12},{y + 8}" for x, y in pts)
+        g.append(f'<polygon points="{d}" fill="{fundo}" stroke="{borda}" stroke-width="{4 if k in dono else 2.5}" stroke-linejoin="round"/>')
+        cx = sum(x for x, _ in pts) / len(pts) + dx + 12
+        cy = sum(y for _, y in pts) / len(pts) + 8
+        g.append(f'<text x="{cx:.0f}" y="{cy:.0f}" text-anchor="middle" font-size="34" font-weight="700" fill="#111">{rotulos.get(k, k)}</text>')
+        if k in dono and dono[k] != "?":
+            g.append(f'<text x="{cx:.0f}" y="{cy + 36:.0f}" text-anchor="middle" font-size="26" font-weight="700" fill="{borda}">{dono[k]}</text>')
+    return svg(545, 330, "".join(g), largura)
+
 # ---------------------------------------------------------------- contas (frações exatas)
 def valor_setor(graus, valor_metade, metade=180):
     return Fr(graus) / metade * valor_metade
@@ -226,6 +253,67 @@ assert v3(120, 0, 0, *TO) == 6 and v3(0, 0, 120, *TO) == 6               # Tó: 
 assert v3(60, 120, 60, *TO) == 6 and v3(60, 0, 60, *TO) == 6             # Tó: 60° morango + chocolate + 60° baunilha
 assert v3(0, 120, 0, *FR) == 6 and v3(120, 0, 120, *FR) == 6             # Fred: só chocolate | o resto
 assert v3(120, 40, 0, *FR) == 6 and v3(0, 80, 120, *FR) == 6             # Fred: morango + 40° de chocolate
+
+# 2.2 · Divisor Único: declarações = partes que valem, para o jogador, pelo menos 1/N
+from itertools import permutations
+def declara(valores, N):
+    total = sum(valores)
+    return {f"P{i + 1}" for i, v in enumerate(valores) if Fr(v) >= Fr(total, N)}
+def distribuicoes(decl, partes):
+    """Todas as maneiras de dar a cada selecionador uma das partes que declarou (o divisor fica com a que sobra)."""
+    sel = list(decl)
+    res = []
+    for p in permutations(partes, len(sel)):
+        if all(p[i] in decl[s] for i, s in enumerate(sel)):
+            res.append(dict(zip(sel, p)))
+    return res
+P3_ = ["P1", "P2", "P3"]; P4_ = ["P1", "P2", "P3", "P4"]
+# resumo: exemplo 1 (duas soluções) e exemplo 2 (impasse)
+assert len(distribuicoes({"Berta": {"P2", "P3"}, "Carla": {"P1"}}, P3_)) == 2
+assert distribuicoes({"Berta": {"P1"}, "Carla": {"P1"}}, P3_) == []
+assert Fr(1, 2) * Fr(2, 3) == Fr(1, 3)
+# P1 · Mordecai, Rigby (40/30/30) e Skips (35/35/30)
+d = {"Rigby": declara([40, 30, 30], 3), "Skips": declara([35, 35, 30], 3)}
+assert d == {"Rigby": {"P1"}, "Skips": {"P1", "P2"}} and distribuicoes(d, P3_) == [{"Rigby": "P1", "Skips": "P2"}]
+# P2 · três situações
+assert distribuicoes({"S1": {"P1"}, "S2": {"P3"}}, P3_) == [{"S1": "P1", "S2": "P3"}]
+assert len(distribuicoes({"S1": {"P2", "P3"}, "S2": {"P1", "P3"}}, P3_)) == 3
+assert distribuicoes({"S1": {"P2"}, "S2": {"P2"}}, P3_) == []
+# P3 · terreno da Arminda, do Bernardo e da Carla
+d = {"Arminda": declara([10, 52, 38], 3), "Carla": declara([13, 44, 43], 3)}
+assert d == {"Arminda": {"P2", "P3"}, "Carla": {"P2", "P3"}} and len(distribuicoes(d, P3_)) == 2
+d = {"Arminda": declara([30, 52, 18], 3), "Carla": declara([32, 47, 21], 3)}
+assert d == {"Arminda": {"P2"}, "Carla": {"P2"}} and distribuicoes(d, P3_) == []
+# P4 · A, B e C: o A é o divisor (33,3 % cada)
+d = {"B": declara([60, 30, 10], 3), "C": declara([50, 30, 20], 3)}
+assert d == {"B": {"P1"}, "C": {"P1"}} and distribuicoes(d, P3_) == []
+# P5, P6, P7 · quatro jogadores
+assert distribuicoes({"S1": {"P2", "P3"}, "S2": {"P3", "P4"}, "S3": {"P4"}}, P4_) == [{"S1": "P2", "S2": "P3", "S3": "P4"}]
+r = distribuicoes({"S1": {"P2", "P3"}, "S2": {"P1", "P3"}, "S3": {"P1", "P2"}}, P4_)
+assert len(r) == 2 and all(set(x.values()) == {"P1", "P2", "P3"} for x in r)      # o divisor fica sempre com P4
+assert distribuicoes({"S1": {"P1", "P2"}, "S2": {"P1", "P2"}, "S3": {"P2"}}, P4_) == []
+# P8 · imóvel de 480 000 € (milhares): o Gui é o divisor; valores em falta pela soma
+ed = [80, 85, 480 - 80 - 85 - 195, 195]; fi = [480 - 100 - 135 - 120, 100, 135, 120]; he = [95, 100, 480 - 95 - 100 - 110, 110]
+assert (ed[2], fi[0], he[2]) == (120, 125, 175)
+d = {"Edgar": declara(ed, 4), "Figo": declara(fi, 4), "Hélio": declara(he, 4)}
+assert d == {"Edgar": {"P3", "P4"}, "Figo": {"P1", "P3", "P4"}, "Hélio": {"P3"}}
+assert distribuicoes(d, P4_) == [{"Edgar": "P4", "Figo": "P1", "Hélio": "P3"}]
+# P9 · pizza de 18 €: a Betty é a divisora (4,50 € = 18/4)
+ab = [5, 5, Fr(7, 2), 18 - 5 - 5 - Fr(7, 2)]; co = [Fr(24, 5), Fr(21, 5), 4, 18 - Fr(24, 5) - Fr(21, 5) - 4]
+di = [4, Fr(15, 4), Fr(17, 4), 18 - 4 - Fr(15, 4) - Fr(17, 4)]
+assert (ab[3], co[3], di[3]) == (Fr(9, 2), 5, 6)
+d = {"Abel": declara(ab, 4), "Corine": declara(co, 4), "Diana": declara(di, 4)}
+assert d == {"Abel": {"P1", "P2", "P4"}, "Corine": {"P1", "P4"}, "Diana": {"P4"}}
+assert distribuicoes(d, P4_) == [{"Abel": "P2", "Corine": "P1", "Diana": "P4"}]
+# P10 · sandwich de 12 dm (vegetariana [0,6], frango [6,12]); o Jyrex corta [0,4], [4,8], [8,12]
+def sand(a, b, v_veg, v_fr):          # valor do pedaço [a, b] (veg e frango em frações do total)
+    veg = max(0, min(b, 6) - a); fr = max(0, b - max(a, 6))
+    return Fr(veg, 6) * v_veg + Fr(fr, 6) * v_fr
+kar = [sand(0, 4, 1, 0), sand(4, 8, 1, 0), sand(8, 12, 1, 0)]
+lor = [sand(0, 4, Fr(1, 3), Fr(2, 3)), sand(4, 8, Fr(1, 3), Fr(2, 3)), sand(8, 12, Fr(1, 3), Fr(2, 3))]
+assert kar == [Fr(2, 3), Fr(1, 3), 0] and lor == [Fr(2, 9), Fr(1, 3), Fr(4, 9)]
+d = {"Karlix": declara(kar, 3), "Lorax": declara(lor, 3)}
+assert d == {"Karlix": {"P1", "P2"}, "Lorax": {"P2", "P3"}} and len(distribuicoes(d, P3_)) == 3
 
 # ---------------------------------------------------------------- figuras
 # bolo do Jacinto: chocolate em cima (0°–180°), baunilha em baixo (180°–360°)
@@ -311,6 +399,16 @@ FIG["tf_to2"] = bolo(ZTF, pecas=[(330, 450, "P1"), (90, 330, "P2")], afastar=10,
 FIG["tf_to3"] = bolo(ZTF, pecas=[(30, 150, "P1"), (150, 390, "P2")], afastar=10, R=110, largura=300)
 FIG["tf_fr1"] = bolo(ZTF, pecas=[(210, 330, "P1"), (330, 570, "P2")], afastar=10, R=110, largura=300)
 FIG["tf_fr2"] = bolo(ZTF, pecas=[(90, 250, "P1"), (250, 450, "P2")], arcos=[(210, 250, "40°")], afastar=10, R=110, largura=300)
+
+# 2.2 · Divisor Único
+FIG["du_terreno"] = terreno()
+FIG["du_sol1"] = terreno(dono={"P1": "Carla", "P2": "Berta", "P3": "Ana"})
+FIG["du_sol2"] = terreno(dono={"P1": "Carla", "P2": "Ana", "P3": "Berta"})
+FIG["du_impasse"] = terreno(dono={"P2": "Ana", "P1": "?", "P3": "?"})
+ZS12 = [(0, 6, VEG, "Vegetariana"), (6, 12, FRANGO, "Frango")]
+FIG["du_sand"] = barra(12, ZS12, unidade="dm", passo=1)
+FIG["du_sand_j"] = barra(12, [(0, 6, VEG, ""), (6, 12, FRANGO, "")], rot_cima=[(0, 6, "vegetariana"), (6, 12, "frango")],
+                         cortes=[4, 8], unidade="dm", passo=1, rot_pecas=[(0, 4, "P1"), (4, 8, "P2"), (8, 12, "P3")])
 
 # ---------------------------------------------------------------- gerar os corpos
 aqui = pathlib.Path(__file__).resolve().parent

@@ -11,6 +11,7 @@ FONTES = {
     "_fonte_ajuste/_02_ajuste_na_partilha_modelo.qmd": "ajuste_na_partilha.py",
     "_fonte_marcadores/_03_marcadores_modelo.qmd": "marcadores.py",
     "_fonte_continuo/_05_divisor_selecionador_modelo.qmd": "divisor_selecionador.py",
+    "_fonte_continuo/_06_divisor_unico_modelo.qmd": "divisor_unico.py",
 }
 BLOCO = re.compile(r"(```\{\.python[^}]*\}\n)(.*?)(\n```\n)((?:\n\[[^\n]*\{\.app-python[^\n]*\}\n)*)", re.S)
 

@@ -17,6 +17,7 @@ pagetitle: "MACS A...Z — Matemática Aplicada às Ciências Sociais"
     <p class="nome-topico">Divisão Justa (caso contínuo)</p>
     <p class="links-topico"><span class="metodo">O valor de um pedaço</span> · <a href="#/val">Resumo</a> · <a href="#/val-problemas">Problemas</a></p>
     <p class="links-topico"><span class="metodo">Divisor-Selecionador</span> · <a href="#/ds">Resumo</a> · <a href="#/ds-problemas">Problemas</a></p>
+    <p class="links-topico"><span class="metodo">Divisor Único</span> · <a href="#/du">Resumo</a> · <a href="#/du-problemas">Problemas</a></p>
   </div>
 </div>
 <table class="ajuda">
@@ -42,3 +43,5 @@ pagetitle: "MACS A...Z — Matemática Aplicada às Ciências Sociais"
 {{< include _corpo_04_valor.qmd >}}
 
 {{< include _corpo_05_divisor_selecionador.qmd >}}
+
+{{< include _corpo_06_divisor_unico.qmd >}}

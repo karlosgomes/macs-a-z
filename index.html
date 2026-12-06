@@ -302,6 +302,7 @@ document.addEventListener('fullscreenchange', () => {
     <p class="nome-topico">Divisão Justa (caso contínuo)</p>
     <p class="links-topico"><span class="metodo">O valor de um pedaço</span> · <a href="#/val">Resumo</a> · <a href="#/val-problemas">Problemas</a></p>
     <p class="links-topico"><span class="metodo">Divisor-Selecionador</span> · <a href="#/ds">Resumo</a> · <a href="#/ds-problemas">Problemas</a></p>
+    <p class="links-topico"><span class="metodo">Divisor Único</span> · <a href="#/du">Resumo</a> · <a href="#/du-problemas">Problemas</a></p>
   </div>
 </div>
 
@@ -9782,8 +9783,12 @@ repartido em <span class="math inline">\(50\%\)</span>, <span class="math inline
 </div>
 <div class="fragment">
 <ul>
-<li><span class="math inline">\(P_1\)</span>: <span class="math inline">\(120^\circ\)</span> de chocolate → <span class="math inline">\(\frac{120}{180}\times 18 = 12\)</span> €</li>
-<li><span class="math inline">\(P_2\)</span>: o resto, <span class="math inline">\(60^\circ\)</span> de chocolate e a baunilha toda → <span class="math inline">\(6 + 6 = 12\)</span> €</li>
+<li><span class="math inline">\(P_2\)</span>: a baunilha toda vale 6 €; faltam <strong>6 €</strong> de chocolate: <span class="math display">\[\frac{x}{180^\circ}\times 18 = 6 \iff x = 60^\circ\]</span></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li><span class="math inline">\(P_1\)</span>: o resto, <span class="math inline">\(120^\circ\)</span> de chocolate → <span class="math inline">\(\frac{120}{180}\times 18 = 12\)</span> €</li>
 </ul>
 </div>
 <p><span class="pequeno fragment">Há muitas outras maneiras: basta que cada lado valha 12 € <strong>para ele</strong>.</span></p>
@@ -10388,6 +10393,989 @@ repartido em <span class="math inline">\(50\%\)</span>, <span class="math inline
 </ul>
 </div>
 </div>
+</section></section>
+<section>
+<section id="du" class="title-slide slide level1 capitulo center" data-rotulo="2.2 · Resumo">
+<h1>Método Divisor Único</h1>
+<!-- FICHEIRO GERADO: editar _fonte_continuo/_06_divisor_unico_modelo.qmd e correr python3 _fonte_continuo/figuras.py -->
+</section>
+<section id="e-se-forem-três-ou-mais" class="slide level2">
+<h2>E se forem três ou mais?</h2>
+<div class="columns">
+<div class="column texto-passo" style="width:55%;">
+<p>Com mais de dois jogadores, tem de haver <strong>mais divisores</strong>, <strong>mais selecionadores</strong>, ou ambos, e muitas vezes mais do que uma ronda de divisão e escolha.</p>
+<div class="fragment">
+<p>O método <strong>Divisor Único</strong> foi proposto por <strong>Hugo Steinhaus</strong>, da famosa <strong>Escola de Lviv</strong> (Polónia), com Stefan Banach e Bronisław Knaster, nos anos 40 do século XX.</p>
+</div>
+<div class="destaque teal fragment">
+<p>Um jogador <strong>divide</strong>; todos os outros são <strong>selecionadores</strong>.</p>
+</div>
+</div><div class="column centro" style="width:45%;">
+<div class="fig-continuo"><svg viewbox="0 0 545 330" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><polygon points="23,48 193,30 168,301 33,278" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"></polygon><text x="104" y="164" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P1</text><polygon points="202,30 312,18 382,35 397,303 272,318 177,301" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"></polygon><text x="290" y="168" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P2</text><polygon points="391,35 521,68 531,288 406,303" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"></polygon><text x="462" y="174" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P3</text></svg></div>
+</div></div>
+</section>
+<section id="o-método-1" class="slide level2">
+<h2>O método</h2>
+<p><span class="pequeno"><span class="math inline">\(N\)</span> jogadores (<span class="math inline">\(N \ge 3\)</span>) e um item contínuo.</span></p>
+<div class="passo fragment">
+<p><span class="num">0</span> <strong>Sorteio.</strong> Sorteia-se o <strong>divisor</strong>; os outros <span class="math inline">\(N-1\)</span> jogadores são <strong>selecionadores</strong>.</p>
+</div>
+<div class="passo fragment">
+<p><span class="num">1</span> <strong>Divisão.</strong> O divisor divide o item em <span class="math inline">\(N\)</span> partes que, <strong>para si</strong>, valem o mesmo: <span class="math inline">\(\frac1N\)</span> cada.</p>
+</div>
+<div class="passo fragment">
+<p><span class="num">2</span> <strong>Declarações</strong> (ou licitações). Cada selecionador, em <strong>segredo</strong> e de forma independente, declara as partes que considera <strong>justas</strong> (que valem, para si, pelo menos <span class="math inline">\(\frac1N\)</span>). Há sempre pelo menos uma.</p>
+</div>
+<div class="passo fragment">
+<p><span class="num">3</span> <strong>Distribuição.</strong> Se for possível, cada selecionador recebe uma das partes que declarou e o divisor fica com a que sobra. Se não for (<strong>impasse</strong>), juntam-se partes e volta-se a dividir.</p>
+</div>
+</section>
+<section id="exemplo-1-divisão-e-declarações" class="slide level2">
+<h2>Exemplo 1 · Divisão e declarações</h2>
+<div class="columns">
+<div class="column centro" style="width:45%;">
+<div class="fig-continuo"><svg viewbox="0 0 545 330" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><polygon points="23,48 193,30 168,301 33,278" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"></polygon><text x="104" y="164" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P1</text><polygon points="202,30 312,18 382,35 397,303 272,318 177,301" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"></polygon><text x="290" y="168" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P2</text><polygon points="391,35 521,68 531,288 406,303" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"></polygon><text x="462" y="174" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P3</text></svg></div>
+</div><div class="column texto-passo" style="width:55%;">
+<p>A <strong>Ana</strong>, a <strong>Berta</strong> e a <strong>Carla</strong> vão dividir um terreno. O sorteio fez da <strong>Ana</strong> a divisora: divide o terreno em <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> e <span class="math inline">\(P_3\)</span>, que <strong>para ela</strong> valem <span class="math inline">\(\frac13\)</span> cada.</p>
+<div class="fragment">
+<p>Em segredo, a Berta e a Carla avaliam as partes e declaram as que são justas para si:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(P_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ana (divisora)</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Berta</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Carla</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+</section>
+<section id="exemplo-1-a-distribuição" class="slide level2">
+<h2>Exemplo 1 · A distribuição</h2>
+<div class="columns">
+<div class="column centro" style="width:50%;">
+<div class="fig-continuo"><svg viewbox="0 0 545 330" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><polygon points="23,48 193,30 168,301 33,278" fill="#ffedd5" stroke="#ea580c" stroke-width="4" stroke-linejoin="round"></polygon><text x="104" y="164" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P1</text><text x="104" y="200" text-anchor="middle" font-size="26" font-weight="700" fill="#ea580c">Carla</text><polygon points="202,30 312,18 382,35 397,303 272,318 177,301" fill="#fee2e2" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"></polygon><text x="290" y="168" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P2</text><text x="290" y="204" text-anchor="middle" font-size="26" font-weight="700" fill="#dc2626">Berta</text><polygon points="391,35 521,68 531,288 406,303" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"></polygon><text x="462" y="174" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P3</text><text x="462" y="210" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">Ana</text></svg></div>
+</div><div class="column centro fragment" style="width:50%;">
+<div class="fig-continuo"><svg viewbox="0 0 545 330" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><polygon points="23,48 193,30 168,301 33,278" fill="#ffedd5" stroke="#ea580c" stroke-width="4" stroke-linejoin="round"></polygon><text x="104" y="164" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P1</text><text x="104" y="200" text-anchor="middle" font-size="26" font-weight="700" fill="#ea580c">Carla</text><polygon points="202,30 312,18 382,35 397,303 272,318 177,301" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"></polygon><text x="290" y="168" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P2</text><text x="290" y="204" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">Ana</text><polygon points="391,35 521,68 531,288 406,303" fill="#fee2e2" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"></polygon><text x="462" y="174" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P3</text><text x="462" y="210" text-anchor="middle" font-size="26" font-weight="700" fill="#dc2626">Berta</text></svg></div>
+</div></div>
+<div class="texto-passo">
+<p>A <strong>Carla</strong> só aceita <span class="math inline">\(P_1\)</span>: fica com <span class="math inline">\(P_1\)</span>. A <strong>Berta</strong> fica com <span class="math inline">\(P_2\)</span> ou <span class="math inline">\(P_3\)</span>, e a <strong>Ana</strong>, a divisora, com a que sobra (para ela, todas valem <span class="math inline">\(\frac13\)</span>).</p>
+<p><span class="fragment">Há <strong>duas</strong> distribuições possíveis: em ambas, cada uma recebe uma parte justa <strong>na sua avaliação</strong>.</span></p>
+</div>
+</section>
+<section id="exemplo-2-um-impasse" class="slide level2">
+<h2>Exemplo 2 · Um impasse</h2>
+<div class="columns">
+<div class="column centro" style="width:45%;">
+<div class="fig-continuo"><svg viewbox="0 0 545 330" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><polygon points="23,48 193,30 168,301 33,278" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"></polygon><text x="104" y="164" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P1</text><polygon points="202,30 312,18 382,35 397,303 272,318 177,301" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"></polygon><text x="290" y="168" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P2</text><polygon points="391,35 521,68 531,288 406,303" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"></polygon><text x="462" y="174" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P3</text></svg></div>
+</div><div class="column texto-passo" style="width:55%;">
+<p>E se as declarações tivessem sido estas?</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(P_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ana (divisora)</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Berta</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Carla</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<div class="destaque coral fragment">
+<p>A Berta e a Carla <strong>só aceitam</strong> <span class="math inline">\(P_1\)</span>: não é possível dar a cada uma uma parte que declarou. É um <strong>impasse</strong>.</p>
+</div>
+</div></div>
+</section>
+<section id="exemplo-2-juntar-e-voltar-a-dividir" class="slide level2">
+<h2>Exemplo 2 · Juntar e voltar a dividir</h2>
+<div class="columns">
+<div class="column centro" style="width:45%;">
+<div class="fig-continuo"><svg viewbox="0 0 545 330" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><polygon points="23,48 193,30 168,301 33,278" fill="#f1f5f9" stroke="#64748b" stroke-width="4" stroke-linejoin="round"></polygon><text x="104" y="164" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P1</text><polygon points="202,30 312,18 382,35 397,303 272,318 177,301" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"></polygon><text x="290" y="168" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P2</text><text x="290" y="204" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">Ana</text><polygon points="391,35 521,68 531,288 406,303" fill="#f1f5f9" stroke="#64748b" stroke-width="4" stroke-linejoin="round"></polygon><text x="462" y="174" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P3</text></svg></div>
+</div><div class="column texto-passo" style="width:55%;">
+<ol type="1">
+<li>A <strong>Ana</strong> recebe uma parte que <strong>ninguém declarou</strong>: <span class="math inline">\(P_2\)</span> (ou <span class="math inline">\(P_3\)</span>, por sorteio).</li>
+</ol>
+<div class="fragment">
+<ol start="2" type="1">
+<li>Juntam-se as partes que sobram, <span class="math inline">\(P_1 + P_3\)</span>, num novo item.</li>
+</ol>
+</div>
+<div class="fragment">
+<ol start="3" type="1">
+<li>A <strong>Berta</strong> e a <strong>Carla</strong> dividem <span class="math inline">\(P_1 + P_3\)</span> pelo método <strong>Divisor-Selecionador</strong>.</li>
+</ol>
+</div>
+<p><span class="pergunta fragment">É a parte esperta do método!</span></p>
+</div></div>
+</section>
+<section id="porque-é-que-funciona" class="slide level2">
+<h2>Porque é que funciona?</h2>
+<div class="columns">
+<div class="column texto-passo" style="width:55%;">
+<p>A Berta <strong>não declarou</strong> <span class="math inline">\(P_2\)</span>, por isso, <strong>para ela</strong>, <span class="math inline">\(P_2\)</span> vale <strong>menos</strong> de <span class="math inline">\(\frac13\)</span>. Logo</p>
+<div class="fragment">
+<p><span class="math display">\[P_1 + P_3 = 1 - P_2 &gt; 1 - \frac13 = \frac23\]</span></p>
+</div>
+<div class="fragment">
+<p>No Divisor-Selecionador, ela recebe pelo menos <strong>metade</strong> de <span class="math inline">\(P_1 + P_3\)</span>: <span class="math display">\[\frac12 \times \frac23 = \frac13\]</span></p>
+</div>
+<p><span class="fragment">O mesmo raciocínio vale para a Carla.</span></p>
+</div><div class="column" style="width:45%;">
+<div class="cartao fragment">
+<p><span class="tcartao">✂️ A divisora</span> Recebe exatamente <span class="math inline">\(\frac13\)</span>: dividiu em três partes iguais <strong>para si</strong>.</p>
+</div>
+<div class="cartao verde fragment">
+<p><span class="tcartao">👆 As selecionadoras</span> Recebem uma parte que declararam, ou pelo menos metade de um item que vale mais de <span class="math inline">\(\frac23\)</span>.</p>
+</div>
+</div></div>
+</section>
+<section id="com-mais-jogadores" class="slide level2">
+<h2>Com mais jogadores</h2>
+<div class="columns">
+<div class="column texto-passo" style="width:55%;">
+<p>Com 4 ou mais jogadores, procura-se uma distribuição em que <strong>cada selecionador</strong> recebe uma parte que declarou; o divisor fica com a que sobra. Pode haver <strong>várias</strong>.</p>
+<div class="destaque coral fragment">
+<p><strong>Impasse:</strong> um grupo de selecionadores que, todos juntos, só aceitam <strong>menos partes do que são</strong> (por exemplo, três que só aceitam <span class="math inline">\(P_1\)</span> e <span class="math inline">\(P_2\)</span>).</p>
+</div>
+<div class="fragment">
+<p>Resolve-se como no exemplo 2: os outros (incluindo o divisor) recebem partes <strong>fora</strong> do impasse; juntam-se as partes que sobram e o grupo do impasse <strong>repete o método</strong> entre si.</p>
+</div>
+</div><div class="column" style="width:45%;">
+<div class="cartao verde fragment">
+<p><span class="tcartao">✔ Proporcional</span> Cada jogador recebe, <strong>na sua avaliação</strong>, pelo menos <span class="math inline">\(\frac1N\)</span>.</p>
+</div>
+<div class="cartao mostarda fragment">
+<p><span class="tcartao">🔒 Honestidade</span> O divisor deve cortar partes iguais <strong>para si</strong>; os selecionadores devem declarar <strong>todas</strong> as partes que acham justas.</p>
+</div>
+</div></div>
+</section>
+<section id="as-distribuições-em-python" class="slide level2">
+<h2>As distribuições em Python</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-code-line-numbers="|1-4|5-9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href=""></a><span class="im">from</span> itertools <span class="im">import</span> permutations</span>
+<span id="cb11-2"><a href=""></a>partes <span class="op">=</span> [<span class="st">"P1"</span>, <span class="st">"P2"</span>, <span class="st">"P3"</span>]</span>
+<span id="cb11-3"><a href=""></a>declara <span class="op">=</span> {<span class="st">"Berta"</span>: {<span class="st">"P2"</span>, <span class="st">"P3"</span>}, <span class="st">"Carla"</span>: {<span class="st">"P1"</span>}}</span>
+<span id="cb11-4"><a href=""></a>selec <span class="op">=</span> <span class="bu">list</span>(declara)</span>
+<span id="cb11-5"><a href=""></a><span class="cf">for</span> p <span class="kw">in</span> permutations(partes, <span class="bu">len</span>(selec)):     <span class="co"># uma parte diferente para cada selecionador</span></span>
+<span id="cb11-6"><a href=""></a>    <span class="cf">if</span> <span class="bu">all</span>(p[i] <span class="kw">in</span> declara[s] <span class="cf">for</span> i, s <span class="kw">in</span> <span class="bu">enumerate</span>(selec)):</span>
+<span id="cb11-7"><a href=""></a>        resto <span class="op">=</span> [x <span class="cf">for</span> x <span class="kw">in</span> partes <span class="cf">if</span> x <span class="kw">not</span> <span class="kw">in</span> p]</span>
+<span id="cb11-8"><a href=""></a>        <span class="bu">print</span>(<span class="bu">dict</span>(<span class="bu">zip</span>(selec, p)), <span class="st">" Ana:"</span>, resto[<span class="dv">0</span>])</span>
+<span id="cb11-9"><a href=""></a><span class="co"># {'Berta': 'P2', 'Carla': 'P1'}  Ana: P3</span></span>
+<span id="cb11-10"><a href=""></a><span class="co"># {'Berta': 'P3', 'Carla': 'P1'}  Ana: P2</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="https://karlosgomes.github.io/apps-matematica/python/#codigo=ZnJvbSBpdGVydG9vbHMgaW1wb3J0IHBlcm11dGF0aW9ucwpwYXJ0ZXMgPSBbIlAxIiwgIlAyIiwgIlAzIl0KZGVjbGFyYSA9IHsiQmVydGEiOiB7IlAyIiwgIlAzIn0sICJDYXJsYSI6IHsiUDEifX0Kc2VsZWMgPSBsaXN0KGRlY2xhcmEpCmZvciBwIGluIHBlcm11dGF0aW9ucyhwYXJ0ZXMsIGxlbihzZWxlYykpOiAgICAgIyB1bWEgcGFydGUgZGlmZXJlbnRlIHBhcmEgY2FkYSBzZWxlY2lvbmFkb3IKICAgIGlmIGFsbChwW2ldIGluIGRlY2xhcmFbc10gZm9yIGksIHMgaW4gZW51bWVyYXRlKHNlbGVjKSk6CiAgICAgICAgcmVzdG8gPSBbeCBmb3IgeCBpbiBwYXJ0ZXMgaWYgeCBub3QgaW4gcF0KICAgICAgICBwcmludChkaWN0KHppcChzZWxlYywgcCkpLCAiIEFuYToiLCByZXN0b1swXSkKIyB7J0JlcnRhJzogJ1AyJywgJ0NhcmxhJzogJ1AxJ30gIEFuYTogUDMKIyB7J0JlcnRhJzogJ1AzJywgJ0NhcmxhJzogJ1AxJ30gIEFuYTogUDIK&amp;nome=divisor_unico.py" class="app-python" target="_blank">▶ Abrir e correr na app Python</a></p>
+<aside class="notes">
+<p>Muda as declarações para {“Berta”: {“P1”}, “Carla”: {“P1”}}: o programa não escreve nada, porque há um impasse (exemplo 2).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="du-problemas" class="title-slide slide level1 lista-problemas center">
+<h1>Divisor Único — Problemas</h1>
+<div class="indice largo">
+  <p class="links-topico"><a href="#/du">Ver o resumo teórico</a></p>
+  <ol class="duas-colunas">
+    <li><a href="#/du-p1">O bolo em forma de coração — declarações a partir de percentagens</a></li>
+    <li><a href="#/du-p2">Três situações — declarações e distribuições</a></li>
+    <li><a href="#/du-p3">O terreno dos avós — duas tabelas, um impasse</a></li>
+    <li><a href="#/du-p4">Quem é o divisor? — 33,3 % em todas as partes</a></li>
+    <li><a href="#/du-p5">Quatro jogadores — uma só distribuição</a></li>
+    <li><a href="#/du-p6">Quatro jogadores — o divisor fica sempre com P4?</a></li>
+    <li><a href="#/du-p7">Quatro jogadores — um impasse a três</a></li>
+    <li><a href="#/du-p8">O imóvel rural — tabela incompleta, 480 000 €</a></li>
+    <li><a href="#/du-p9">A pizza de 18 € — tabela incompleta</a></li>
+    <li><a href="#/du-p10">A sandwich de 12 dm — três distribuições</a></li>
+  </ol>
+</div>
+</section>
+<section id="du-p1" class="slide level2">
+<h2>Problema 1 · O bolo em forma de coração <span class="etiqueta">básico</span></h2>
+<div class="texto-passo">
+<p>O <strong>Mordecai</strong>, o <strong>Rigby</strong> e o <strong>Skips</strong> vão dividir um bolo em forma de coração. O <strong>Mordecai</strong> foi escolhido para divisor e dividiu o bolo em três partes, <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> e <span class="math inline">\(P_3\)</span>, justas para si. A tabela mostra como o Rigby e o Skips avaliam (em segredo) cada parte.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(P_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Rigby</td>
+<td style="text-align: center;">40 %</td>
+<td style="text-align: center;">30 %</td>
+<td style="text-align: center;">30 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Skips</td>
+<td style="text-align: center;">35 %</td>
+<td style="text-align: center;">35 %</td>
+<td style="text-align: center;">30 %</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Quais são as declarações do Rigby e do Skips?</li>
+<li>Descreve uma divisão justa do bolo.</li>
+</ol>
+<p><span class="fonte">Ficha «Partilha Equilibrada (caso contínuo)», ESA</span></p>
+</div>
+</section>
+<section id="problema-1-resolução-1" class="slide level2">
+<h2>Problema 1 · Resolução</h2>
+<div class="columns">
+<div class="column texto-passo" style="width:50%;">
+<p>Com 3 jogadores, uma parte é justa se valer pelo menos <span class="math inline">\(\frac13 \approx 33{,}3\,\%\)</span>.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(P_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Rigby</td>
+<td style="text-align: center;"><span class="max">40 %</span></td>
+<td style="text-align: center;">30 %</td>
+<td style="text-align: center;">30 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Skips</td>
+<td style="text-align: center;"><span class="max">35 %</span></td>
+<td style="text-align: center;"><span class="max">35 %</span></td>
+<td style="text-align: center;">30 %</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column texto-passo" style="width:50%;">
+<div class="fragment">
+<ol type="a">
+<li>Rigby: <span class="math inline">\(\{P_1\}\)</span>; Skips: <span class="math inline">\(\{P_1, P_2\}\)</span>.</li>
+</ol>
+</div>
+<div class="destaque fragment">
+<ol start="2" type="a">
+<li>O <strong>Rigby</strong> fica com <span class="math inline">\(P_1\)</span> (a única que aceita), o <strong>Skips</strong> com <span class="math inline">\(P_2\)</span> e o <strong>Mordecai</strong>, o divisor, com <span class="math inline">\(P_3\)</span>.</li>
+</ol>
+</div>
+</div></div>
+</section>
+<section id="du-p2" class="slide level2">
+<h2>Problema 2 · Três situações <span class="etiqueta">básico</span></h2>
+<div class="texto-passo">
+<p>Três jogadores (o divisor e dois selecionadores) vão dividir um bolo pelo método do divisor único. O divisor corta o bolo em <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> e <span class="math inline">\(P_3\)</span>. Em cada situação, descreve como proceder para uma divisão justa.</p>
+<ol type="a">
+<li>Selecionador 1: <span class="math inline">\(\{P_1\}\)</span>; Selecionador 2: <span class="math inline">\(\{P_3\}\)</span></li>
+<li>Selecionador 1: <span class="math inline">\(\{P_2, P_3\}\)</span>; Selecionador 2: <span class="math inline">\(\{P_1, P_3\}\)</span></li>
+<li>Selecionador 1: <span class="math inline">\(\{P_2\}\)</span>; Selecionador 2: <span class="math inline">\(\{P_2\}\)</span></li>
+</ol>
+<p><span class="fonte">Ficha «Partilha Equilibrada (caso contínuo)», ESA</span></p>
+</div>
+</section>
+<section id="problema-2-resolução-2" class="slide level2">
+<h2>Problema 2 · Resolução</h2>
+<div class="texto-passo">
+<div class="fragment">
+<ol type="a">
+<li>S1 fica com <span class="math inline">\(P_1\)</span>, S2 com <span class="math inline">\(P_3\)</span> e o divisor com <span class="math inline">\(P_2\)</span>.</li>
+</ol>
+</div>
+<div class="fragment">
+<ol start="2" type="a">
+<li>Há <strong>três</strong> possibilidades:</li>
+</ol>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">S1</th>
+<th style="text-align: center;">S2</th>
+<th style="text-align: center;">Divisor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(P_2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_3\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(P_2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(P_3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_2\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="destaque coral fragment">
+<ol start="3" type="a">
+<li><strong>Impasse:</strong> os dois só aceitam <span class="math inline">\(P_2\)</span>. O divisor fica com <span class="math inline">\(P_1\)</span> ou <span class="math inline">\(P_3\)</span> (por sorteio); juntam-se as duas partes que sobram e S1 e S2 dividem-nas pelo método <strong>Divisor-Selecionador</strong>.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="du-p3" class="slide level2">
+<h2>Problema 3 · O terreno dos avós <span class="etiqueta">impasse</span></h2>
+<div class="columns">
+<div class="column texto-passo compacto" style="width:55%;">
+<p>A <strong>Arminda</strong>, o <strong>Bernardo</strong> e a <strong>Carla</strong> receberam um terreno dos avós e vão partilhá-lo pelo método do divisor único. O <strong>Bernardo</strong> foi o divisor e dividiu-o em <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> e <span class="math inline">\(P_3\)</span>. A Arminda e a Carla avaliaram as partes em segredo (tabela A).</p>
+<ol type="a">
+<li>Indica as declarações de cada uma.</li>
+<li>Descreve todas as possibilidades de partilha.</li>
+</ol>
+<p>Suponhamos agora que as avaliações eram as da tabela B.</p>
+<ol start="3" type="a">
+<li>Quais são as declarações? É possível partilhar o terreno de imediato? Explica.</li>
+<li>Para resolver o impasse, o Bernardo recebeu <span class="math inline">\(P_1\)</span> por sorteio e juntaram-se <span class="math inline">\(P_2\)</span> e <span class="math inline">\(P_3\)</span>. Explica por que razão, com o método Divisor-Selecionador, a partilha entre a Arminda e a Carla fica justa.</li>
+</ol>
+<p><span class="fonte">Ficha «Partilha Equilibrada (caso contínuo)», ESA</span></p>
+</div><div class="column texto-passo" style="width:45%;">
+<p><strong>Tabela A</strong></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(P_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Arminda</td>
+<td style="text-align: center;">10 %</td>
+<td style="text-align: center;">52 %</td>
+<td style="text-align: center;">38 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Carla</td>
+<td style="text-align: center;">13 %</td>
+<td style="text-align: center;">44 %</td>
+<td style="text-align: center;">43 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tabela B</strong></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(P_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Arminda</td>
+<td style="text-align: center;">30 %</td>
+<td style="text-align: center;">52 %</td>
+<td style="text-align: center;">18 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Carla</td>
+<td style="text-align: center;">32 %</td>
+<td style="text-align: center;">47 %</td>
+<td style="text-align: center;">21 %</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</section>
+<section id="problema-3-resolução-1" class="slide level2">
+<h2>Problema 3 · Resolução</h2>
+<div class="columns">
+<div class="column texto-passo compacto" style="width:50%;">
+<div class="fragment">
+<ol type="a">
+<li>Tabela A: Arminda <span class="math inline">\(\{P_2, P_3\}\)</span>; Carla <span class="math inline">\(\{P_2, P_3\}\)</span>.</li>
+</ol>
+</div>
+<div class="fragment">
+<ol start="2" type="a">
+<li>O Bernardo fica com <span class="math inline">\(P_1\)</span> (ninguém a quer). A Arminda fica com <span class="math inline">\(P_2\)</span> e a Carla com <span class="math inline">\(P_3\)</span>, <strong>ou</strong> o contrário: <strong>duas</strong> possibilidades.</li>
+</ol>
+</div>
+<div class="fragment">
+<ol start="3" type="a">
+<li>Tabela B: Arminda <span class="math inline">\(\{P_2\}\)</span>; Carla <span class="math inline">\(\{P_2\}\)</span>. As duas só aceitam <span class="math inline">\(P_2\)</span>: <strong>impasse</strong>, não é possível partilhar de imediato.</li>
+</ol>
+</div>
+</div><div class="column texto-passo compacto" style="width:50%;">
+<div class="fragment">
+<ol start="4" type="a">
+<li>A Arminda não declarou <span class="math inline">\(P_1\)</span>: para ela, <span class="math inline">\(P_1 &lt; \frac13\)</span> (30 %). Então <span class="math inline">\(P_2 + P_3 &gt; \frac23\)</span> (70 %).</li>
+</ol>
+<p>No Divisor-Selecionador recebe pelo menos metade de <span class="math inline">\(P_2 + P_3\)</span>, isto é, mais de <span class="math inline">\(\frac12\times\frac23 = \frac13\)</span> (35 %).</p>
+</div>
+<div class="destaque fragment">
+<p>O mesmo para a Carla: <span class="math inline">\(P_2 + P_3\)</span> vale 68 % para ela, e recebe pelo menos 34 %.</p>
+</div>
+</div></div>
+</section>
+<section id="du-p4" class="slide level2">
+<h2>Problema 4 · Quem é o divisor? <span class="etiqueta">básico</span></h2>
+<div class="texto-passo">
+<p>Os jogadores <strong>A</strong>, <strong>B</strong> e <strong>C</strong> estão a dividir um terreno pelo método do divisor único. O divisor divide-o em <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> e <span class="math inline">\(P_3\)</span>. A tabela mostra o valor que cada jogador atribui a cada parte (em percentagem do valor total).</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(P_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: center;">33,3 %</td>
+<td style="text-align: center;">33,3 %</td>
+<td style="text-align: center;">33,3 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: center;">60 %</td>
+<td style="text-align: center;">30 %</td>
+<td style="text-align: center;">10 %</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: center;">50 %</td>
+<td style="text-align: center;">30 %</td>
+<td style="text-align: center;">20 %</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Quem é o divisor? Determina as declarações dos selecionadores.</li>
+<li>Descreve como prosseguir para encontrar uma divisão justa.</li>
+</ol>
+<p><span class="fonte">Ficha «Partilha Equilibrada (caso contínuo)», ESA</span></p>
+</div>
+</section>
+<section id="problema-4-resolução-2" class="slide level2">
+<h2>Problema 4 · Resolução</h2>
+<div class="columns">
+<div class="column texto-passo" style="width:50%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(P_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P_3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: center;">33,3 %</td>
+<td style="text-align: center;">33,3 %</td>
+<td style="text-align: center;">33,3 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: center;"><span class="max">60 %</span></td>
+<td style="text-align: center;">30 %</td>
+<td style="text-align: center;">10 %</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: center;"><span class="max">50 %</span></td>
+<td style="text-align: center;">30 %</td>
+<td style="text-align: center;">20 %</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<ol type="a">
+<li>O divisor é o <strong>A</strong>: as três partes valem o mesmo para ele. Declarações: B <span class="math inline">\(\{P_1\}\)</span>; C <span class="math inline">\(\{P_1\}\)</span>.</li>
+</ol>
+</div>
+</div><div class="column texto-passo" style="width:50%;">
+<div class="destaque coral fragment">
+<ol start="2" type="a">
+<li><strong>Impasse.</strong> O A fica com <span class="math inline">\(P_2\)</span> ou <span class="math inline">\(P_3\)</span> (por sorteio). Juntam-se <span class="math inline">\(P_1\)</span> e a parte que sobra, e o B e o C dividem-nas pelo método <strong>Divisor-Selecionador</strong>.</li>
+</ol>
+</div>
+</div></div>
+</section>
+<section id="du-p5" class="slide level2">
+<h2>Problema 5 · Quatro jogadores <span class="etiqueta">básico</span></h2>
+<div class="texto-passo">
+<p>Quatro jogadores vão dividir um bolo pelo método do divisor único. O divisor corta o bolo em <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span>, <span class="math inline">\(P_3\)</span> e <span class="math inline">\(P_4\)</span>, e os selecionadores declaram:</p>
+<ul>
+<li>Selecionador 1: <span class="math inline">\(\{P_2, P_3\}\)</span></li>
+<li>Selecionador 2: <span class="math inline">\(\{P_3, P_4\}\)</span></li>
+<li>Selecionador 3: <span class="math inline">\(\{P_4\}\)</span></li>
+</ul>
+<!-- -->
+<p><span style="color:#db2777;font-weight:700">a)</span> Descreve uma divisão justa do bolo.<br>
+<span style="color:#db2777;font-weight:700">b)</span> Explica por que razão é a única possível.</p>
+<p><span class="fonte">Ficha «Partilha Equilibrada (caso contínuo)», ESA</span></p>
+</div>
+</section>
+<section id="problema-5-resolução-2" class="slide level2">
+<h2>Problema 5 · Resolução</h2>
+<div class="texto-passo">
+<div class="fragment">
+<ul>
+<li>O <strong>S3</strong> só aceita <span class="math inline">\(P_4\)</span>: fica com <span class="math inline">\(P_4\)</span>.</li>
+<li>O <strong>S2</strong> aceita <span class="math inline">\(P_3\)</span> ou <span class="math inline">\(P_4\)</span>, mas <span class="math inline">\(P_4\)</span> já foi: fica com <span class="math inline">\(P_3\)</span>.</li>
+<li>O <strong>S1</strong> aceita <span class="math inline">\(P_2\)</span> ou <span class="math inline">\(P_3\)</span>, mas <span class="math inline">\(P_3\)</span> já foi: fica com <span class="math inline">\(P_2\)</span>.</li>
+<li>O <strong>divisor</strong> fica com <span class="math inline">\(P_1\)</span>.</li>
+</ul>
+</div>
+<div class="destaque fragment">
+<p>É a única: cada passo foi <strong>obrigatório</strong> (cada selecionador só tinha uma parte livre que aceitava).</p>
+</div>
+</div>
+</section>
+<section id="du-p6" class="slide level2">
+<h2>Problema 6 · O divisor fica sempre com P4? <span class="etiqueta">básico</span></h2>
+<div class="texto-passo">
+<p>Quatro jogadores dividem um bolo pelo método do divisor único. O divisor corta-o em <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span>, <span class="math inline">\(P_3\)</span> e <span class="math inline">\(P_4\)</span>, e os selecionadores declaram:</p>
+<ul>
+<li>Selecionador 1: <span class="math inline">\(\{P_2, P_3\}\)</span></li>
+<li>Selecionador 2: <span class="math inline">\(\{P_1, P_3\}\)</span></li>
+<li>Selecionador 3: <span class="math inline">\(\{P_1, P_2\}\)</span></li>
+</ul>
+<!-- -->
+<p><span style="color:#db2777;font-weight:700">a)</span> Descreve uma divisão justa do bolo.<br>
+<span style="color:#db2777;font-weight:700">b)</span> Descreve uma divisão justa diferente da dada em a).<br>
+<span style="color:#db2777;font-weight:700">c)</span> É possível uma divisão justa em que o divisor <strong>não</strong> fique com <span class="math inline">\(P_4\)</span>? Explica.</p>
+<p><span class="fonte">Ficha «Partilha Equilibrada (caso contínuo)», ESA</span></p>
+</div>
+</section>
+<section id="problema-6-resolução-1" class="slide level2">
+<h2>Problema 6 · Resolução</h2>
+<div class="columns">
+<div class="column texto-passo" style="width:45%;">
+<div class="fragment">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">S1</th>
+<th style="text-align: center;">S2</th>
+<th style="text-align: center;">S3</th>
+<th style="text-align: center;">Divisor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(P_2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_4\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(P_3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_4\)</span></td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>e b): as duas linhas da tabela.</li>
+</ol>
+</div>
+</div><div class="column texto-passo" style="width:55%;">
+<div class="destaque fragment">
+<ol start="3" type="a">
+<li><strong>Não.</strong> Nenhum selecionador declarou <span class="math inline">\(P_4\)</span>, por isso os três selecionadores ficam com <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> e <span class="math inline">\(P_3\)</span>, e <span class="math inline">\(P_4\)</span> sobra <strong>sempre</strong> para o divisor.</li>
+</ol>
+</div>
+</div></div>
+</section>
+<section id="du-p7" class="slide level2">
+<h2>Problema 7 · Um impasse a três <span class="etiqueta">impasse</span></h2>
+<div class="texto-passo">
+<p>Quatro jogadores dividem um bolo pelo método do divisor único. O divisor corta-o em <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span>, <span class="math inline">\(P_3\)</span> e <span class="math inline">\(P_4\)</span>, e os selecionadores declaram:</p>
+<ul>
+<li>Selecionador 1: <span class="math inline">\(\{P_1, P_2\}\)</span></li>
+<li>Selecionador 2: <span class="math inline">\(\{P_1, P_2\}\)</span></li>
+<li>Selecionador 3: <span class="math inline">\(\{P_2\}\)</span></li>
+</ul>
+<!-- -->
+<p>Descreve como proceder para obter uma divisão justa do bolo.</p>
+<p><span class="fonte">Ficha «Partilha Equilibrada (caso contínuo)», ESA</span></p>
+</div>
+</section>
+<section id="problema-7-resolução-1" class="slide level2">
+<h2>Problema 7 · Resolução</h2>
+<div class="texto-passo">
+<div class="destaque coral fragment">
+<p><strong>Impasse:</strong> três selecionadores que, juntos, só aceitam <strong>duas</strong> partes (<span class="math inline">\(P_1\)</span> e <span class="math inline">\(P_2\)</span>).</p>
+</div>
+<div class="fragment">
+<ol type="1">
+<li>O <strong>divisor</strong> fica com <span class="math inline">\(P_3\)</span> ou <span class="math inline">\(P_4\)</span> (ninguém as declarou; por sorteio).</li>
+<li>Juntam-se as três partes que sobram (por exemplo, <span class="math inline">\(P_1 + P_2 + P_4\)</span>).</li>
+<li>Os três selecionadores dividem esse novo item pelo método <strong>Divisor Único</strong>, só entre eles (ou por outro método para 3).</li>
+</ol>
+</div>
+<div class="fragment">
+<p>É justo: por exemplo, o S3 não declarou <span class="math inline">\(P_3\)</span>, que vale para ele menos de <span class="math inline">\(\frac14\)</span>; logo o novo item vale mais de <span class="math inline">\(\frac34\)</span> e, dividido por 3, dá-lhe mais de <span class="math inline">\(\frac14\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="du-p8" class="slide level2">
+<h2>Problema 8 · O imóvel rural <span class="etiqueta">tabela incompleta</span></h2>
+<div class="columns">
+<div class="column texto-passo compacto" style="width:55%;">
+<p>O <strong>Edgar</strong>, o <strong>Figo</strong>, o <strong>Gui</strong> e o <strong>Hélio</strong> têm, em partes iguais, um imóvel avaliado em <strong>480 000 €</strong>, que vão dividir pelo método do divisor único. O divisor dividiu a propriedade em quatro lotes. A tabela mostra o valor de cada lote (em milhares de euros) para cada um, mas há células por preencher.</p>
+<ol type="a">
+<li>Quem foi o divisor? Explica.</li>
+<li>Determina as declarações dos selecionadores.</li>
+<li>Encontra uma divisão justa. É a única?</li>
+</ol>
+<p><span class="fonte">Ficha «Partilha Equilibrada (caso contínuo)», ESA</span></p>
+</div><div class="column texto-passo" style="width:45%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(L_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(L_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(L_3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(L_4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Edgar</td>
+<td style="text-align: center;">80</td>
+<td style="text-align: center;">85</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">195</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Figo</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">135</td>
+<td style="text-align: center;">120</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gui</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hélio</td>
+<td style="text-align: center;">95</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">110</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</section>
+<section id="problema-8-resolução-1" class="slide level2">
+<h2>Problema 8 · Resolução</h2>
+<div class="columns">
+<div class="column texto-passo" style="width:48%;">
+<p>Cada linha soma 480; a parte justa é <span class="math inline">\(480 \div 4 = 120\)</span>.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(L_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(L_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(L_3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(L_4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Edgar</td>
+<td style="text-align: center;">80</td>
+<td style="text-align: center;">85</td>
+<td style="text-align: center;"><span class="max">120</span></td>
+<td style="text-align: center;"><span class="max">195</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Figo</td>
+<td style="text-align: center;"><span class="max">125</span></td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;"><span class="max">135</span></td>
+<td style="text-align: center;"><span class="max">120</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gui</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">120</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hélio</td>
+<td style="text-align: center;">95</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;"><span class="max">175</span></td>
+<td style="text-align: center;">110</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column texto-passo compacto" style="width:52%;">
+<div class="fragment">
+<ol type="a">
+<li>O <strong>Gui</strong>: o divisor dá o mesmo valor (120) a todos os lotes, e os outros três têm lotes que valem menos de 120.</li>
+</ol>
+</div>
+<div class="fragment">
+<ol start="2" type="a">
+<li>Edgar <span class="math inline">\(\{L_3, L_4\}\)</span>; Figo <span class="math inline">\(\{L_1, L_3, L_4\}\)</span>; Hélio <span class="math inline">\(\{L_3\}\)</span>.</li>
+</ol>
+</div>
+<div class="destaque fragment">
+<ol start="3" type="a">
+<li>Hélio <span class="math inline">\(L_3\)</span> → Edgar <span class="math inline">\(L_4\)</span> → Figo <span class="math inline">\(L_1\)</span> → Gui <span class="math inline">\(L_2\)</span>. É a <strong>única</strong>: cada escolha é obrigatória.</li>
+</ol>
+</div>
+</div></div>
+</section>
+<section id="du-p9" class="slide level2">
+<h2>Problema 9 · A pizza de 18 € <span class="etiqueta">tabela incompleta</span></h2>
+<div class="columns">
+<div class="column texto-passo compacto" style="width:55%;">
+<p>O <strong>Abel</strong>, a <strong>Betty</strong>, a <strong>Corine</strong> e a <strong>Diana</strong> estão a dividir uma pizza de <strong>18 €</strong> pelo método do divisor único. O divisor dividiu-a em 4 fatias. A tabela mostra o valor de cada fatia, em euros, para cada um, mas faltam algumas entradas.</p>
+<ol type="a">
+<li>Quem foi o divisor?</li>
+<li>Determina as declarações dos selecionadores.</li>
+<li>Encontra uma divisão justa. É a única?</li>
+</ol>
+<p><span class="fonte">Ficha «Partilha Equilibrada (caso contínuo)», ESA</span></p>
+</div><div class="column texto-passo" style="width:45%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(F_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(F_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(F_3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(F_4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Abel</td>
+<td style="text-align: center;">5,00</td>
+<td style="text-align: center;">5,00</td>
+<td style="text-align: center;">3,50</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Betty</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">4,50</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Corine</td>
+<td style="text-align: center;">4,80</td>
+<td style="text-align: center;">4,20</td>
+<td style="text-align: center;">4,00</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diana</td>
+<td style="text-align: center;">4,00</td>
+<td style="text-align: center;">3,75</td>
+<td style="text-align: center;">4,25</td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</section>
+<section id="problema-9-resolução" class="slide level2">
+<h2>Problema 9 · Resolução</h2>
+<div class="columns">
+<div class="column texto-passo" style="width:48%;">
+<p>Cada linha soma 18; a parte justa é <span class="math inline">\(18 \div 4 = 4{,}50\)</span> €.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(F_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(F_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(F_3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(F_4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Abel</td>
+<td style="text-align: center;"><span class="max">5,00</span></td>
+<td style="text-align: center;"><span class="max">5,00</span></td>
+<td style="text-align: center;">3,50</td>
+<td style="text-align: center;"><span class="max">4,50</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Betty</td>
+<td style="text-align: center;">4,50</td>
+<td style="text-align: center;">4,50</td>
+<td style="text-align: center;">4,50</td>
+<td style="text-align: center;">4,50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Corine</td>
+<td style="text-align: center;"><span class="max">4,80</span></td>
+<td style="text-align: center;">4,20</td>
+<td style="text-align: center;">4,00</td>
+<td style="text-align: center;"><span class="max">5,00</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diana</td>
+<td style="text-align: center;">4,00</td>
+<td style="text-align: center;">3,75</td>
+<td style="text-align: center;">4,25</td>
+<td style="text-align: center;"><span class="max">6,00</span></td>
+</tr>
+</tbody>
+</table>
+</div><div class="column texto-passo compacto" style="width:52%;">
+<div class="fragment">
+<ol type="a">
+<li>A <strong>Betty</strong>: a fatia que avaliou vale exatamente <span class="math inline">\(4{,}50\)</span> € <span class="math inline">\(= \frac{18}{4}\)</span>; os outros têm fatias que não valem 4,50 €.</li>
+</ol>
+</div>
+<div class="fragment">
+<ol start="2" type="a">
+<li>Abel <span class="math inline">\(\{F_1, F_2, F_4\}\)</span>; Corine <span class="math inline">\(\{F_1, F_4\}\)</span>; Diana <span class="math inline">\(\{F_4\}\)</span>.</li>
+</ol>
+</div>
+<div class="destaque fragment">
+<ol start="3" type="a">
+<li>Diana <span class="math inline">\(F_4\)</span> → Corine <span class="math inline">\(F_1\)</span> → Abel <span class="math inline">\(F_2\)</span> → Betty <span class="math inline">\(F_3\)</span>. É a <strong>única</strong>.</li>
+</ol>
+</div>
+</div></div>
+</section>
+<section id="du-p10" class="slide level2">
+<h2>Problema 10 · A sandwich de 12 dm <span class="etiqueta">preferências</span></h2>
+<div class="fig-continuo"><svg viewbox="0 0 980 170" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><rect x="30.0" y="14" width="460.0" height="86" fill="#7cc26b"></rect><rect x="490.0" y="14" width="460.0" height="86" fill="#dfa064"></rect><rect x="30.0" y="14" width="920.0" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"></rect><text x="260.0" y="65.0" text-anchor="middle" font-size="24" font-weight="600" fill="#111">Vegetariana</text><text x="720.0" y="65.0" text-anchor="middle" font-size="24" font-weight="600" fill="#111">Frango</text><line x1="30.0" y1="114" x2="950.0" y2="114" stroke="#111" stroke-width="2"></line><line x1="30.0" y1="108" x2="30.0" y2="120" stroke="#111" stroke-width="2"></line><text x="30.0" y="144" text-anchor="middle" font-size="20" fill="#334155">0</text><line x1="106.7" y1="108" x2="106.7" y2="120" stroke="#111" stroke-width="2"></line><text x="106.7" y="144" text-anchor="middle" font-size="20" fill="#334155">1</text><line x1="183.3" y1="108" x2="183.3" y2="120" stroke="#111" stroke-width="2"></line><text x="183.3" y="144" text-anchor="middle" font-size="20" fill="#334155">2</text><line x1="260.0" y1="108" x2="260.0" y2="120" stroke="#111" stroke-width="2"></line><text x="260.0" y="144" text-anchor="middle" font-size="20" fill="#334155">3</text><line x1="336.7" y1="108" x2="336.7" y2="120" stroke="#111" stroke-width="2"></line><text x="336.7" y="144" text-anchor="middle" font-size="20" fill="#334155">4</text><line x1="413.3" y1="108" x2="413.3" y2="120" stroke="#111" stroke-width="2"></line><text x="413.3" y="144" text-anchor="middle" font-size="20" fill="#334155">5</text><line x1="490.0" y1="108" x2="490.0" y2="120" stroke="#111" stroke-width="2"></line><text x="490.0" y="144" text-anchor="middle" font-size="20" fill="#334155">6</text><line x1="566.7" y1="108" x2="566.7" y2="120" stroke="#111" stroke-width="2"></line><text x="566.7" y="144" text-anchor="middle" font-size="20" fill="#334155">7</text><line x1="643.3" y1="108" x2="643.3" y2="120" stroke="#111" stroke-width="2"></line><text x="643.3" y="144" text-anchor="middle" font-size="20" fill="#334155">8</text><line x1="720.0" y1="108" x2="720.0" y2="120" stroke="#111" stroke-width="2"></line><text x="720.0" y="144" text-anchor="middle" font-size="20" fill="#334155">9</text><line x1="796.7" y1="108" x2="796.7" y2="120" stroke="#111" stroke-width="2"></line><text x="796.7" y="144" text-anchor="middle" font-size="20" fill="#334155">10</text><line x1="873.3" y1="108" x2="873.3" y2="120" stroke="#111" stroke-width="2"></line><text x="873.3" y="144" text-anchor="middle" font-size="20" fill="#334155">11</text><line x1="950.0" y1="108" x2="950.0" y2="120" stroke="#111" stroke-width="2"></line><text x="950.0" y="144" text-anchor="middle" font-size="20" fill="#334155">12</text><text x="954.0" y="166" text-anchor="end" font-size="18" fill="#64748b">dm</text></svg></div>
+<div class="texto-passo compacto">
+<p>O <strong>Jyrex</strong>, a <strong>Karlix</strong> e o <strong>Lorax</strong> vão dividir esta sandwich pelo método do divisor único, com cortes perpendiculares ao comprimento. O Jyrex gosta <strong>de igual modo</strong> das duas metades; a Karlix é <strong>vegetariana</strong>; o Lorax gosta da metade de frango <strong>duas vezes mais</strong> do que da vegetariana. O <strong>Jyrex</strong> é o divisor.</p>
+<ol type="a">
+<li>Como deve o Jyrex cortar a sandwich? Usa a notação de intervalos.</li>
+<li>Que partes são justas para a Karlix? E para o Lorax?</li>
+<li>Encontra três formas diferentes de partilhar a sandwich.</li>
+</ol>
+<p><span class="fonte">Ficha «Partilha Equilibrada (caso contínuo)», ESA</span></p>
+</div>
+</section>
+<section id="problema-10-resolução" class="slide level2">
+<h2>Problema 10 · Resolução</h2>
+<div class="fig-continuo"><svg viewbox="0 0 980 220" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><rect x="30.0" y="46" width="302.7" height="86" fill="#7cc26b"></rect><rect x="30.0" y="46" width="302.7" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"></rect><rect x="340.7" y="46" width="149.3" height="86" fill="#7cc26b"></rect><rect x="490.0" y="46" width="149.3" height="86" fill="#dfa064"></rect><rect x="340.7" y="46" width="298.7" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"></rect><rect x="647.3" y="46" width="302.7" height="86" fill="#dfa064"></rect><rect x="647.3" y="46" width="302.7" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"></rect><line x1="30.0" y1="146" x2="950.0" y2="146" stroke="#111" stroke-width="2"></line><line x1="30.0" y1="140" x2="30.0" y2="152" stroke="#111" stroke-width="2"></line><text x="30.0" y="176" text-anchor="middle" font-size="20" fill="#334155">0</text><line x1="106.7" y1="140" x2="106.7" y2="152" stroke="#111" stroke-width="2"></line><text x="106.7" y="176" text-anchor="middle" font-size="20" fill="#334155">1</text><line x1="183.3" y1="140" x2="183.3" y2="152" stroke="#111" stroke-width="2"></line><text x="183.3" y="176" text-anchor="middle" font-size="20" fill="#334155">2</text><line x1="260.0" y1="140" x2="260.0" y2="152" stroke="#111" stroke-width="2"></line><text x="260.0" y="176" text-anchor="middle" font-size="20" fill="#334155">3</text><line x1="336.7" y1="140" x2="336.7" y2="152" stroke="#111" stroke-width="2"></line><text x="336.7" y="176" text-anchor="middle" font-size="20" fill="#334155">4</text><line x1="413.3" y1="140" x2="413.3" y2="152" stroke="#111" stroke-width="2"></line><text x="413.3" y="176" text-anchor="middle" font-size="20" fill="#334155">5</text><line x1="490.0" y1="140" x2="490.0" y2="152" stroke="#111" stroke-width="2"></line><text x="490.0" y="176" text-anchor="middle" font-size="20" fill="#334155">6</text><line x1="566.7" y1="140" x2="566.7" y2="152" stroke="#111" stroke-width="2"></line><text x="566.7" y="176" text-anchor="middle" font-size="20" fill="#334155">7</text><line x1="643.3" y1="140" x2="643.3" y2="152" stroke="#111" stroke-width="2"></line><text x="643.3" y="176" text-anchor="middle" font-size="20" fill="#334155">8</text><line x1="720.0" y1="140" x2="720.0" y2="152" stroke="#111" stroke-width="2"></line><text x="720.0" y="176" text-anchor="middle" font-size="20" fill="#334155">9</text><line x1="796.7" y1="140" x2="796.7" y2="152" stroke="#111" stroke-width="2"></line><text x="796.7" y="176" text-anchor="middle" font-size="20" fill="#334155">10</text><line x1="873.3" y1="140" x2="873.3" y2="152" stroke="#111" stroke-width="2"></line><text x="873.3" y="176" text-anchor="middle" font-size="20" fill="#334155">11</text><line x1="950.0" y1="140" x2="950.0" y2="152" stroke="#111" stroke-width="2"></line><text x="950.0" y="176" text-anchor="middle" font-size="20" fill="#334155">12</text><text x="954.0" y="198" text-anchor="end" font-size="18" fill="#64748b">dm</text><text x="183.3" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#111">P1</text><text x="490.0" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#111">P2</text><text x="796.7" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#111">P3</text><line x1="32.0" y1="22" x2="488.0" y2="22" stroke="#111" stroke-width="1.5"></line><line x1="32.0" y1="15" x2="32.0" y2="29" stroke="#111" stroke-width="1.5"></line><line x1="488.0" y1="15" x2="488.0" y2="29" stroke="#111" stroke-width="1.5"></line><text x="260.0" y="14" text-anchor="middle" font-size="20" fill="#111">vegetariana</text><line x1="492.0" y1="22" x2="948.0" y2="22" stroke="#111" stroke-width="1.5"></line><line x1="492.0" y1="15" x2="492.0" y2="29" stroke="#111" stroke-width="1.5"></line><line x1="948.0" y1="15" x2="948.0" y2="29" stroke="#111" stroke-width="1.5"></line><text x="720.0" y="14" text-anchor="middle" font-size="20" fill="#111">frango</text></svg></div>
+<div class="columns">
+<div class="column texto-passo compacto" style="width:50%;">
+<ol type="a">
+<li>Para o Jyrex, o valor é proporcional ao comprimento: <span class="math inline">\(P_1 = [0, 4]\)</span>, <span class="math inline">\(P_2 = [4, 8]\)</span>, <span class="math inline">\(P_3 = [8, 12]\)</span>.</li>
+</ol>
+<div class="fragment">
+<ol start="2" type="a">
+<li><strong>Karlix</strong> (só a parte vegetariana, 6 dm): <span class="math inline">\(P_1 = \frac46\)</span>, <span class="math inline">\(P_2 = \frac26 = \frac13\)</span>, <span class="math inline">\(P_3 = 0\)</span> → <span class="math inline">\(\{P_1, P_2\}\)</span>.</li>
+</ol>
+<p><strong>Lorax</strong> (vegetariana <span class="math inline">\(\frac13\)</span>, frango <span class="math inline">\(\frac23\)</span>): <span class="math inline">\(P_1 = \frac29\)</span>, <span class="math inline">\(P_2 = \frac19 + \frac29 = \frac13\)</span>, <span class="math inline">\(P_3 = \frac49\)</span> → <span class="math inline">\(\{P_2, P_3\}\)</span>.</p>
+</div>
+</div><div class="column texto-passo compacto" style="width:50%;">
+<div class="fragment">
+<ol start="3" type="a">
+<li></li>
+</ol>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Karlix</th>
+<th style="text-align: center;">Lorax</th>
+<th style="text-align: center;">Jyrex</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(P_1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_3\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(P_1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(P_2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(P_1\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
 
 </section></section>
     </div>

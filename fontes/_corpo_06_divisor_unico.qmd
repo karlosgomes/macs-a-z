@@ -1,0 +1,650 @@
+# Método Divisor Único {#du .capitulo data-rotulo="2.2 · Resumo"}
+
+<!-- FICHEIRO GERADO: editar _fonte_continuo/_06_divisor_unico_modelo.qmd e correr python3 _fonte_continuo/figuras.py -->
+
+
+## E se forem três ou mais?
+
+::: {.columns}
+::: {.column width="55%" .texto-passo}
+Com mais de dois jogadores, tem de haver **mais divisores**, **mais selecionadores**, ou ambos, e muitas vezes mais do que uma ronda de divisão e escolha.
+
+::: {.fragment}
+O método **Divisor Único** foi proposto por **Hugo Steinhaus**, da famosa **Escola de Lviv** (Polónia), com Stefan Banach e Bronisław Knaster, nos anos 40 do século XX.
+:::
+
+::: {.destaque .teal .fragment}
+Um jogador **divide**; todos os outros são **selecionadores**.
+:::
+:::
+::: {.column width="45%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 545 330" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><polygon points="23,48 193,30 168,301 33,278" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/><text x="104" y="164" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P1</text><polygon points="202,30 312,18 382,35 397,303 272,318 177,301" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/><text x="290" y="168" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P2</text><polygon points="391,35 521,68 531,288 406,303" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/><text x="462" y="174" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P3</text></svg></div>
+```
+:::
+:::
+
+## O método
+
+[$N$ jogadores ($N \ge 3$) e um item contínuo.]{.pequeno}
+
+::: {.passo .fragment}
+[0]{.num} **Sorteio.** Sorteia-se o **divisor**; os outros $N-1$ jogadores são **selecionadores**.
+:::
+::: {.passo .fragment}
+[1]{.num} **Divisão.** O divisor divide o item em $N$ partes que, **para si**, valem o mesmo: $\frac1N$ cada.
+:::
+::: {.passo .fragment}
+[2]{.num} **Declarações** (ou licitações). Cada selecionador, em **segredo** e de forma independente, declara as partes que considera **justas** (que valem, para si, pelo menos $\frac1N$). Há sempre pelo menos uma.
+:::
+::: {.passo .fragment}
+[3]{.num} **Distribuição.** Se for possível, cada selecionador recebe uma das partes que declarou e o divisor fica com a que sobra. Se não for (**impasse**), juntam-se partes e volta-se a dividir.
+:::
+
+## Exemplo 1 · Divisão e declarações
+
+::: {.columns}
+::: {.column width="45%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 545 330" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><polygon points="23,48 193,30 168,301 33,278" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/><text x="104" y="164" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P1</text><polygon points="202,30 312,18 382,35 397,303 272,318 177,301" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/><text x="290" y="168" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P2</text><polygon points="391,35 521,68 531,288 406,303" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/><text x="462" y="174" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P3</text></svg></div>
+```
+:::
+::: {.column width="55%" .texto-passo}
+A **Ana**, a **Berta** e a **Carla** vão dividir um terreno. O sorteio fez da **Ana** a divisora: divide o terreno em $P_1$, $P_2$ e $P_3$, que **para ela** valem $\frac13$ cada.
+
+::: {.fragment}
+Em segredo, a Berta e a Carla avaliam as partes e declaram as que são justas para si:
+
+| | $P_1$ | $P_2$ | $P_3$ |
+|:--|:--:|:--:|:--:|
+| Ana (divisora) | ✓ | ✓ | ✓ |
+| Berta | | ✓ | ✓ |
+| Carla | ✓ | | |
+:::
+:::
+:::
+
+## Exemplo 1 · A distribuição
+
+::: {.columns}
+::: {.column width="50%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 545 330" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><polygon points="23,48 193,30 168,301 33,278" fill="#ffedd5" stroke="#ea580c" stroke-width="4" stroke-linejoin="round"/><text x="104" y="164" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P1</text><text x="104" y="200" text-anchor="middle" font-size="26" font-weight="700" fill="#ea580c">Carla</text><polygon points="202,30 312,18 382,35 397,303 272,318 177,301" fill="#fee2e2" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/><text x="290" y="168" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P2</text><text x="290" y="204" text-anchor="middle" font-size="26" font-weight="700" fill="#dc2626">Berta</text><polygon points="391,35 521,68 531,288 406,303" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/><text x="462" y="174" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P3</text><text x="462" y="210" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">Ana</text></svg></div>
+```
+:::
+::: {.column width="50%" .centro .fragment}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 545 330" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><polygon points="23,48 193,30 168,301 33,278" fill="#ffedd5" stroke="#ea580c" stroke-width="4" stroke-linejoin="round"/><text x="104" y="164" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P1</text><text x="104" y="200" text-anchor="middle" font-size="26" font-weight="700" fill="#ea580c">Carla</text><polygon points="202,30 312,18 382,35 397,303 272,318 177,301" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/><text x="290" y="168" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P2</text><text x="290" y="204" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">Ana</text><polygon points="391,35 521,68 531,288 406,303" fill="#fee2e2" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/><text x="462" y="174" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P3</text><text x="462" y="210" text-anchor="middle" font-size="26" font-weight="700" fill="#dc2626">Berta</text></svg></div>
+```
+:::
+:::
+
+::: {.texto-passo}
+A **Carla** só aceita $P_1$: fica com $P_1$. A **Berta** fica com $P_2$ ou $P_3$, e a **Ana**, a divisora, com a que sobra (para ela, todas valem $\frac13$).
+
+[Há **duas** distribuições possíveis: em ambas, cada uma recebe uma parte justa **na sua avaliação**.]{.fragment}
+:::
+
+## Exemplo 2 · Um impasse
+
+::: {.columns}
+::: {.column width="45%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 545 330" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><polygon points="23,48 193,30 168,301 33,278" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/><text x="104" y="164" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P1</text><polygon points="202,30 312,18 382,35 397,303 272,318 177,301" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/><text x="290" y="168" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P2</text><polygon points="391,35 521,68 531,288 406,303" fill="#dcfce7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/><text x="462" y="174" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P3</text></svg></div>
+```
+:::
+::: {.column width="55%" .texto-passo}
+E se as declarações tivessem sido estas?
+
+| | $P_1$ | $P_2$ | $P_3$ |
+|:--|:--:|:--:|:--:|
+| Ana (divisora) | ✓ | ✓ | ✓ |
+| Berta | ✓ | | |
+| Carla | ✓ | | |
+
+::: {.destaque .coral .fragment}
+A Berta e a Carla **só aceitam** $P_1$: não é possível dar a cada uma uma parte que declarou. É um **impasse**.
+:::
+:::
+:::
+
+## Exemplo 2 · Juntar e voltar a dividir
+
+::: {.columns}
+::: {.column width="45%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 545 330" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><polygon points="23,48 193,30 168,301 33,278" fill="#f1f5f9" stroke="#64748b" stroke-width="4" stroke-linejoin="round"/><text x="104" y="164" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P1</text><polygon points="202,30 312,18 382,35 397,303 272,318 177,301" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/><text x="290" y="168" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P2</text><text x="290" y="204" text-anchor="middle" font-size="26" font-weight="700" fill="#1d4ed8">Ana</text><polygon points="391,35 521,68 531,288 406,303" fill="#f1f5f9" stroke="#64748b" stroke-width="4" stroke-linejoin="round"/><text x="462" y="174" text-anchor="middle" font-size="34" font-weight="700" fill="#111">P3</text></svg></div>
+```
+:::
+::: {.column width="55%" .texto-passo}
+1. A **Ana** recebe uma parte que **ninguém declarou**: $P_2$ (ou $P_3$, por sorteio).
+
+::: {.fragment}
+2. Juntam-se as partes que sobram, $P_1 + P_3$, num novo item.
+:::
+
+::: {.fragment}
+3. A **Berta** e a **Carla** dividem $P_1 + P_3$ pelo método **Divisor-Selecionador**.
+:::
+
+[É a parte esperta do método!]{.pergunta .fragment}
+:::
+:::
+
+## Porque é que funciona?
+
+::: {.columns}
+::: {.column width="55%" .texto-passo}
+A Berta **não declarou** $P_2$, por isso, **para ela**, $P_2$ vale **menos** de $\frac13$. Logo
+
+::: {.fragment}
+$$P_1 + P_3 = 1 - P_2 > 1 - \frac13 = \frac23$$
+:::
+
+::: {.fragment}
+No Divisor-Selecionador, ela recebe pelo menos **metade** de $P_1 + P_3$:
+$$\frac12 \times \frac23 = \frac13$$
+:::
+
+[O mesmo raciocínio vale para a Carla.]{.fragment}
+:::
+::: {.column width="45%"}
+::: {.cartao .fragment}
+[✂️ A divisora]{.tcartao}
+Recebe exatamente $\frac13$: dividiu em três partes iguais **para si**.
+:::
+::: {.cartao .verde .fragment}
+[👆 As selecionadoras]{.tcartao}
+Recebem uma parte que declararam, ou pelo menos metade de um item que vale mais de $\frac23$.
+:::
+:::
+:::
+
+## Com mais jogadores
+
+::: {.columns}
+::: {.column width="55%" .texto-passo}
+Com 4 ou mais jogadores, procura-se uma distribuição em que **cada selecionador** recebe uma parte que declarou; o divisor fica com a que sobra. Pode haver **várias**.
+
+::: {.destaque .coral .fragment}
+**Impasse:** um grupo de selecionadores que, todos juntos, só aceitam **menos partes do que são** (por exemplo, três que só aceitam $P_1$ e $P_2$).
+:::
+
+::: {.fragment}
+Resolve-se como no exemplo 2: os outros (incluindo o divisor) recebem partes **fora** do impasse; juntam-se as partes que sobram e o grupo do impasse **repete o método** entre si.
+:::
+:::
+::: {.column width="45%"}
+::: {.cartao .verde .fragment}
+[✔ Proporcional]{.tcartao}
+Cada jogador recebe, **na sua avaliação**, pelo menos $\frac1N$.
+:::
+::: {.cartao .mostarda .fragment}
+[🔒 Honestidade]{.tcartao}
+O divisor deve cortar partes iguais **para si**; os selecionadores devem declarar **todas** as partes que acham justas.
+:::
+:::
+:::
+
+## As distribuições em Python
+
+```{.python code-line-numbers="|1-4|5-9"}
+from itertools import permutations
+partes = ["P1", "P2", "P3"]
+declara = {"Berta": {"P2", "P3"}, "Carla": {"P1"}}
+selec = list(declara)
+for p in permutations(partes, len(selec)):     # uma parte diferente para cada selecionador
+    if all(p[i] in declara[s] for i, s in enumerate(selec)):
+        resto = [x for x in partes if x not in p]
+        print(dict(zip(selec, p)), " Ana:", resto[0])
+# {'Berta': 'P2', 'Carla': 'P1'}  Ana: P3
+# {'Berta': 'P3', 'Carla': 'P1'}  Ana: P2
+```
+
+[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=ZnJvbSBpdGVydG9vbHMgaW1wb3J0IHBlcm11dGF0aW9ucwpwYXJ0ZXMgPSBbIlAxIiwgIlAyIiwgIlAzIl0KZGVjbGFyYSA9IHsiQmVydGEiOiB7IlAyIiwgIlAzIn0sICJDYXJsYSI6IHsiUDEifX0Kc2VsZWMgPSBsaXN0KGRlY2xhcmEpCmZvciBwIGluIHBlcm11dGF0aW9ucyhwYXJ0ZXMsIGxlbihzZWxlYykpOiAgICAgIyB1bWEgcGFydGUgZGlmZXJlbnRlIHBhcmEgY2FkYSBzZWxlY2lvbmFkb3IKICAgIGlmIGFsbChwW2ldIGluIGRlY2xhcmFbc10gZm9yIGksIHMgaW4gZW51bWVyYXRlKHNlbGVjKSk6CiAgICAgICAgcmVzdG8gPSBbeCBmb3IgeCBpbiBwYXJ0ZXMgaWYgeCBub3QgaW4gcF0KICAgICAgICBwcmludChkaWN0KHppcChzZWxlYywgcCkpLCAiIEFuYToiLCByZXN0b1swXSkKIyB7J0JlcnRhJzogJ1AyJywgJ0NhcmxhJzogJ1AxJ30gIEFuYTogUDMKIyB7J0JlcnRhJzogJ1AzJywgJ0NhcmxhJzogJ1AxJ30gIEFuYTogUDIK&nome=divisor_unico.py){.app-python target="_blank"}
+
+::: notes
+Muda as declarações para {"Berta": {"P1"}, "Carla": {"P1"}}: o programa não escreve nada, porque há um impasse (exemplo 2).
+:::
+
+
+# Divisor Único — Problemas {#du-problemas .lista-problemas}
+
+```{=html}
+<div class="indice largo">
+  <p class="links-topico"><a href="#/du">Ver o resumo teórico</a></p>
+  <ol class="duas-colunas">
+    <li><a href="#/du-p1">O bolo em forma de coração — declarações a partir de percentagens</a></li>
+    <li><a href="#/du-p2">Três situações — declarações e distribuições</a></li>
+    <li><a href="#/du-p3">O terreno dos avós — duas tabelas, um impasse</a></li>
+    <li><a href="#/du-p4">Quem é o divisor? — 33,3 % em todas as partes</a></li>
+    <li><a href="#/du-p5">Quatro jogadores — uma só distribuição</a></li>
+    <li><a href="#/du-p6">Quatro jogadores — o divisor fica sempre com P4?</a></li>
+    <li><a href="#/du-p7">Quatro jogadores — um impasse a três</a></li>
+    <li><a href="#/du-p8">O imóvel rural — tabela incompleta, 480 000 €</a></li>
+    <li><a href="#/du-p9">A pizza de 18 € — tabela incompleta</a></li>
+    <li><a href="#/du-p10">A sandwich de 12 dm — três distribuições</a></li>
+  </ol>
+</div>
+```
+
+## Problema 1 · O bolo em forma de coração [básico]{.etiqueta} {#du-p1}
+
+::: {.texto-passo}
+O **Mordecai**, o **Rigby** e o **Skips** vão dividir um bolo em forma de coração. O **Mordecai** foi escolhido para divisor e dividiu o bolo em três partes, $P_1$, $P_2$ e $P_3$, justas para si. A tabela mostra como o Rigby e o Skips avaliam (em segredo) cada parte.
+
+| | $P_1$ | $P_2$ | $P_3$ |
+|:--|:--:|:--:|:--:|
+| Rigby | 40 % | 30 % | 30 % |
+| Skips | 35 % | 35 % | 30 % |
+
+a) Quais são as declarações do Rigby e do Skips?
+b) Descreve uma divisão justa do bolo.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+
+## Problema 1 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+Com 3 jogadores, uma parte é justa se valer pelo menos $\frac13 \approx 33{,}3\,\%$.
+
+| | $P_1$ | $P_2$ | $P_3$ |
+|:--|:--:|:--:|:--:|
+| Rigby | [40 %]{.max} | 30 % | 30 % |
+| Skips | [35 %]{.max} | [35 %]{.max} | 30 % |
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+a) Rigby: $\{P_1\}$; Skips: $\{P_1, P_2\}$.
+:::
+
+::: {.destaque .fragment}
+b) O **Rigby** fica com $P_1$ (a única que aceita), o **Skips** com $P_2$ e o **Mordecai**, o divisor, com $P_3$.
+:::
+:::
+:::
+
+## Problema 2 · Três situações [básico]{.etiqueta} {#du-p2}
+
+::: {.texto-passo}
+Três jogadores (o divisor e dois selecionadores) vão dividir um bolo pelo método do divisor único. O divisor corta o bolo em $P_1$, $P_2$ e $P_3$. Em cada situação, descreve como proceder para uma divisão justa.
+
+a) Selecionador 1: $\{P_1\}$; Selecionador 2: $\{P_3\}$
+b) Selecionador 1: $\{P_2, P_3\}$; Selecionador 2: $\{P_1, P_3\}$
+c) Selecionador 1: $\{P_2\}$; Selecionador 2: $\{P_2\}$
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+
+## Problema 2 · Resolução
+
+::: {.texto-passo}
+::: {.fragment}
+a) S1 fica com $P_1$, S2 com $P_3$ e o divisor com $P_2$.
+:::
+
+::: {.fragment}
+b) Há **três** possibilidades:
+
+| S1 | S2 | Divisor |
+|:--:|:--:|:--:|
+| $P_2$ | $P_1$ | $P_3$ |
+| $P_2$ | $P_3$ | $P_1$ |
+| $P_3$ | $P_1$ | $P_2$ |
+:::
+
+::: {.destaque .coral .fragment}
+c) **Impasse:** os dois só aceitam $P_2$. O divisor fica com $P_1$ ou $P_3$ (por sorteio); juntam-se as duas partes que sobram e S1 e S2 dividem-nas pelo método **Divisor-Selecionador**.
+:::
+:::
+
+## Problema 3 · O terreno dos avós [impasse]{.etiqueta} {#du-p3}
+
+::: {.columns}
+::: {.column width="55%" .texto-passo .compacto}
+A **Arminda**, o **Bernardo** e a **Carla** receberam um terreno dos avós e vão partilhá-lo pelo método do divisor único. O **Bernardo** foi o divisor e dividiu-o em $P_1$, $P_2$ e $P_3$. A Arminda e a Carla avaliaram as partes em segredo (tabela A).
+
+a) Indica as declarações de cada uma.
+b) Descreve todas as possibilidades de partilha.
+
+Suponhamos agora que as avaliações eram as da tabela B.
+
+c) Quais são as declarações? É possível partilhar o terreno de imediato? Explica.
+d) Para resolver o impasse, o Bernardo recebeu $P_1$ por sorteio e juntaram-se $P_2$ e $P_3$. Explica por que razão, com o método Divisor-Selecionador, a partilha entre a Arminda e a Carla fica justa.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+::: {.column width="45%" .texto-passo}
+**Tabela A**
+
+| | $P_1$ | $P_2$ | $P_3$ |
+|:--|:--:|:--:|:--:|
+| Arminda | 10 % | 52 % | 38 % |
+| Carla | 13 % | 44 % | 43 % |
+
+**Tabela B**
+
+| | $P_1$ | $P_2$ | $P_3$ |
+|:--|:--:|:--:|:--:|
+| Arminda | 30 % | 52 % | 18 % |
+| Carla | 32 % | 47 % | 21 % |
+:::
+:::
+
+## Problema 3 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo .compacto}
+::: {.fragment}
+a) Tabela A: Arminda $\{P_2, P_3\}$; Carla $\{P_2, P_3\}$.
+:::
+
+::: {.fragment}
+b) O Bernardo fica com $P_1$ (ninguém a quer). A Arminda fica com $P_2$ e a Carla com $P_3$, **ou** o contrário: **duas** possibilidades.
+:::
+
+::: {.fragment}
+c) Tabela B: Arminda $\{P_2\}$; Carla $\{P_2\}$. As duas só aceitam $P_2$: **impasse**, não é possível partilhar de imediato.
+:::
+:::
+::: {.column width="50%" .texto-passo .compacto}
+::: {.fragment}
+d) A Arminda não declarou $P_1$: para ela, $P_1 < \frac13$ (30 %). Então $P_2 + P_3 > \frac23$ (70 %).
+
+No Divisor-Selecionador recebe pelo menos metade de $P_2 + P_3$, isto é, mais de $\frac12\times\frac23 = \frac13$ (35 %).
+:::
+
+::: {.destaque .fragment}
+O mesmo para a Carla: $P_2 + P_3$ vale 68 % para ela, e recebe pelo menos 34 %.
+:::
+:::
+:::
+
+## Problema 4 · Quem é o divisor? [básico]{.etiqueta} {#du-p4}
+
+::: {.texto-passo}
+Os jogadores **A**, **B** e **C** estão a dividir um terreno pelo método do divisor único. O divisor divide-o em $P_1$, $P_2$ e $P_3$. A tabela mostra o valor que cada jogador atribui a cada parte (em percentagem do valor total).
+
+| | $P_1$ | $P_2$ | $P_3$ |
+|:--|:--:|:--:|:--:|
+| A | 33,3 % | 33,3 % | 33,3 % |
+| B | 60 % | 30 % | 10 % |
+| C | 50 % | 30 % | 20 % |
+
+a) Quem é o divisor? Determina as declarações dos selecionadores.
+b) Descreve como prosseguir para encontrar uma divisão justa.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+
+## Problema 4 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+| | $P_1$ | $P_2$ | $P_3$ |
+|:--|:--:|:--:|:--:|
+| A | 33,3 % | 33,3 % | 33,3 % |
+| B | [60 %]{.max} | 30 % | 10 % |
+| C | [50 %]{.max} | 30 % | 20 % |
+
+::: {.fragment}
+a) O divisor é o **A**: as três partes valem o mesmo para ele. Declarações: B $\{P_1\}$; C $\{P_1\}$.
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.destaque .coral .fragment}
+b) **Impasse.** O A fica com $P_2$ ou $P_3$ (por sorteio). Juntam-se $P_1$ e a parte que sobra, e o B e o C dividem-nas pelo método **Divisor-Selecionador**.
+:::
+:::
+:::
+
+## Problema 5 · Quatro jogadores [básico]{.etiqueta} {#du-p5}
+
+::: {.texto-passo}
+Quatro jogadores vão dividir um bolo pelo método do divisor único. O divisor corta o bolo em $P_1$, $P_2$, $P_3$ e $P_4$, e os selecionadores declaram:
+
+- Selecionador 1: $\{P_2, P_3\}$
+- Selecionador 2: $\{P_3, P_4\}$
+- Selecionador 3: $\{P_4\}$
+
+<!-- -->
+
+[a)]{style="color:#db2777;font-weight:700"} Descreve uma divisão justa do bolo.  
+[b)]{style="color:#db2777;font-weight:700"} Explica por que razão é a única possível.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+
+## Problema 5 · Resolução
+
+::: {.texto-passo}
+::: {.fragment}
+- O **S3** só aceita $P_4$: fica com $P_4$.
+- O **S2** aceita $P_3$ ou $P_4$, mas $P_4$ já foi: fica com $P_3$.
+- O **S1** aceita $P_2$ ou $P_3$, mas $P_3$ já foi: fica com $P_2$.
+- O **divisor** fica com $P_1$.
+:::
+
+::: {.destaque .fragment}
+É a única: cada passo foi **obrigatório** (cada selecionador só tinha uma parte livre que aceitava).
+:::
+:::
+
+## Problema 6 · O divisor fica sempre com P4? [básico]{.etiqueta} {#du-p6}
+
+::: {.texto-passo}
+Quatro jogadores dividem um bolo pelo método do divisor único. O divisor corta-o em $P_1$, $P_2$, $P_3$ e $P_4$, e os selecionadores declaram:
+
+- Selecionador 1: $\{P_2, P_3\}$
+- Selecionador 2: $\{P_1, P_3\}$
+- Selecionador 3: $\{P_1, P_2\}$
+
+<!-- -->
+
+[a)]{style="color:#db2777;font-weight:700"} Descreve uma divisão justa do bolo.  
+[b)]{style="color:#db2777;font-weight:700"} Descreve uma divisão justa diferente da dada em a).  
+[c)]{style="color:#db2777;font-weight:700"} É possível uma divisão justa em que o divisor **não** fique com $P_4$? Explica.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+
+## Problema 6 · Resolução
+
+::: {.columns}
+::: {.column width="45%" .texto-passo}
+::: {.fragment}
+| S1 | S2 | S3 | Divisor |
+|:--:|:--:|:--:|:--:|
+| $P_2$ | $P_3$ | $P_1$ | $P_4$ |
+| $P_3$ | $P_1$ | $P_2$ | $P_4$ |
+
+a) e b): as duas linhas da tabela.
+:::
+:::
+::: {.column width="55%" .texto-passo}
+::: {.destaque .fragment}
+c) **Não.** Nenhum selecionador declarou $P_4$, por isso os três selecionadores ficam com $P_1$, $P_2$ e $P_3$, e $P_4$ sobra **sempre** para o divisor.
+:::
+:::
+:::
+
+## Problema 7 · Um impasse a três [impasse]{.etiqueta} {#du-p7}
+
+::: {.texto-passo}
+Quatro jogadores dividem um bolo pelo método do divisor único. O divisor corta-o em $P_1$, $P_2$, $P_3$ e $P_4$, e os selecionadores declaram:
+
+- Selecionador 1: $\{P_1, P_2\}$
+- Selecionador 2: $\{P_1, P_2\}$
+- Selecionador 3: $\{P_2\}$
+
+<!-- -->
+
+Descreve como proceder para obter uma divisão justa do bolo.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+
+## Problema 7 · Resolução
+
+::: {.texto-passo}
+::: {.destaque .coral .fragment}
+**Impasse:** três selecionadores que, juntos, só aceitam **duas** partes ($P_1$ e $P_2$).
+:::
+
+::: {.fragment}
+1. O **divisor** fica com $P_3$ ou $P_4$ (ninguém as declarou; por sorteio).
+2. Juntam-se as três partes que sobram (por exemplo, $P_1 + P_2 + P_4$).
+3. Os três selecionadores dividem esse novo item pelo método **Divisor Único**, só entre eles (ou por outro método para 3).
+:::
+
+::: {.fragment}
+É justo: por exemplo, o S3 não declarou $P_3$, que vale para ele menos de $\frac14$; logo o novo item vale mais de $\frac34$ e, dividido por 3, dá-lhe mais de $\frac14$.
+:::
+:::
+
+## Problema 8 · O imóvel rural [tabela incompleta]{.etiqueta} {#du-p8}
+
+::: {.columns}
+::: {.column width="55%" .texto-passo .compacto}
+O **Edgar**, o **Figo**, o **Gui** e o **Hélio** têm, em partes iguais, um imóvel avaliado em **480 000 €**, que vão dividir pelo método do divisor único. O divisor dividiu a propriedade em quatro lotes. A tabela mostra o valor de cada lote (em milhares de euros) para cada um, mas há células por preencher.
+
+a) Quem foi o divisor? Explica.
+b) Determina as declarações dos selecionadores.
+c) Encontra uma divisão justa. É a única?
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+::: {.column width="45%" .texto-passo}
+| | $L_1$ | $L_2$ | $L_3$ | $L_4$ |
+|:--|:--:|:--:|:--:|:--:|
+| Edgar | 80 | 85 | | 195 |
+| Figo | | 100 | 135 | 120 |
+| Gui | | | 120 | |
+| Hélio | 95 | 100 | | 110 |
+:::
+:::
+
+## Problema 8 · Resolução
+
+::: {.columns}
+::: {.column width="48%" .texto-passo}
+Cada linha soma 480; a parte justa é $480 \div 4 = 120$.
+
+| | $L_1$ | $L_2$ | $L_3$ | $L_4$ |
+|:--|:--:|:--:|:--:|:--:|
+| Edgar | 80 | 85 | [120]{.max} | [195]{.max} |
+| Figo | [125]{.max} | 100 | [135]{.max} | [120]{.max} |
+| Gui | 120 | 120 | 120 | 120 |
+| Hélio | 95 | 100 | [175]{.max} | 110 |
+:::
+::: {.column width="52%" .texto-passo .compacto}
+::: {.fragment}
+a) O **Gui**: o divisor dá o mesmo valor (120) a todos os lotes, e os outros três têm lotes que valem menos de 120.
+:::
+
+::: {.fragment}
+b) Edgar $\{L_3, L_4\}$; Figo $\{L_1, L_3, L_4\}$; Hélio $\{L_3\}$.
+:::
+
+::: {.destaque .fragment}
+c) Hélio $L_3$ → Edgar $L_4$ → Figo $L_1$ → Gui $L_2$. É a **única**: cada escolha é obrigatória.
+:::
+:::
+:::
+
+## Problema 9 · A pizza de 18 € [tabela incompleta]{.etiqueta} {#du-p9}
+
+::: {.columns}
+::: {.column width="55%" .texto-passo .compacto}
+O **Abel**, a **Betty**, a **Corine** e a **Diana** estão a dividir uma pizza de **18 €** pelo método do divisor único. O divisor dividiu-a em 4 fatias. A tabela mostra o valor de cada fatia, em euros, para cada um, mas faltam algumas entradas.
+
+a) Quem foi o divisor?
+b) Determina as declarações dos selecionadores.
+c) Encontra uma divisão justa. É a única?
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+::: {.column width="45%" .texto-passo}
+| | $F_1$ | $F_2$ | $F_3$ | $F_4$ |
+|:--|:--:|:--:|:--:|:--:|
+| Abel | 5,00 | 5,00 | 3,50 | |
+| Betty | | 4,50 | | |
+| Corine | 4,80 | 4,20 | 4,00 | |
+| Diana | 4,00 | 3,75 | 4,25 | |
+:::
+:::
+
+## Problema 9 · Resolução
+
+::: {.columns}
+::: {.column width="48%" .texto-passo}
+Cada linha soma 18; a parte justa é $18 \div 4 = 4{,}50$ €.
+
+| | $F_1$ | $F_2$ | $F_3$ | $F_4$ |
+|:--|:--:|:--:|:--:|:--:|
+| Abel | [5,00]{.max} | [5,00]{.max} | 3,50 | [4,50]{.max} |
+| Betty | 4,50 | 4,50 | 4,50 | 4,50 |
+| Corine | [4,80]{.max} | 4,20 | 4,00 | [5,00]{.max} |
+| Diana | 4,00 | 3,75 | 4,25 | [6,00]{.max} |
+:::
+::: {.column width="52%" .texto-passo .compacto}
+::: {.fragment}
+a) A **Betty**: a fatia que avaliou vale exatamente $4{,}50$ € $= \frac{18}{4}$; os outros têm fatias que não valem 4,50 €.
+:::
+
+::: {.fragment}
+b) Abel $\{F_1, F_2, F_4\}$; Corine $\{F_1, F_4\}$; Diana $\{F_4\}$.
+:::
+
+::: {.destaque .fragment}
+c) Diana $F_4$ → Corine $F_1$ → Abel $F_2$ → Betty $F_3$. É a **única**.
+:::
+:::
+:::
+
+## Problema 10 · A sandwich de 12 dm [preferências]{.etiqueta} {#du-p10}
+
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 980 170" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><rect x="30.0" y="14" width="460.0" height="86" fill="#7cc26b"/><rect x="490.0" y="14" width="460.0" height="86" fill="#dfa064"/><rect x="30.0" y="14" width="920.0" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><text x="260.0" y="65.0" text-anchor="middle" font-size="24" font-weight="600" fill="#111">Vegetariana</text><text x="720.0" y="65.0" text-anchor="middle" font-size="24" font-weight="600" fill="#111">Frango</text><line x1="30.0" y1="114" x2="950.0" y2="114" stroke="#111" stroke-width="2"/><line x1="30.0" y1="108" x2="30.0" y2="120" stroke="#111" stroke-width="2"/><text x="30.0" y="144" text-anchor="middle" font-size="20" fill="#334155">0</text><line x1="106.7" y1="108" x2="106.7" y2="120" stroke="#111" stroke-width="2"/><text x="106.7" y="144" text-anchor="middle" font-size="20" fill="#334155">1</text><line x1="183.3" y1="108" x2="183.3" y2="120" stroke="#111" stroke-width="2"/><text x="183.3" y="144" text-anchor="middle" font-size="20" fill="#334155">2</text><line x1="260.0" y1="108" x2="260.0" y2="120" stroke="#111" stroke-width="2"/><text x="260.0" y="144" text-anchor="middle" font-size="20" fill="#334155">3</text><line x1="336.7" y1="108" x2="336.7" y2="120" stroke="#111" stroke-width="2"/><text x="336.7" y="144" text-anchor="middle" font-size="20" fill="#334155">4</text><line x1="413.3" y1="108" x2="413.3" y2="120" stroke="#111" stroke-width="2"/><text x="413.3" y="144" text-anchor="middle" font-size="20" fill="#334155">5</text><line x1="490.0" y1="108" x2="490.0" y2="120" stroke="#111" stroke-width="2"/><text x="490.0" y="144" text-anchor="middle" font-size="20" fill="#334155">6</text><line x1="566.7" y1="108" x2="566.7" y2="120" stroke="#111" stroke-width="2"/><text x="566.7" y="144" text-anchor="middle" font-size="20" fill="#334155">7</text><line x1="643.3" y1="108" x2="643.3" y2="120" stroke="#111" stroke-width="2"/><text x="643.3" y="144" text-anchor="middle" font-size="20" fill="#334155">8</text><line x1="720.0" y1="108" x2="720.0" y2="120" stroke="#111" stroke-width="2"/><text x="720.0" y="144" text-anchor="middle" font-size="20" fill="#334155">9</text><line x1="796.7" y1="108" x2="796.7" y2="120" stroke="#111" stroke-width="2"/><text x="796.7" y="144" text-anchor="middle" font-size="20" fill="#334155">10</text><line x1="873.3" y1="108" x2="873.3" y2="120" stroke="#111" stroke-width="2"/><text x="873.3" y="144" text-anchor="middle" font-size="20" fill="#334155">11</text><line x1="950.0" y1="108" x2="950.0" y2="120" stroke="#111" stroke-width="2"/><text x="950.0" y="144" text-anchor="middle" font-size="20" fill="#334155">12</text><text x="954.0" y="166" text-anchor="end" font-size="18" fill="#64748b">dm</text></svg></div>
+```
+
+::: {.texto-passo .compacto}
+O **Jyrex**, a **Karlix** e o **Lorax** vão dividir esta sandwich pelo método do divisor único, com cortes perpendiculares ao comprimento. O Jyrex gosta **de igual modo** das duas metades; a Karlix é **vegetariana**; o Lorax gosta da metade de frango **duas vezes mais** do que da vegetariana. O **Jyrex** é o divisor.
+
+a) Como deve o Jyrex cortar a sandwich? Usa a notação de intervalos.
+b) Que partes são justas para a Karlix? E para o Lorax?
+c) Encontra três formas diferentes de partilhar a sandwich.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+
+## Problema 10 · Resolução
+
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 980 220" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><rect x="30.0" y="46" width="302.7" height="86" fill="#7cc26b"/><rect x="30.0" y="46" width="302.7" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><rect x="340.7" y="46" width="149.3" height="86" fill="#7cc26b"/><rect x="490.0" y="46" width="149.3" height="86" fill="#dfa064"/><rect x="340.7" y="46" width="298.7" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><rect x="647.3" y="46" width="302.7" height="86" fill="#dfa064"/><rect x="647.3" y="46" width="302.7" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><line x1="30.0" y1="146" x2="950.0" y2="146" stroke="#111" stroke-width="2"/><line x1="30.0" y1="140" x2="30.0" y2="152" stroke="#111" stroke-width="2"/><text x="30.0" y="176" text-anchor="middle" font-size="20" fill="#334155">0</text><line x1="106.7" y1="140" x2="106.7" y2="152" stroke="#111" stroke-width="2"/><text x="106.7" y="176" text-anchor="middle" font-size="20" fill="#334155">1</text><line x1="183.3" y1="140" x2="183.3" y2="152" stroke="#111" stroke-width="2"/><text x="183.3" y="176" text-anchor="middle" font-size="20" fill="#334155">2</text><line x1="260.0" y1="140" x2="260.0" y2="152" stroke="#111" stroke-width="2"/><text x="260.0" y="176" text-anchor="middle" font-size="20" fill="#334155">3</text><line x1="336.7" y1="140" x2="336.7" y2="152" stroke="#111" stroke-width="2"/><text x="336.7" y="176" text-anchor="middle" font-size="20" fill="#334155">4</text><line x1="413.3" y1="140" x2="413.3" y2="152" stroke="#111" stroke-width="2"/><text x="413.3" y="176" text-anchor="middle" font-size="20" fill="#334155">5</text><line x1="490.0" y1="140" x2="490.0" y2="152" stroke="#111" stroke-width="2"/><text x="490.0" y="176" text-anchor="middle" font-size="20" fill="#334155">6</text><line x1="566.7" y1="140" x2="566.7" y2="152" stroke="#111" stroke-width="2"/><text x="566.7" y="176" text-anchor="middle" font-size="20" fill="#334155">7</text><line x1="643.3" y1="140" x2="643.3" y2="152" stroke="#111" stroke-width="2"/><text x="643.3" y="176" text-anchor="middle" font-size="20" fill="#334155">8</text><line x1="720.0" y1="140" x2="720.0" y2="152" stroke="#111" stroke-width="2"/><text x="720.0" y="176" text-anchor="middle" font-size="20" fill="#334155">9</text><line x1="796.7" y1="140" x2="796.7" y2="152" stroke="#111" stroke-width="2"/><text x="796.7" y="176" text-anchor="middle" font-size="20" fill="#334155">10</text><line x1="873.3" y1="140" x2="873.3" y2="152" stroke="#111" stroke-width="2"/><text x="873.3" y="176" text-anchor="middle" font-size="20" fill="#334155">11</text><line x1="950.0" y1="140" x2="950.0" y2="152" stroke="#111" stroke-width="2"/><text x="950.0" y="176" text-anchor="middle" font-size="20" fill="#334155">12</text><text x="954.0" y="198" text-anchor="end" font-size="18" fill="#64748b">dm</text><text x="183.3" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#111">P1</text><text x="490.0" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#111">P2</text><text x="796.7" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#111">P3</text><line x1="32.0" y1="22" x2="488.0" y2="22" stroke="#111" stroke-width="1.5"/><line x1="32.0" y1="15" x2="32.0" y2="29" stroke="#111" stroke-width="1.5"/><line x1="488.0" y1="15" x2="488.0" y2="29" stroke="#111" stroke-width="1.5"/><text x="260.0" y="14" text-anchor="middle" font-size="20" fill="#111">vegetariana</text><line x1="492.0" y1="22" x2="948.0" y2="22" stroke="#111" stroke-width="1.5"/><line x1="492.0" y1="15" x2="492.0" y2="29" stroke="#111" stroke-width="1.5"/><line x1="948.0" y1="15" x2="948.0" y2="29" stroke="#111" stroke-width="1.5"/><text x="720.0" y="14" text-anchor="middle" font-size="20" fill="#111">frango</text></svg></div>
+```
+
+::: {.columns}
+::: {.column width="50%" .texto-passo .compacto}
+a) Para o Jyrex, o valor é proporcional ao comprimento: $P_1 = [0, 4]$, $P_2 = [4, 8]$, $P_3 = [8, 12]$.
+
+::: {.fragment}
+b) **Karlix** (só a parte vegetariana, 6 dm): $P_1 = \frac46$, $P_2 = \frac26 = \frac13$, $P_3 = 0$ → $\{P_1, P_2\}$.
+
+**Lorax** (vegetariana $\frac13$, frango $\frac23$): $P_1 = \frac29$, $P_2 = \frac19 + \frac29 = \frac13$, $P_3 = \frac49$ → $\{P_2, P_3\}$.
+:::
+:::
+::: {.column width="50%" .texto-passo .compacto}
+::: {.fragment}
+c)
+
+| Karlix | Lorax | Jyrex |
+|:--:|:--:|:--:|
+| $P_1$ | $P_2$ | $P_3$ |
+| $P_1$ | $P_3$ | $P_2$ |
+| $P_2$ | $P_3$ | $P_1$ |
+:::
+:::
+:::

@@ -102,8 +102,12 @@ Com 2 jogadores, uma parte justa para o Jacinto vale pelo menos $\tfrac12\times 
 :::
 
 ::: {.fragment}
-- $P_1$: $120^\circ$ de chocolate → $\frac{120}{180}\times 18 = 12$ €
-- $P_2$: o resto, $60^\circ$ de chocolate e a baunilha toda → $6 + 6 = 12$ €
+- $P_2$: a baunilha toda vale 6 €; faltam **6 €** de chocolate:
+$$\frac{x}{180^\circ}\times 18 = 6 \iff x = 60^\circ$$
+:::
+
+::: {.fragment}
+- $P_1$: o resto, $120^\circ$ de chocolate → $\frac{120}{180}\times 18 = 12$ €
 :::
 
 [Há muitas outras maneiras: basta que cada lado valha 12 € **para ele**.]{.pequeno .fragment}
