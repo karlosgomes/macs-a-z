@@ -44,33 +44,6 @@ $$\text{baunilha: } 0{,}25\times 24 = 6\text{ €} \qquad \text{chocolate: } 0{,
 :::
 :::
 
-## As regras do jogo
-
-::: {.columns}
-::: {.column width="33%"}
-::: {.cartao .fragment}
-[🔒 Valores secretos]{.tcartao}
-Cada jogador tem o **seu** sistema de valores e não conhece o dos outros.
-:::
-:::
-::: {.column width="33%"}
-::: {.cartao .mostarda .fragment}
-[➕ Valores somam-se]{.tcartao}
-O valor de um pedaço é a **soma** dos valores das partes que o formam.
-:::
-:::
-::: {.column width="33%"}
-::: {.cartao .verde .fragment}
-[📐 Valor uniforme]{.tcartao}
-Dentro de cada zona, o valor reparte-se **por igual**: é proporcional ao **ângulo** (bolo, pizza) ou ao **comprimento** (sandwich, terreno).
-:::
-:::
-:::
-
-::: {.destaque .fragment}
-Num setor de $\alpha$ graus de uma metade que vale $V$: $\quad\text{valor} = \dfrac{\alpha}{180^\circ}\times V$
-:::
-
 ## O valor de um pedaço · 1
 
 ::: {.columns}
@@ -147,7 +120,7 @@ Quanto vale cada zona **para cada jogador** (em euros ou em percentagem).
 :::
 ::: {.cartao .mostarda .fragment}
 [🧮 Valor de um pedaço]{.tcartao}
-Em cada zona, uma **regra de três** (ângulo ou comprimento); depois **soma-se**.
+Em cada zona, o valor é **proporcional** ao ângulo ou ao comprimento; depois **soma-se**.
 :::
 :::
 ::: {.column width="50%"}
