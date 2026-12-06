@@ -1,0 +1,417 @@
+# Método Selecionador Único {#su .capitulo data-rotulo="2.3 · Resumo"}
+
+<!-- FICHEIRO GERADO: editar _fonte_continuo/_07_selecionador_unico_modelo.qmd e correr python3 _fonte_continuo/figuras.py -->
+
+
+## Agora, um só a escolher
+
+::: {.columns}
+::: {.column width="55%" .texto-passo}
+No Divisor Único, **um** divide e os outros escolhem. Aqui é ao contrário: **um** jogador escolhe e os outros dividem.
+
+::: {.fragment}
+O método foi proposto por **A. M. Fink** (1964). Vamos vê-lo com **três** jogadores: dois **divisores** e um **selecionador**.
+:::
+
+::: {.destaque .teal .fragment}
+A **Ângela**, o **Boris** e o **Carlos** vão dividir este bolo, metade baunilha, metade framboesa.
+:::
+:::
+::: {.column width="45%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 438 438" xmlns="http://www.w3.org/2000/svg" style="width:429px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#f7e7b4" stroke="none"><path d="M219.0,219.0 L369.0,219.0 A150.0,150.0 0 0 0 69.0,219.0 Z"/></g><g fill="#e4578a" stroke="none"><path d="M219.0,219.0 L69.0,219.0 A150.0,150.0 0 0 0 369.0,219.0 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><circle cx="219.0" cy="219.0" r="150.0"/></g><text x="219.0" y="144.5" text-anchor="middle" font-size="22" font-weight="600" fill="#111">baunilha</text><text x="219.0" y="309.5" text-anchor="middle" font-size="22" font-weight="600" fill="#fff">framboesa</text></svg></div>
+```
+:::
+:::
+
+## O método (três jogadores)
+
+::: {.passo .fragment}
+[0]{.num} **Sorteio.** Sorteia-se o **selecionador** (S); os outros dois são os **divisores** (D₁ e D₂).
+:::
+::: {.passo .fragment}
+[1]{.num} **Primeira divisão.** D₁ e D₂ dividem o item em duas partes pelo método **Divisor-Selecionador**: D₁ corta, D₂ escolhe.
+:::
+::: {.passo .fragment}
+[2]{.num} **Segunda divisão.** Cada divisor **subdivide** a sua parte em **três** pedaços que, **para si**, valem o mesmo.
+:::
+::: {.passo .fragment}
+[3]{.num} **Seleção.** O selecionador escolhe **um** pedaço de cada divisor. Cada divisor fica com os **dois** pedaços que lhe restam.
+:::
+
+## O sistema de valores de cada um
+
+::: {.columns}
+::: {.column width="42%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 438 438" xmlns="http://www.w3.org/2000/svg" style="width:429px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#f7e7b4" stroke="none"><path d="M219.0,219.0 L369.0,219.0 A150.0,150.0 0 0 0 69.0,219.0 Z"/></g><g fill="#e4578a" stroke="none"><path d="M219.0,219.0 L69.0,219.0 A150.0,150.0 0 0 0 369.0,219.0 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><circle cx="219.0" cy="219.0" r="150.0"/></g><text x="219.0" y="144.5" text-anchor="middle" font-size="22" font-weight="600" fill="#111">baunilha</text><text x="219.0" y="309.5" text-anchor="middle" font-size="22" font-weight="600" fill="#fff">framboesa</text></svg></div>
+```
+:::
+::: {.column width="58%" .texto-passo}
+Quanto vale cada metade, em euros, para cada jogador:
+
+| | baunilha | framboesa | total |
+|:--|:--:|:--:|:--:|
+| Ângela | 9 | 27 | 36 |
+| Boris | 12 | 18 | 30 |
+| Carlos | 24 | 12 | 36 |
+
+::: {.fragment}
+O sorteio fez do **Carlos** o selecionador. A **Ângela** e o **Boris** são os divisores.
+:::
+:::
+:::
+
+## Passo 1 · A primeira divisão
+
+::: {.columns}
+::: {.column width="45%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 438 438" xmlns="http://www.w3.org/2000/svg" style="width:494px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#f7e7b4" stroke="none"><path d="M205.0,219.0 L205.0,69.0 A150.0,150.0 0 0 0 55.0,219.0 Z"/></g><g fill="#e4578a" stroke="none"><path d="M205.0,219.0 L55.0,219.0 A150.0,150.0 0 0 0 205.0,369.0 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M205.0,219.0 L205.0,69.0 A150.0,150.0 0 0 0 205.0,369.0 Z"/></g><text x="39.0" y="228.0" text-anchor="end" font-size="26" font-weight="700" fill="#111">P1</text><g fill="#f7e7b4" stroke="none"><path d="M233.0,219.0 L383.0,219.0 A150.0,150.0 0 0 0 233.0,69.0 Z"/></g><g fill="#e4578a" stroke="none"><path d="M233.0,219.0 L233.0,369.0 A150.0,150.0 0 0 0 383.0,219.0 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M233.0,219.0 L233.0,369.0 A150.0,150.0 0 0 0 233.0,69.0 Z"/></g><text x="399.0" y="228.0" text-anchor="start" font-size="26" font-weight="700" fill="#111">P2</text><text x="160.7" y="168.7" text-anchor="middle" font-size="22" font-weight="600" fill="#111">baunilha</text><text x="160.7" y="285.3" text-anchor="middle" font-size="22" font-weight="600" fill="#fff">framboesa</text></svg></div>
+```
+:::
+::: {.column width="55%" .texto-passo}
+O **Boris** corta o bolo **pelo centro, na vertical**: cada parte tem $90^\circ$ de baunilha e $90^\circ$ de framboesa. Para ele, valem o mesmo: $6 + 9 = 15$ €.
+
+::: {.fragment}
+A **Ângela** escolhe $P_1$ (para ela, as duas valem o mesmo: $4{,}50 + 13{,}50 = 18$ €). O Boris fica com $P_2$.
+:::
+:::
+:::
+
+## Passo 2 · A segunda divisão
+
+::: {.columns}
+::: {.column width="45%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 434 434" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#f7e7b4" stroke="none"><path d="M207.8,209.3 L207.8,59.3 A150.0,150.0 0 0 0 57.8,209.3 Z"/></g><g fill="#e4578a" stroke="none"><path d="M207.8,209.3 L57.8,209.3 A150.0,150.0 0 0 0 60.1,235.3 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M207.8,209.3 L207.8,59.3 A150.0,150.0 0 0 0 60.1,235.3 Z"/></g><text x="80.6" y="106.4" text-anchor="end" font-size="26" font-weight="700" fill="#111">A1</text><g fill="#e4578a" stroke="none"><path d="M206.6,223.0 L58.9,249.0 A150.0,150.0 0 0 0 110.2,337.9 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M206.6,223.0 L58.9,249.0 A150.0,150.0 0 0 0 110.2,337.9 Z"/></g><text x="62.8" y="319.0" text-anchor="end" font-size="26" font-weight="700" fill="#111">A2</text><g fill="#e4578a" stroke="none"><path d="M212.9,228.3 L116.5,343.2 A150.0,150.0 0 0 0 212.9,378.3 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M212.9,228.3 L116.5,343.2 A150.0,150.0 0 0 0 212.9,378.3 Z"/></g><text x="156.1" y="400.8" text-anchor="middle" font-size="26" font-weight="700" fill="#111">A3</text><g fill="#e4578a" stroke="none"><path d="M222.1,227.9 L222.1,377.9 A150.0,150.0 0 0 0 337.0,324.3 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M222.1,227.9 L222.1,377.9 A150.0,150.0 0 0 0 337.0,324.3 Z"/></g><text x="292.2" y="394.6" text-anchor="start" font-size="26" font-weight="700" fill="#111">B3</text><g fill="#f7e7b4" stroke="none"><path d="M228.7,219.6 L378.7,219.6 A150.0,150.0 0 0 0 373.6,180.8 Z"/></g><g fill="#e4578a" stroke="none"><path d="M228.7,219.6 L343.6,316.0 A150.0,150.0 0 0 0 378.7,219.6 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M228.7,219.6 L343.6,316.0 A150.0,150.0 0 0 0 373.6,180.8 Z"/></g><text x="390.8" y="266.3" text-anchor="start" font-size="26" font-weight="700" fill="#111">B2</text><g fill="#f7e7b4" stroke="none"><path d="M224.3,207.5 L369.2,168.7 A150.0,150.0 0 0 0 224.3,57.5 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M224.3,207.5 L369.2,168.7 A150.0,150.0 0 0 0 224.3,57.5 Z"/></g><text x="325.4" y="78.4" text-anchor="start" font-size="26" font-weight="700" fill="#111">B1</text><path d="M207.8,163.3 A46,46 0 0 0 161.8,209.3" fill="none" stroke="#111" stroke-width="2"/><text x="154.1" y="163.5" text-anchor="middle" font-size="22" font-weight="700" fill="#111">90°</text><path d="M161.8,209.3 A46,46 0 0 0 162.5,217.3" fill="none" stroke="#111" stroke-width="2"/><text x="132.1" y="223.9" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">10°</text><path d="M161.3,231.0 A46,46 0 0 0 177.0,258.2" fill="none" stroke="#111" stroke-width="2"/><text x="140.8" y="269.0" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">40°</text><path d="M183.3,263.5 A46,46 0 0 0 212.9,274.3" fill="none" stroke="#111" stroke-width="2"/><text x="186.9" y="307.7" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">40°</text><path d="M222.1,273.9 A46,46 0 0 0 257.3,257.4" fill="none" stroke="#111" stroke-width="2"/><text x="254.2" y="304.8" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">50°</text><path d="M268.7,195.6 A46,46 0 0 0 224.3,161.5" fill="none" stroke="#111" stroke-width="2"/><text x="270.6" y="155.2" text-anchor="middle" font-size="22" font-weight="700" fill="#111">75°</text></svg></div>
+```
+:::
+::: {.column width="55%" .texto-passo .compacto}
+**Ângela** ($P_1$ vale 18 €: três pedaços de 6 €). Para ela, cada grau de baunilha vale $0{,}05$ € e cada grau de framboesa $0{,}15$ €.
+
+- $A_1$: $90^\circ$ de baunilha e $10^\circ$ de framboesa → $4{,}50 + 1{,}50 = 6$ €
+- $A_2$, $A_3$: $40^\circ$ de framboesa → $6$ € cada
+
+::: {.fragment}
+**Boris** ($P_2$ vale 15 €: três pedaços de 5 €). Para ele, baunilha $\frac{12}{180}$ € e framboesa $0{,}10$ € por grau.
+
+- $B_1$: $75^\circ$ de baunilha → $5$ €
+- $B_2$: $15^\circ$ de baunilha e $40^\circ$ de framboesa → $1 + 4 = 5$ €
+- $B_3$: $50^\circ$ de framboesa → $5$ €
+:::
+:::
+:::
+
+## Passo 3 · A seleção
+
+::: {.columns}
+::: {.column width="45%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 434 434" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#f7e7b4" stroke="none"><path d="M207.8,209.3 L207.8,59.3 A150.0,150.0 0 0 0 57.8,209.3 Z"/></g><g fill="#e4578a" stroke="none"><path d="M207.8,209.3 L57.8,209.3 A150.0,150.0 0 0 0 60.1,235.3 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M207.8,209.3 L207.8,59.3 A150.0,150.0 0 0 0 60.1,235.3 Z"/></g><text x="80.6" y="106.4" text-anchor="end" font-size="26" font-weight="700" fill="#ea580c">A1</text><g fill="#e4578a" stroke="none"><path d="M206.6,223.0 L58.9,249.0 A150.0,150.0 0 0 0 110.2,337.9 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M206.6,223.0 L58.9,249.0 A150.0,150.0 0 0 0 110.2,337.9 Z"/></g><text x="62.8" y="319.0" text-anchor="end" font-size="26" font-weight="700" fill="#111">A2</text><g fill="#e4578a" stroke="none"><path d="M212.9,228.3 L116.5,343.2 A150.0,150.0 0 0 0 212.9,378.3 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M212.9,228.3 L116.5,343.2 A150.0,150.0 0 0 0 212.9,378.3 Z"/></g><text x="156.1" y="400.8" text-anchor="middle" font-size="26" font-weight="700" fill="#111">A3</text><g fill="#e4578a" stroke="none"><path d="M222.1,227.9 L222.1,377.9 A150.0,150.0 0 0 0 337.0,324.3 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M222.1,227.9 L222.1,377.9 A150.0,150.0 0 0 0 337.0,324.3 Z"/></g><text x="292.2" y="394.6" text-anchor="start" font-size="26" font-weight="700" fill="#111">B3</text><g fill="#f7e7b4" stroke="none"><path d="M228.7,219.6 L378.7,219.6 A150.0,150.0 0 0 0 373.6,180.8 Z"/></g><g fill="#e4578a" stroke="none"><path d="M228.7,219.6 L343.6,316.0 A150.0,150.0 0 0 0 378.7,219.6 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M228.7,219.6 L343.6,316.0 A150.0,150.0 0 0 0 373.6,180.8 Z"/></g><text x="390.8" y="266.3" text-anchor="start" font-size="26" font-weight="700" fill="#111">B2</text><g fill="#f7e7b4" stroke="none"><path d="M224.3,207.5 L369.2,168.7 A150.0,150.0 0 0 0 224.3,57.5 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M224.3,207.5 L369.2,168.7 A150.0,150.0 0 0 0 224.3,57.5 Z"/></g><text x="325.4" y="78.4" text-anchor="start" font-size="26" font-weight="700" fill="#ea580c">B1</text></svg></div>
+```
+:::
+::: {.column width="55%" .texto-passo .compacto}
+Para o **Carlos** (baunilha $\frac{24}{180}$, framboesa $\frac{12}{180}$ € por grau):
+
+| | $A_1$ | $A_2$ | $A_3$ | $B_1$ | $B_2$ | $B_3$ |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| € | [12,67]{.max} | 2,67 | 2,67 | [10]{.max} | 4,67 | 3,33 |
+
+::: {.fragment}
+O Carlos escolhe $A_1$ e $B_1$: **22,67 €** para ele.
+:::
+
+::: {.destaque .fragment}
+**Ângela:** $A_2 + A_3 = 12$ € (de 36). **Boris:** $B_2 + B_3 = 10$ € (de 30). **Carlos:** 22,67 € (de 36). Todos recebem pelo menos $\frac13$, **cada um na sua avaliação**.
+:::
+:::
+:::
+
+## Porque é que é justo?
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.cartao .fragment}
+[✂️ Os divisores]{.tcartao}
+Depois do Divisor-Selecionador, cada um tem uma parte que vale, **para si**, pelo menos $\frac12$. Fica com **dois** dos três pedaços iguais: $\frac23\times\frac12 = \frac13$, pelo menos.
+:::
+:::
+::: {.column width="50%"}
+::: {.cartao .verde .fragment}
+[👆 O selecionador]{.tcartao}
+Em cada parte escolhe o **melhor** dos três pedaços: pelo menos $\frac13$ dessa parte, **para si**. Somando as duas partes, pelo menos $\frac13$ do total.
+:::
+:::
+:::
+
+::: {.destaque .teal .fragment}
+Com mais jogadores, o método repete-se: com 4, por exemplo, três jogadores dividem primeiro pelo Selecionador Único, cada um subdivide a sua parte em 4 pedaços, e o quarto escolhe um pedaço de cada.
+:::
+
+## A seleção em Python
+
+```{.python code-line-numbers="|1-3|4-6|7-11"}
+# valor por grau, para o Carlos: baunilha 24/180, framboesa 12/180 (em euros)
+def carlos(baun, fram):
+    return baun * 24 / 180 + fram * 12 / 180
+# pedaços de cada divisor: (graus de baunilha, graus de framboesa)
+angela = {"A1": (90, 10), "A2": (0, 40), "A3": (0, 40)}
+boris = {"B1": (75, 0), "B2": (15, 40), "B3": (0, 50)}
+total = 0
+for pedacos in (angela, boris):
+    melhor = max(pedacos, key=lambda p: carlos(*pedacos[p]))
+    print("O Carlos escolhe", melhor, round(carlos(*pedacos[melhor]), 2))
+    total = total + carlos(*pedacos[melhor])
+print("Total para o Carlos:", round(total, 2))     # 22.67
+```
+
+[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyB2YWxvciBwb3IgZ3JhdSwgcGFyYSBvIENhcmxvczogYmF1bmlsaGEgMjQvMTgwLCBmcmFtYm9lc2EgMTIvMTgwIChlbSBldXJvcykKZGVmIGNhcmxvcyhiYXVuLCBmcmFtKToKICAgIHJldHVybiBiYXVuICogMjQgLyAxODAgKyBmcmFtICogMTIgLyAxODAKIyBwZWRhw6dvcyBkZSBjYWRhIGRpdmlzb3I6IChncmF1cyBkZSBiYXVuaWxoYSwgZ3JhdXMgZGUgZnJhbWJvZXNhKQphbmdlbGEgPSB7IkExIjogKDkwLCAxMCksICJBMiI6ICgwLCA0MCksICJBMyI6ICgwLCA0MCl9CmJvcmlzID0geyJCMSI6ICg3NSwgMCksICJCMiI6ICgxNSwgNDApLCAiQjMiOiAoMCwgNTApfQp0b3RhbCA9IDAKZm9yIHBlZGFjb3MgaW4gKGFuZ2VsYSwgYm9yaXMpOgogICAgbWVsaG9yID0gbWF4KHBlZGFjb3MsIGtleT1sYW1iZGEgcDogY2FybG9zKCpwZWRhY29zW3BdKSkKICAgIHByaW50KCJPIENhcmxvcyBlc2NvbGhlIiwgbWVsaG9yLCByb3VuZChjYXJsb3MoKnBlZGFjb3NbbWVsaG9yXSksIDIpKQogICAgdG90YWwgPSB0b3RhbCArIGNhcmxvcygqcGVkYWNvc1ttZWxob3JdKQpwcmludCgiVG90YWwgcGFyYSBvIENhcmxvczoiLCByb3VuZCh0b3RhbCwgMikpICAgICAjIDIyLjY3Cg%3D%3D&nome=selecionador_unico.py){.app-python target="_blank"}
+
+
+# Selecionador Único — Problemas {#su-problemas .lista-problemas}
+
+```{=html}
+<div class="indice largo">
+  <p class="links-topico"><a href="#/su">Ver o resumo teórico</a></p>
+  <ol class="duas-colunas">
+    <li><a href="#/su-p1">A pizza de cogumelos e pepperoni — o André, o Beto e a Clara</a></li>
+    <li><a href="#/su-p2">O corte da Ângela — 120° de framboesa</a></li>
+    <li><a href="#/su-p3">O corte do Carlos — 135° de baunilha</a></li>
+    <li><a href="#/su-p4">Quatro sabores — o Artur, o Beto e o Cláudio</a></li>
+    <li><a href="#/su-p5">A sandwich XXL — a Joana, a Karla e a Lori</a></li>
+  </ol>
+</div>
+```
+
+## Problema 1 · A pizza [básico]{.etiqueta} {#su-p1}
+
+::: {.columns}
+::: {.column width="38%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 438 438" xmlns="http://www.w3.org/2000/svg" style="width:416px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#d6c4a3" stroke="none"><path d="M219.0,219.0 L369.0,219.0 A150.0,150.0 0 0 0 69.0,219.0 Z"/></g><g fill="#e07a5f" stroke="none"><path d="M219.0,219.0 L69.0,219.0 A150.0,150.0 0 0 0 369.0,219.0 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><circle cx="219.0" cy="219.0" r="150.0"/></g><text x="219.0" y="144.5" text-anchor="middle" font-size="22" font-weight="600" fill="#111">cogumelos</text><text x="219.0" y="309.5" text-anchor="middle" font-size="22" font-weight="600" fill="#111">pepperoni</text></svg></div>
+```
+:::
+::: {.column width="62%" .texto-passo}
+O **André**, o **Beto** e a **Clara** dividem uma pizza metade cogumelos, metade pepperoni, pelo método do selecionador único. O valor que cada um dá a cada metade (em euros):
+
+| | cogumelos | pepperoni |
+|:--|:--:|:--:|
+| André | 6 | 24 |
+| Beto | 30 | 0 |
+| Clara | 12 | 12 |
+
+O **André** é o selecionador e o **Beto** corta no 1.º passo.
+
+[a)]{style="color:#db2777;font-weight:700"} Descreve como pode ficar repartida a pizza.\
+[b)]{style="color:#db2777;font-weight:700"} Calcula o valor da parte de cada um, na perspetiva de cada um.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+:::
+
+## Problema 1 · Resolução
+
+::: {.columns}
+::: {.column width="42%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 434 434" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#d6c4a3" stroke="none"><path d="M211.0,206.6 L211.0,56.6 A150.0,150.0 0 0 0 81.1,131.6 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M211.0,206.6 L211.0,56.6 A150.0,150.0 0 0 0 81.1,131.6 Z"/></g><text x="128.0" y="64.9" text-anchor="end" font-size="26" font-weight="700" fill="#111">C1</text><g fill="#d6c4a3" stroke="none"><path d="M205.0,217.0 L75.1,142.0 A150.0,150.0 0 0 0 55.0,217.0 Z"/></g><g fill="#e07a5f" stroke="none"><path d="M205.0,217.0 L55.0,217.0 A150.0,150.0 0 0 0 75.1,292.0 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M205.0,217.0 L75.1,142.0 A150.0,150.0 0 0 0 75.1,292.0 Z"/></g><text x="39.0" y="226.0" text-anchor="end" font-size="26" font-weight="700" fill="#111">C2</text><g fill="#e07a5f" stroke="none"><path d="M211.0,227.4 L81.1,302.4 A150.0,150.0 0 0 0 211.0,377.4 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M211.0,227.4 L81.1,302.4 A150.0,150.0 0 0 0 211.0,377.4 Z"/></g><text x="128.0" y="387.1" text-anchor="end" font-size="26" font-weight="700" fill="#ea580c">C3</text><g fill="#d6c4a3" stroke="none"><path d="M227.4,223.0 L377.4,223.0 A150.0,150.0 0 0 0 357.3,148.0 Z"/></g><g fill="#e07a5f" stroke="none"><path d="M227.4,223.0 L227.4,373.0 A150.0,150.0 0 0 0 377.4,223.0 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M227.4,223.0 L227.4,373.0 A150.0,150.0 0 0 0 357.3,148.0 Z"/></g><text x="371.2" y="319.0" text-anchor="start" font-size="26" font-weight="700" fill="#ea580c">B3</text><g fill="#d6c4a3" stroke="none"><path d="M225.5,208.5 L355.4,133.5 A150.0,150.0 0 0 0 300.5,78.6 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M225.5,208.5 L355.4,133.5 A150.0,150.0 0 0 0 300.5,78.6 Z"/></g><text x="342.9" y="94.5" text-anchor="start" font-size="26" font-weight="700" fill="#111">B2</text><g fill="#d6c4a3" stroke="none"><path d="M220.1,205.4 L295.1,75.5 A150.0,150.0 0 0 0 220.1,55.4 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M220.1,205.4 L295.1,75.5 A150.0,150.0 0 0 0 220.1,55.4 Z"/></g><text x="263.1" y="46.3" text-anchor="middle" font-size="26" font-weight="700" fill="#111">B1</text></svg></div>
+```
+:::
+::: {.column width="58%" .texto-passo .compacto}
+**1.** O **Beto** só dá valor aos cogumelos: corta pelo centro, na vertical ($90^\circ$ de cogumelos de cada lado, 15 € cada). A **Clara**, a quem as duas partes são indiferentes, escolhe, por exemplo, a esquerda.
+
+::: {.fragment}
+**2.** A **Clara** (12 € na metade dela) faz três pedaços de 4 €: $C_1$ = $60^\circ$ de cogumelos, $C_2$ = $30^\circ$ de cada, $C_3$ = $60^\circ$ de pepperoni. O **Beto** (15 €) faz três pedaços com $30^\circ$ de cogumelos cada (5 €); o pepperoni vai todo para $B_3$.
+:::
+
+::: {.fragment}
+**3.** Para o **André**: $C_1 = 2$, $C_2 = 5$, $C_3 = 8$; $B_1 = B_2 = 1$, $B_3 = 1 + 12 = 13$. Escolhe $C_3$ e $B_3$.
+:::
+
+::: {.destaque .fragment}
+b) André $8 + 13 = \mathbf{21}$ € (de 30) · Beto $\mathbf{10}$ € (de 30) · Clara $\mathbf{8}$ € (de 24).
+:::
+:::
+:::
+
+## Problema 2 · O corte da Ângela [básico]{.etiqueta} {#su-p2}
+
+::: {.columns}
+::: {.column width="40%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 438 438" xmlns="http://www.w3.org/2000/svg" style="width:520px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#e4578a" stroke="none"><path d="M212.0,231.1 L62.0,231.1 A150.0,150.0 0 0 0 287.0,361.0 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M212.0,231.1 L62.0,231.1 A150.0,150.0 0 0 0 287.0,361.0 Z"/></g><text x="129.0" y="390.8" text-anchor="end" font-size="26" font-weight="700" fill="#111">P1</text><g fill="#f7e7b4" stroke="none"><path d="M226.0,206.9 L376.0,206.9 A150.0,150.0 0 0 0 76.0,206.9 Z"/></g><g fill="#e4578a" stroke="none"><path d="M226.0,206.9 L301.0,336.8 A150.0,150.0 0 0 0 376.0,206.9 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M226.0,206.9 L301.0,336.8 A150.0,150.0 0 1 0 76.0,206.9 Z"/></g><text x="309.0" y="65.2" text-anchor="start" font-size="26" font-weight="700" fill="#111">P2</text><text x="219.0" y="144.5" text-anchor="middle" font-size="22" font-weight="600" fill="#111">baunilha</text><path d="M166.0,231.1 A46,46 0 0 0 235.0,271.0" fill="none" stroke="#111" stroke-width="2"/><text x="174.0" y="304.9" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">120°</text><path d="M249.0,246.7 A46,46 0 0 0 272.0,206.9" fill="none" stroke="#111" stroke-width="2"/><text x="291.8" y="252.9" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">60°</text></svg></div>
+```
+:::
+::: {.column width="60%" .texto-passo .compacto}
+O bolo da **Ângela**, do **Boris** e do **Carlos**, com os valores do resumo (baunilha/framboesa: Ângela 9/27, Boris 12/18, Carlos 24/12 €). A **Ângela** e o **Boris** são os divisores e o **Carlos** o selecionador.
+
+Na primeira divisão, a **Ângela** corta o bolo em $P_1$ ($120^\circ$ de framboesa) e $P_2$ ($60^\circ$ de framboesa e $180^\circ$ de baunilha). O Boris escolhe a parte de que mais gosta.
+
+[a)]{style="color:#db2777;font-weight:700"} Que parte escolhe o Boris? Como pode subdividi-la?\
+[b)]{style="color:#db2777;font-weight:700"} Como pode a Ângela subdividir a sua parte?\
+[c)]{style="color:#db2777;font-weight:700"} Descreve uma divisão justa final e o valor de cada parte para quem a recebe.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+:::
+
+## Problema 2 · Resolução
+
+::: {.columns}
+::: {.column width="42%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 434 434" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#e4578a" stroke="none"><path d="M205.7,221.1 L55.7,221.1 A150.0,150.0 0 0 0 90.8,317.5 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M205.7,221.1 L55.7,221.1 A150.0,150.0 0 0 0 90.8,317.5 Z"/></g><text x="49.7" y="289.6" text-anchor="end" font-size="26" font-weight="700" fill="#ea580c">A1</text><g fill="#e4578a" stroke="none"><path d="M211.0,227.4 L96.1,323.8 A150.0,150.0 0 0 0 185.0,375.1 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M211.0,227.4 L96.1,323.8 A150.0,150.0 0 0 0 185.0,375.1 Z"/></g><text x="128.0" y="387.1" text-anchor="end" font-size="26" font-weight="700" fill="#111">A2</text><g fill="#e4578a" stroke="none"><path d="M219.1,228.8 L193.0,376.5 A150.0,150.0 0 0 0 294.1,358.7 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M219.1,228.8 L193.0,376.5 A150.0,150.0 0 0 0 294.1,358.7 Z"/></g><text x="247.9" y="409.2" text-anchor="middle" font-size="26" font-weight="700" fill="#111">A3</text><g fill="#e4578a" stroke="none"><path d="M227.4,223.0 L302.4,352.9 A150.0,150.0 0 0 0 377.4,223.0 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M227.4,223.0 L302.4,352.9 A150.0,150.0 0 0 0 377.4,223.0 Z"/></g><text x="371.2" y="319.0" text-anchor="start" font-size="26" font-weight="700" fill="#111">B1</text><g fill="#f7e7b4" stroke="none"><path d="M225.5,208.5 L375.5,208.5 A150.0,150.0 0 0 0 225.5,58.5 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M225.5,208.5 L375.5,208.5 A150.0,150.0 0 0 0 225.5,58.5 Z"/></g><text x="342.9" y="94.5" text-anchor="start" font-size="26" font-weight="700" fill="#ea580c">B2</text><g fill="#f7e7b4" stroke="none"><path d="M208.5,208.5 L208.5,58.5 A150.0,150.0 0 0 0 58.5,208.5 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M208.5,208.5 L208.5,58.5 A150.0,150.0 0 0 0 58.5,208.5 Z"/></g><text x="91.1" y="94.5" text-anchor="end" font-size="26" font-weight="700" fill="#111">B3</text></svg></div>
+```
+:::
+::: {.column width="58%" .texto-passo .compacto}
+a) Para o Boris: $P_1 = \frac{120}{180}\times 18 = 12$ € e $P_2 = 6 + 12 = 18$ € → escolhe $P_2$. Três pedaços de 6 €: $B_1$ = $60^\circ$ de framboesa; $B_2$, $B_3$ = $90^\circ$ de baunilha cada.
+
+::: {.fragment}
+b) Para a Ângela, $P_1$ vale 18 €: três pedaços de $40^\circ$ de framboesa ($A_1$, $A_2$, $A_3$), 6 € cada.
+:::
+
+::: {.fragment}
+c) Para o Carlos: cada $A$ vale $2{,}67$ € (escolhe, por exemplo, $A_1$); $B_1 = 4$, $B_2 = B_3 = 12$ € (escolhe, por exemplo, $B_2$).
+:::
+
+::: {.destaque .fragment}
+Ângela $A_2 + A_3 = \mathbf{12}$ € · Boris $B_1 + B_3 = \mathbf{12}$ € · Carlos $2{,}67 + 12 = \mathbf{14{,}67}$ €.
+:::
+:::
+:::
+
+## Problema 3 · O corte do Carlos [básico]{.etiqueta} {#su-p3}
+
+::: {.columns}
+::: {.column width="40%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 438 438" xmlns="http://www.w3.org/2000/svg" style="width:520px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#f7e7b4" stroke="none"><path d="M213.6,206.1 L319.7,100.0 A150.0,150.0 0 0 0 63.6,206.1 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M213.6,206.1 L319.7,100.0 A150.0,150.0 0 0 0 63.6,206.1 Z"/></g><text x="150.1" y="54.3" text-anchor="end" font-size="26" font-weight="700" fill="#111">P1</text><g fill="#f7e7b4" stroke="none"><path d="M224.4,231.9 L374.4,231.9 A150.0,150.0 0 0 0 330.4,125.9 Z"/></g><g fill="#e4578a" stroke="none"><path d="M224.4,231.9 L74.4,231.9 A150.0,150.0 0 0 0 374.4,231.9 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M224.4,231.9 L74.4,231.9 A150.0,150.0 0 1 0 330.4,125.9 Z"/></g><text x="287.9" y="401.7" text-anchor="start" font-size="26" font-weight="700" fill="#111">P2</text><text x="219.0" y="309.5" text-anchor="middle" font-size="22" font-weight="600" fill="#fff">framboesa</text><path d="M246.2,173.5 A46,46 0 0 0 167.6,206.1" fill="none" stroke="#111" stroke-width="2"/><text x="184.6" y="143.9" text-anchor="middle" font-size="22" font-weight="700" fill="#111">135°</text><path d="M270.4,231.9 A46,46 0 0 0 256.9,199.4" fill="none" stroke="#111" stroke-width="2"/><text x="294.6" y="210.9" text-anchor="middle" font-size="22" font-weight="700" fill="#111">45°</text></svg></div>
+```
+:::
+::: {.column width="60%" .texto-passo .compacto}
+O mesmo bolo e os mesmos valores. Agora o **Carlos** e a **Ângela** são os divisores e o **Boris** o selecionador.
+
+Na primeira divisão, o **Carlos** corta o bolo em $P_1$ ($135^\circ$ de baunilha) e $P_2$ ($180^\circ$ de framboesa e $45^\circ$ de baunilha). A Ângela escolhe a parte de que mais gosta.
+
+[a)]{style="color:#db2777;font-weight:700"} Que parte escolhe a Ângela? Como pode subdividi-la?\
+[b)]{style="color:#db2777;font-weight:700"} Como pode o Carlos subdividir a sua parte?\
+[c)]{style="color:#db2777;font-weight:700"} Descreve uma divisão justa final e o valor de cada parte para quem a recebe.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+:::
+
+## Problema 3 · Resolução
+
+::: {.columns}
+::: {.column width="42%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 434 434" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#e4578a" stroke="none"><path d="M206.9,223.4 L56.9,223.4 A150.0,150.0 0 0 0 143.5,359.4 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M206.9,223.4 L56.9,223.4 A150.0,150.0 0 0 0 143.5,359.4 Z"/></g><text x="66.9" y="325.9" text-anchor="end" font-size="26" font-weight="700" fill="#111">A1</text><g fill="#e4578a" stroke="none"><path d="M218.6,228.9 L155.2,364.8 A150.0,150.0 0 0 0 315.0,343.8 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M218.6,228.9 L155.2,364.8 A150.0,150.0 0 0 0 315.0,343.8 Z"/></g><text x="240.2" y="410.4" text-anchor="middle" font-size="26" font-weight="700" fill="#111">A2</text><g fill="#f7e7b4" stroke="none"><path d="M229.0,217.5 L379.0,217.5 A150.0,150.0 0 0 0 335.1,111.5 Z"/></g><g fill="#e4578a" stroke="none"><path d="M229.0,217.5 L325.4,332.4 A150.0,150.0 0 0 0 379.0,217.5 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M229.0,217.5 L325.4,332.4 A150.0,150.0 0 0 0 335.1,111.5 Z"/></g><text x="394.8" y="234.1" text-anchor="start" font-size="26" font-weight="700" fill="#ea580c">A3</text><g fill="#f7e7b4" stroke="none"><path d="M221.6,205.9 L327.7,99.8 A150.0,150.0 0 0 0 221.6,55.9 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M221.6,205.9 L327.7,99.8 A150.0,150.0 0 0 0 221.6,55.9 Z"/></g><text x="285.1" y="54.2" text-anchor="start" font-size="26" font-weight="700" fill="#ea580c">C1</text><g fill="#f7e7b4" stroke="none"><path d="M212.4,205.9 L212.4,55.9 A150.0,150.0 0 0 0 106.3,99.8 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M212.4,205.9 L212.4,55.9 A150.0,150.0 0 0 0 106.3,99.8 Z"/></g><text x="148.9" y="54.2" text-anchor="end" font-size="26" font-weight="700" fill="#111">C2</text><g fill="#f7e7b4" stroke="none"><path d="M205.9,212.4 L99.8,106.3 A150.0,150.0 0 0 0 55.9,212.4 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M205.9,212.4 L99.8,106.3 A150.0,150.0 0 0 0 55.9,212.4 Z"/></g><text x="52.5" y="154.8" text-anchor="end" font-size="26" font-weight="700" fill="#111">C3</text></svg></div>
+```
+:::
+::: {.column width="58%" .texto-passo .compacto}
+a) Para a Ângela: $P_1 = 6{,}75$ € e $P_2 = 27 + 2{,}25 = 29{,}25$ € → escolhe $P_2$. Três pedaços de $9{,}75$ €: $A_1$, $A_2$ = $65^\circ$ de framboesa; $A_3$ = $50^\circ$ de framboesa e $45^\circ$ de baunilha ($7{,}50 + 2{,}25$).
+
+::: {.fragment}
+b) Para o Carlos, $P_1$ vale 18 €: três pedaços de $45^\circ$ de baunilha ($C_1$, $C_2$, $C_3$), 6 € cada.
+:::
+
+::: {.fragment}
+c) Para o Boris: $A_1 = A_2 = 6{,}50$ €, $A_3 = 5 + 3 = 8$ € (escolhe $A_3$); cada $C$ vale 3 € (escolhe, por exemplo, $C_1$).
+:::
+
+::: {.destaque .fragment}
+Ângela $A_1 + A_2 = \mathbf{19{,}50}$ € · Carlos $C_2 + C_3 = \mathbf{12}$ € · Boris $8 + 3 = \mathbf{11}$ € (mais de $\frac13$ de 30).
+:::
+:::
+:::
+
+## Problema 4 · Quatro sabores [preferências]{.etiqueta} {#su-p4}
+
+::: {.columns}
+::: {.column width="40%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 438 438" xmlns="http://www.w3.org/2000/svg" style="width:442px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#7b4a2e" stroke="none"><path d="M219.0,219.0 L219.0,69.0 A150.0,150.0 0 0 0 69.0,219.0 Z"/></g><g fill="#f6a13a" stroke="none"><path d="M219.0,219.0 L369.0,219.0 A150.0,150.0 0 0 0 219.0,69.0 Z"/></g><g fill="#f7e7b4" stroke="none"><path d="M219.0,219.0 L219.0,369.0 A150.0,150.0 0 0 0 369.0,219.0 Z"/></g><g fill="#e4578a" stroke="none"><path d="M219.0,219.0 L69.0,219.0 A150.0,150.0 0 0 0 219.0,369.0 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><circle cx="219.0" cy="219.0" r="150.0"/></g><text x="160.7" y="168.7" text-anchor="middle" font-size="22" font-weight="600" fill="#fff">chocolate</text><text x="277.3" y="168.7" text-anchor="middle" font-size="22" font-weight="600" fill="#111">laranja</text><text x="277.3" y="285.3" text-anchor="middle" font-size="22" font-weight="600" fill="#111">baunilha</text><text x="160.7" y="285.3" text-anchor="middle" font-size="22" font-weight="600" fill="#fff">framboesa</text></svg></div>
+```
+:::
+::: {.column width="60%" .texto-passo .compacto}
+O **Artur**, o **Beto** e o **Cláudio** dividem este bolo pelo método do selecionador único.
+
+- O **Artur** gosta de igual modo de chocolate e de laranja, e detesta os outros.
+- O **Beto** gosta de igual modo de chocolate e de framboesa, e detesta os outros.
+- O **Cláudio** gosta de igual modo de chocolate e de baunilha, e detesta os outros.
+
+O **Artur** e o **Beto** são os divisores e o **Cláudio** o selecionador. O Artur corta o bolo pelo centro, na vertical, e o Beto escolhe.
+
+<!-- -->
+
+[a)]{style="color:#db2777;font-weight:700"} Que parte escolhe o Beto? Como deve subdividi-la? E o Artur?\
+[b)]{style="color:#db2777;font-weight:700"} Descreve uma divisão justa final e o valor de cada parte (em % do bolo) para quem a recebe.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+:::
+
+## Problema 4 · Resolução
+
+::: {.columns}
+::: {.column width="42%" .centro}
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 434 434" xmlns="http://www.w3.org/2000/svg" style="width:559px; max-width:100%" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><g fill="#7b4a2e" stroke="none"><path d="M211.0,206.6 L211.0,56.6 A150.0,150.0 0 0 0 81.1,131.6 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M211.0,206.6 L211.0,56.6 A150.0,150.0 0 0 0 81.1,131.6 Z"/></g><text x="128.0" y="64.9" text-anchor="end" font-size="26" font-weight="700" fill="#ea580c">B1</text><g fill="#7b4a2e" stroke="none"><path d="M205.0,217.0 L75.1,142.0 A150.0,150.0 0 0 0 55.0,217.0 Z"/></g><g fill="#e4578a" stroke="none"><path d="M205.0,217.0 L55.0,217.0 A150.0,150.0 0 0 0 75.1,292.0 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M205.0,217.0 L75.1,142.0 A150.0,150.0 0 0 0 75.1,292.0 Z"/></g><text x="39.0" y="226.0" text-anchor="end" font-size="26" font-weight="700" fill="#111">B2</text><g fill="#e4578a" stroke="none"><path d="M211.0,227.4 L81.1,302.4 A150.0,150.0 0 0 0 211.0,377.4 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M211.0,227.4 L81.1,302.4 A150.0,150.0 0 0 0 211.0,377.4 Z"/></g><text x="128.0" y="387.1" text-anchor="end" font-size="26" font-weight="700" fill="#111">B3</text><g fill="#f6a13a" stroke="none"><path d="M227.4,223.0 L377.4,223.0 A150.0,150.0 0 0 0 357.3,148.0 Z"/></g><g fill="#f7e7b4" stroke="none"><path d="M227.4,223.0 L227.4,373.0 A150.0,150.0 0 0 0 377.4,223.0 Z"/></g><g fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"><path d="M227.4,223.0 L227.4,373.0 A150.0,150.0 0 0 0 357.3,148.0 Z"/></g><text x="371.2" y="319.0" text-anchor="start" font-size="26" font-weight="700" fill="#ea580c">A3</text><g fill="#f6a13a" stroke="none"><path d="M225.5,208.5 L355.4,133.5 A150.0,150.0 0 0 0 300.5,78.6 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M225.5,208.5 L355.4,133.5 A150.0,150.0 0 0 0 300.5,78.6 Z"/></g><text x="342.9" y="94.5" text-anchor="start" font-size="26" font-weight="700" fill="#111">A2</text><g fill="#f6a13a" stroke="none"><path d="M220.1,205.4 L295.1,75.5 A150.0,150.0 0 0 0 220.1,55.4 Z"/></g><g fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"><path d="M220.1,205.4 L295.1,75.5 A150.0,150.0 0 0 0 220.1,55.4 Z"/></g><text x="263.1" y="46.3" text-anchor="middle" font-size="26" font-weight="700" fill="#111">A1</text></svg></div>
+```
+:::
+::: {.column width="58%" .texto-passo .compacto}
+O corte vertical deixa à esquerda chocolate e framboesa, à direita laranja e baunilha. Para o Artur, cada lado vale 50 % (um dos seus sabores de cada lado).
+
+::: {.fragment}
+a) O **Beto** escolhe a esquerda (100 % para ele) e faz três pedaços de $60^\circ$: $B_1$ = $60^\circ$ de chocolate, $B_2$ = $30^\circ$ de cada, $B_3$ = $60^\circ$ de framboesa. O **Artur** faz três pedaços com $30^\circ$ de laranja cada; a baunilha vai toda para $A_3$.
+:::
+
+::: {.fragment}
+b) O **Cláudio** escolhe $B_1$ ($\frac{60}{90}\times 50\,\% = 33{,}3\,\%$) e $A_3$ (50 %).
+:::
+
+::: {.destaque .fragment}
+Cláudio **83,3 %** · Beto $B_2 + B_3$ = **66,7 %** · Artur $A_1 + A_2$ = **33,3 %**.
+:::
+:::
+:::
+
+## Problema 5 · A sandwich XXL [preferências]{.etiqueta} {#su-p5}
+
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 980 170" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><rect x="30.0" y="14" width="460.0" height="86" fill="#7cc26b"/><rect x="490.0" y="14" width="460.0" height="86" fill="#c97b63"/><rect x="30.0" y="14" width="920.0" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><text x="260.0" y="65.0" text-anchor="middle" font-size="24" font-weight="600" fill="#111">Vegetariana</text><text x="720.0" y="65.0" text-anchor="middle" font-size="24" font-weight="600" fill="#111">Rosbife</text><line x1="30.0" y1="114" x2="950.0" y2="114" stroke="#111" stroke-width="2"/><line x1="30.0" y1="108" x2="30.0" y2="120" stroke="#111" stroke-width="2"/><text x="30.0" y="144" text-anchor="middle" font-size="20" fill="#334155">0</text><line x1="106.7" y1="108" x2="106.7" y2="120" stroke="#111" stroke-width="2"/><text x="106.7" y="144" text-anchor="middle" font-size="20" fill="#334155">1</text><line x1="183.3" y1="108" x2="183.3" y2="120" stroke="#111" stroke-width="2"/><text x="183.3" y="144" text-anchor="middle" font-size="20" fill="#334155">2</text><line x1="260.0" y1="108" x2="260.0" y2="120" stroke="#111" stroke-width="2"/><text x="260.0" y="144" text-anchor="middle" font-size="20" fill="#334155">3</text><line x1="336.7" y1="108" x2="336.7" y2="120" stroke="#111" stroke-width="2"/><text x="336.7" y="144" text-anchor="middle" font-size="20" fill="#334155">4</text><line x1="413.3" y1="108" x2="413.3" y2="120" stroke="#111" stroke-width="2"/><text x="413.3" y="144" text-anchor="middle" font-size="20" fill="#334155">5</text><line x1="490.0" y1="108" x2="490.0" y2="120" stroke="#111" stroke-width="2"/><text x="490.0" y="144" text-anchor="middle" font-size="20" fill="#334155">6</text><line x1="566.7" y1="108" x2="566.7" y2="120" stroke="#111" stroke-width="2"/><text x="566.7" y="144" text-anchor="middle" font-size="20" fill="#334155">7</text><line x1="643.3" y1="108" x2="643.3" y2="120" stroke="#111" stroke-width="2"/><text x="643.3" y="144" text-anchor="middle" font-size="20" fill="#334155">8</text><line x1="720.0" y1="108" x2="720.0" y2="120" stroke="#111" stroke-width="2"/><text x="720.0" y="144" text-anchor="middle" font-size="20" fill="#334155">9</text><line x1="796.7" y1="108" x2="796.7" y2="120" stroke="#111" stroke-width="2"/><text x="796.7" y="144" text-anchor="middle" font-size="20" fill="#334155">10</text><line x1="873.3" y1="108" x2="873.3" y2="120" stroke="#111" stroke-width="2"/><text x="873.3" y="144" text-anchor="middle" font-size="20" fill="#334155">11</text><line x1="950.0" y1="108" x2="950.0" y2="120" stroke="#111" stroke-width="2"/><text x="950.0" y="144" text-anchor="middle" font-size="20" fill="#334155">12</text><text x="954.0" y="166" text-anchor="end" font-size="18" fill="#64748b">cm</text></svg></div>
+```
+
+::: {.texto-passo .compacto}
+A **Joana**, a **Karla** e a **Lori** dividem esta sandwich pelo método do selecionador único, com cortes perpendiculares ao comprimento. A Joana gosta **de igual modo** das duas metades; a Karla é **vegetariana**; a Lori gosta **duas vezes mais** da metade de rosbife.
+
+A **Karla** e a **Joana** são as divisoras e a **Lori** a selecionadora. A Karla divide a sandwich em $P_1$ (esquerda) e $P_2$ (direita) e a Joana escolhe. Depois, a Joana subdivide a sua parte em $J_1$, $J_2$, $J_3$ e a Karla a outra em $K_1$, $K_2$, $K_3$ (da esquerda para a direita).
+
+[a)]{style="color:#db2777;font-weight:700"} Descreve, com intervalos, a divisão da Karla e as subdivisões.\
+[b)]{style="color:#db2777;font-weight:700"} Descreve a divisão final e o valor de cada parte (em %) para quem a recebe.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+
+## Problema 5 · Resolução
+
+```{=html}
+<div class="fig-continuo"><svg viewBox="0 0 980 220" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans Pro, Helvetica, Arial, sans-serif"><rect x="30.0" y="46" width="72.7" height="86" fill="#7cc26b"/><rect x="30.0" y="46" width="72.7" height="86" rx="6" fill="none" stroke="#ea580c" stroke-width="5"/><rect x="110.7" y="46" width="68.7" height="86" fill="#7cc26b"/><rect x="110.7" y="46" width="68.7" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><rect x="187.3" y="46" width="68.7" height="86" fill="#7cc26b"/><rect x="187.3" y="46" width="68.7" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><rect x="264.0" y="46" width="222.0" height="86" fill="#7cc26b"/><rect x="264.0" y="46" width="222.0" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><rect x="494.0" y="46" width="222.0" height="86" fill="#c97b63"/><rect x="494.0" y="46" width="222.0" height="86" rx="6" fill="none" stroke="#ea580c" stroke-width="5"/><rect x="724.0" y="46" width="226.0" height="86" fill="#c97b63"/><rect x="724.0" y="46" width="226.0" height="86" rx="6" fill="none" stroke="#334155" stroke-width="2.5"/><line x1="30.0" y1="146" x2="950.0" y2="146" stroke="#111" stroke-width="2"/><line x1="30.0" y1="140" x2="30.0" y2="152" stroke="#111" stroke-width="2"/><text x="30.0" y="176" text-anchor="middle" font-size="20" fill="#334155">0</text><line x1="106.7" y1="140" x2="106.7" y2="152" stroke="#111" stroke-width="2"/><text x="106.7" y="176" text-anchor="middle" font-size="20" fill="#334155">1</text><line x1="183.3" y1="140" x2="183.3" y2="152" stroke="#111" stroke-width="2"/><text x="183.3" y="176" text-anchor="middle" font-size="20" fill="#334155">2</text><line x1="260.0" y1="140" x2="260.0" y2="152" stroke="#111" stroke-width="2"/><text x="260.0" y="176" text-anchor="middle" font-size="20" fill="#334155">3</text><line x1="336.7" y1="140" x2="336.7" y2="152" stroke="#111" stroke-width="2"/><text x="336.7" y="176" text-anchor="middle" font-size="20" fill="#334155">4</text><line x1="413.3" y1="140" x2="413.3" y2="152" stroke="#111" stroke-width="2"/><text x="413.3" y="176" text-anchor="middle" font-size="20" fill="#334155">5</text><line x1="490.0" y1="140" x2="490.0" y2="152" stroke="#111" stroke-width="2"/><text x="490.0" y="176" text-anchor="middle" font-size="20" fill="#334155">6</text><line x1="566.7" y1="140" x2="566.7" y2="152" stroke="#111" stroke-width="2"/><text x="566.7" y="176" text-anchor="middle" font-size="20" fill="#334155">7</text><line x1="643.3" y1="140" x2="643.3" y2="152" stroke="#111" stroke-width="2"/><text x="643.3" y="176" text-anchor="middle" font-size="20" fill="#334155">8</text><line x1="720.0" y1="140" x2="720.0" y2="152" stroke="#111" stroke-width="2"/><text x="720.0" y="176" text-anchor="middle" font-size="20" fill="#334155">9</text><line x1="796.7" y1="140" x2="796.7" y2="152" stroke="#111" stroke-width="2"/><text x="796.7" y="176" text-anchor="middle" font-size="20" fill="#334155">10</text><line x1="873.3" y1="140" x2="873.3" y2="152" stroke="#111" stroke-width="2"/><text x="873.3" y="176" text-anchor="middle" font-size="20" fill="#334155">11</text><line x1="950.0" y1="140" x2="950.0" y2="152" stroke="#111" stroke-width="2"/><text x="950.0" y="176" text-anchor="middle" font-size="20" fill="#334155">12</text><text x="954.0" y="198" text-anchor="end" font-size="18" fill="#64748b">cm</text><text x="68.3" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#ea580c">K1</text><text x="145.0" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#111">K2</text><text x="221.7" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#111">K3</text><text x="375.0" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#111">J1</text><text x="605.0" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#ea580c">J2</text><text x="835.0" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#111">J3</text><line x1="32.0" y1="22" x2="488.0" y2="22" stroke="#111" stroke-width="1.5"/><line x1="32.0" y1="15" x2="32.0" y2="29" stroke="#111" stroke-width="1.5"/><line x1="488.0" y1="15" x2="488.0" y2="29" stroke="#111" stroke-width="1.5"/><text x="260.0" y="14" text-anchor="middle" font-size="20" fill="#111">vegetariana</text><line x1="492.0" y1="22" x2="948.0" y2="22" stroke="#111" stroke-width="1.5"/><line x1="492.0" y1="15" x2="492.0" y2="29" stroke="#111" stroke-width="1.5"/><line x1="948.0" y1="15" x2="948.0" y2="29" stroke="#111" stroke-width="1.5"/><text x="720.0" y="14" text-anchor="middle" font-size="20" fill="#111">rosbife</text></svg></div>
+```
+
+::: {.columns}
+::: {.column width="50%" .texto-passo .compacto}
+a) A **Karla** corta a meio da parte vegetariana: $P_1 = [0, 3]$, $P_2 = [3, 12]$. A **Joana** escolhe $P_2$ (75 % para ela) e divide-a em três partes iguais: $J_1 = [3, 6]$, $J_2 = [6, 9]$, $J_3 = [9, 12]$. A **Karla** divide $P_1$: $K_1 = [0, 1]$, $K_2 = [1, 2]$, $K_3 = [2, 3]$.
+:::
+::: {.column width="50%" .texto-passo .compacto}
+::: {.fragment}
+b) Para a **Lori** (vegetariana $\frac13$, rosbife $\frac23$): $J_1 = \frac16$, $J_2 = J_3 = \frac13$; cada $K$ vale $\frac1{18}$. Escolhe, por exemplo, $J_2$ e $K_1$.
+:::
+
+::: {.destaque .fragment}
+Lori $\frac13 + \frac1{18} = \frac7{18} \approx \mathbf{38{,}9\,\%}$ · Joana $J_1 + J_3$ = **50 %** · Karla $[1, 3]$ = $\frac26$ da vegetariana = **33,3 %**.
+:::
+:::
+:::

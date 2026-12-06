@@ -399,7 +399,7 @@ Quatro jogadores vão dividir um bolo pelo método do divisor único. O divisor 
 
 <!-- -->
 
-[a)]{style="color:#db2777;font-weight:700"} Descreve uma divisão justa do bolo.  
+[a)]{style="color:#db2777;font-weight:700"} Descreve uma divisão justa do bolo.\
 [b)]{style="color:#db2777;font-weight:700"} Explica por que razão é a única possível.
 
 [Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
@@ -431,7 +431,7 @@ Quatro jogadores dividem um bolo pelo método do divisor único. O divisor corta
 
 <!-- -->
 
-[a)]{style="color:#db2777;font-weight:700"} Descreve uma divisão justa do bolo.  
+[a)]{style="color:#db2777;font-weight:700"} Descreve uma divisão justa do bolo.\
 [b)]{style="color:#db2777;font-weight:700"} Descreve uma divisão justa diferente da dada em a).  
 [c)]{style="color:#db2777;font-weight:700"} É possível uma divisão justa em que o divisor **não** fique com $P_4$? Explica.
 

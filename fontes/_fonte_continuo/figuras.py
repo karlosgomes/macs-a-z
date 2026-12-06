@@ -48,7 +48,7 @@ def svg(w, h, corpo, largura=None):
             f' font-family="Source Sans Pro, Helvetica, Arial, sans-serif">{corpo}</svg></div>\n```')
 
 def bolo(zonas, pecas=None, rot_zonas=(), arcos=(), afastar=14, R=150, rot_pecas=True,
-         destaque=(), marg=40, extra="", largura=None, legenda=None):
+         destaque=(), marg=55, extra="", largura=None, legenda=None):
     """zonas: [(a1, a2, cor, nome)]; pecas: [(a1, a2, rótulo)] que partem o círculo (sem pecas: inteiro).
     rot_zonas: [(ângulo, fração do raio, texto)] ; arcos: [(a1, a2, texto)] marcados junto ao centro.
     destaque: rótulos dos pedaços a contornar a laranja."""
@@ -315,6 +315,68 @@ assert kar == [Fr(2, 3), Fr(1, 3), 0] and lor == [Fr(2, 9), Fr(1, 3), Fr(4, 9)]
 d = {"Karlix": declara(kar, 3), "Lorax": declara(lor, 3)}
 assert d == {"Karlix": {"P1", "P2"}, "Lorax": {"P2", "P3"}} and len(distribuicoes(d, P3_)) == 3
 
+# 2.3 · Selecionador Único: valor de um pedaço (união de setores) num sistema de valores por zonas
+def val(zv, *setores):
+    """zv: [(z1, z2, valor da zona)]; setores: (a1, a2) que formam o pedaço."""
+    t = Fr(0)
+    for (a1, a2) in setores:
+        for (z1, z2, v) in zv:
+            for (i1, i2) in _inter(a1, a2, z1, z2):
+                t += Fr(i2 - i1) / (z2 - z1) * v
+    return t
+# bolo da Ângela, do Boris e do Carlos: baunilha em cima (0°–180°), framboesa em baixo (180°–360°)
+ANG = [(0, 180, 9), (180, 360, 27)]; BOR = [(0, 180, 12), (180, 360, 18)]; CAR = [(0, 180, 24), (180, 360, 12)]
+# resumo (ex. 30): o Boris corta pelo centro na vertical; a Ângela escolhe P1 (esquerda, 90°–270°)
+assert val(BOR, (90, 270)) == val(BOR, (270, 450)) == 15
+A1, A2, A3 = (90, 190), (190, 230), (230, 270)                 # a Ângela subdivide P1 (18 € para ela)
+assert [val(ANG, x) for x in (A1, A2, A3)] == [6, 6, 6]
+B1, B2, B3 = (15, 90), (320, 375), (270, 320)                  # o Boris subdivide P2 (15 € para ele)
+assert [val(BOR, x) for x in (B1, B2, B3)] == [5, 5, 5]
+assert [val(CAR, x) for x in (A1, A2, A3)] == [Fr(38, 3), Fr(8, 3), Fr(8, 3)]
+assert [val(CAR, x) for x in (B1, B2, B3)] == [10, Fr(14, 3), Fr(10, 3)]
+assert val(CAR, A1) + val(CAR, B1) == Fr(68, 3)                # Carlos: 22,67 € (≥ 12)
+assert val(ANG, A2) + val(ANG, A3) == 12 and val(BOR, B2) + val(BOR, B3) == 10
+# P1 · pizza (ex. 29): cogumelos em cima, pepperoni em baixo
+AND = [(0, 180, 6), (180, 360, 24)]; BET = [(0, 180, 30), (180, 360, 0)]; CLA = [(0, 180, 12), (180, 360, 12)]
+assert val(BET, (90, 270)) == val(BET, (270, 450)) == 15
+C1, C2, C3 = (90, 150), (150, 210), (210, 270)                 # a Clara subdivide a metade esquerda
+assert [val(CLA, x) for x in (C1, C2, C3)] == [4, 4, 4]
+E1, E2, E3 = (60, 90), (30, 60), (270, 390)                    # o Beto subdivide a direita
+assert [val(BET, x) for x in (E1, E2, E3)] == [5, 5, 5]
+assert [val(AND, x) for x in (C1, C2, C3)] == [2, 5, 8] and [val(AND, x) for x in (E1, E2, E3)] == [1, 1, 13]
+assert val(CLA, C1) + val(CLA, C2) == 8 and val(BET, E1) + val(BET, E2) == 10 and 8 + 13 == 21
+# P2 · (ex. 32) a Ângela corta P1 = 120° de framboesa (180°–300°), P2 = o resto; o Boris escolhe P2
+assert val(ANG, (180, 300)) == val(ANG, (300, 540)) == 18
+assert (val(BOR, (180, 300)), val(BOR, (300, 540))) == (12, 18)
+assert [val(BOR, x) for x in ((300, 360), (0, 90), (90, 180))] == [6, 6, 6]
+assert [val(ANG, x) for x in ((180, 220), (220, 260), (260, 300))] == [6, 6, 6]
+assert [val(CAR, x) for x in ((300, 360), (0, 90), (90, 180))] == [4, 12, 12] and val(CAR, (180, 220)) == Fr(8, 3)
+assert val(ANG, (220, 300)) == 12 and val(BOR, (300, 360), (90, 180)) == 12 and Fr(8, 3) + 12 == Fr(44, 3)
+# P3 · (ex. 33) o Carlos corta P1 = 135° de baunilha (45°–180°), P2 = o resto; a Ângela escolhe P2
+assert val(CAR, (45, 180)) == val(CAR, (180, 405)) == 18
+assert (val(ANG, (45, 180)), val(ANG, (180, 405))) == (Fr(27, 4), Fr(117, 4))
+assert [val(ANG, x) for x in ((180, 245), (245, 310), (310, 405))] == [Fr(39, 4)] * 3
+assert [val(CAR, x) for x in ((45, 90), (90, 135), (135, 180))] == [6, 6, 6]
+assert [val(BOR, x) for x in ((180, 245), (245, 310), (310, 405))] == [Fr(13, 2), Fr(13, 2), 8]
+assert val(BOR, (45, 90)) == 3 and 8 + 3 == 11
+assert val(ANG, (180, 310)) == Fr(39, 2) and val(CAR, (90, 180)) == 12
+# P4 · (ex. 34) quatro sabores: chocolate 90°–180°, laranja 0°–90°, baunilha 270°–360°, framboesa 180°–270° (em %)
+ART = [(90, 180, 50), (0, 90, 50)]; BETO = [(90, 180, 50), (180, 270, 50)]; CLAU = [(90, 180, 50), (270, 360, 50)]
+assert val(ART, (90, 270)) == val(ART, (270, 450)) == 50 and val(BETO, (90, 270)) == 100
+assert [val(BETO, x) for x in ((90, 150), (150, 210), (210, 270))] == [Fr(100, 3)] * 3
+assert [val(ART, x) for x in ((60, 90), (30, 60), (270, 390))] == [Fr(50, 3)] * 3
+assert val(CLAU, (90, 150)) == Fr(100, 3) and val(CLAU, (270, 390)) == 50 and val(CLAU, (150, 210)) == Fr(50, 3)
+assert val(BETO, (150, 270)) == Fr(200, 3) and val(ART, (30, 90)) == Fr(100, 3)
+# P5 · sandwich XXL (ex. 37), 12 cm: vegetariana [0, 6], rosbife [6, 12]
+def sw(a, b, veg, ros):
+    return Fr(max(0, min(b, 6) - a), 6) * veg + Fr(max(0, b - max(a, 6)), 6) * ros
+assert sw(0, 3, 1, 0) == sw(3, 12, 1, 0) == Fr(1, 2)                          # a Karla corta aos 3 cm
+assert (sw(0, 3, Fr(1, 2), Fr(1, 2)), sw(3, 12, Fr(1, 2), Fr(1, 2))) == (Fr(1, 4), Fr(3, 4))
+L = (Fr(1, 3), Fr(2, 3))                                                       # Lori: rosbife vale o dobro
+assert [sw(a, a + 3, *L) for a in (3, 6, 9)] == [Fr(1, 6), Fr(1, 3), Fr(1, 3)]
+assert sw(0, 1, *L) == Fr(1, 18) and Fr(1, 3) + Fr(1, 18) == Fr(7, 18)
+assert sw(3, 6, Fr(1, 2), Fr(1, 2)) + sw(9, 12, Fr(1, 2), Fr(1, 2)) == Fr(1, 2) and sw(1, 3, 1, 0) == Fr(1, 3)
+
 # ---------------------------------------------------------------- figuras
 # bolo do Jacinto: chocolate em cima (0°–180°), baunilha em baixo (180°–360°)
 ZJ = [(0, 180, CHOC, "chocolate"), (180, 360, BAUN, "baunilha")]
@@ -409,6 +471,39 @@ ZS12 = [(0, 6, VEG, "Vegetariana"), (6, 12, FRANGO, "Frango")]
 FIG["du_sand"] = barra(12, ZS12, unidade="dm", passo=1)
 FIG["du_sand_j"] = barra(12, [(0, 6, VEG, ""), (6, 12, FRANGO, "")], rot_cima=[(0, 6, "vegetariana"), (6, 12, "frango")],
                          cortes=[4, 8], unidade="dm", passo=1, rot_pecas=[(0, 4, "P1"), (4, 8, "P2"), (8, 12, "P3")])
+
+# 2.3 · Selecionador Único
+ZABC = [(0, 180, BAUN, ""), (180, 360, FRAMB, "")]
+RABC = [(90, .55, "baunilha"), (270, .55, "framboesa")]
+FIG["su_bolo"] = bolo(ZABC, rot_zonas=RABC, largura=330)
+FIG["su_corte"] = bolo(ZABC, pecas=[(90, 270, "P1"), (270, 450, "P2")], rot_zonas=[(135, .55, "baunilha"), (225, .55, "framboesa")], largura=380)
+_SUB = [(90, 190, "A1"), (190, 230, "A2"), (230, 270, "A3"), (270, 320, "B3"), (320, 375, "B2"), (375, 450, "B1")]
+_ARC = [(90, 180, "90°"), (180, 190, "10°"), (190, 230, "40°"), (230, 270, "40°"), (270, 320, "50°"), (15, 90, "75°")]
+FIG["su_sub"] = bolo(ZABC, pecas=_SUB, arcos=_ARC, afastar=12, largura=430)
+FIG["su_escolha"] = bolo(ZABC, pecas=_SUB, destaque=("A1", "B1"), afastar=12, largura=430)
+ZPZ = [(0, 180, COG, ""), (180, 360, "#e07a5f", "")]
+FIG["pz_bolo"] = bolo(ZPZ, rot_zonas=[(90, .55, "cogumelos"), (270, .55, "pepperoni")], largura=320)
+FIG["pz_sol"] = bolo(ZPZ, pecas=[(90, 150, "C1"), (150, 210, "C2"), (210, 270, "C3"), (270, 390, "B3"), (30, 60, "B2"), (60, 90, "B1")],
+                     destaque=("C3", "B3"), afastar=12, largura=430)
+FIG["su32_corte"] = bolo(ZABC, pecas=[(180, 300, "P1"), (300, 540, "P2")], arcos=[(180, 300, "120°"), (300, 360, "60°")],
+                         rot_zonas=[(90, .55, "baunilha")], largura=400)
+FIG["su32_sol"] = bolo(ZABC, pecas=[(180, 220, "A1"), (220, 260, "A2"), (260, 300, "A3"), (300, 360, "B1"), (0, 90, "B2"), (90, 180, "B3")],
+                       destaque=("A1", "B2"), afastar=12, largura=430)
+FIG["su33_corte"] = bolo(ZABC, pecas=[(45, 180, "P1"), (180, 405, "P2")], arcos=[(45, 180, "135°"), (0, 45, "45°")],
+                         rot_zonas=[(270, .55, "framboesa")], largura=400)
+FIG["su33_sol"] = bolo(ZABC, pecas=[(180, 245, "A1"), (245, 310, "A2"), (310, 405, "A3"), (45, 90, "C1"), (90, 135, "C2"), (135, 180, "C3")],
+                       destaque=("A3", "C1"), afastar=12, largura=430)
+Z4 = [(90, 180, CHOC, ""), (0, 90, LAR, ""), (270, 360, BAUN, ""), (180, 270, FRAMB, "")]
+R4 = [(135, .55, "chocolate"), (45, .55, "laranja"), (315, .55, "baunilha"), (225, .55, "framboesa")]
+FIG["q4_bolo"] = bolo(Z4, rot_zonas=R4, largura=340)
+FIG["q4_sol"] = bolo(Z4, pecas=[(90, 150, "B1"), (150, 210, "B2"), (210, 270, "B3"), (270, 390, "A3"), (30, 60, "A2"), (60, 90, "A1")],
+                     destaque=("B1", "A3"), afastar=12, largura=430)
+ZXXL = [(0, 6, VEG, "Vegetariana"), (6, 12, "#c97b63", "Rosbife")]
+FIG["xxl"] = barra(12, ZXXL, passo=1)
+FIG["xxl_sol"] = barra(12, [(0, 6, VEG, ""), (6, 12, "#c97b63", "")], rot_cima=[(0, 6, "vegetariana"), (6, 12, "rosbife")],
+                       cortes=[1, 2, 3, 6, 9], passo=1,
+                       rot_pecas=[(0, 1, "K1"), (1, 2, "K2"), (2, 3, "K3"), (3, 6, "J1"), (6, 9, "J2"), (9, 12, "J3")],
+                       destaque=[(6, 9), (0, 1)])
 
 # ---------------------------------------------------------------- gerar os corpos
 aqui = pathlib.Path(__file__).resolve().parent
