@@ -305,6 +305,7 @@ document.addEventListener('fullscreenchange', () => {
     <p class="links-topico"><span class="metodo">Divisor Único</span> · <a href="#/du">Resumo</a> · <a href="#/du-problemas">Problemas</a></p>
     <p class="links-topico"><span class="metodo">Selecionador Único</span> · <a href="#/su">Resumo</a> · <a href="#/su-problemas">Problemas</a></p>
     <p class="links-topico"><span class="metodo">Último a Diminuir</span> · <a href="#/ud">Resumo</a> · <a href="#/ud-problemas">Problemas</a></p>
+    <p class="links-topico"><a href="#/sintese-c">Síntese: os quatro métodos</a></p>
   </div>
 </div>
 
@@ -12455,6 +12456,99 @@ repartido em <span class="math inline">\(50\%\)</span>, <span class="math inline
 <p><strong>I</strong> b) segunda · <strong>II</strong> a) Lurdes · <strong>III</strong> c) três (a Carla, o José e a Paula) · <strong>IV</strong> a) Lurdes</p>
 </div>
 </div></div>
+</section></section>
+<section>
+<section id="sintese-c" class="title-slide slide level1 center">
+<h1>Os quatro métodos do caso contínuo</h1>
+<div style="font-size: .82em">
+<table class="caption-top">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Divisor-Selecionador</th>
+<th style="text-align: center;">Divisor Único</th>
+<th style="text-align: center;">Selecionador Único</th>
+<th style="text-align: center;">Último a Diminuir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Jogadores</strong></td>
+<td style="text-align: center;">só 2</td>
+<td style="text-align: center;">3 ou mais</td>
+<td style="text-align: center;">3 ou mais</td>
+<td style="text-align: center;">3 ou mais</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Quem divide</strong></td>
+<td style="text-align: center;">um</td>
+<td style="text-align: center;">um</td>
+<td style="text-align: center;">todos menos um</td>
+<td style="text-align: center;">quem reclama e quem diminui</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Quem escolhe</strong></td>
+<td style="text-align: center;">o outro</td>
+<td style="text-align: center;">todos os outros</td>
+<td style="text-align: center;">um</td>
+<td style="text-align: center;">ninguém: fica o último a diminuir</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Quando acaba</strong></td>
+<td style="text-align: center;">logo</td>
+<td style="text-align: center;">numa ronda (mais, se houver impasse)</td>
+<td style="text-align: center;">depois de duas divisões</td>
+<td style="text-align: center;">ao fim de <span class="math inline">\(N-1\)</span> voltas</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Parte justa garantida?</strong></td>
+<td style="text-align: center;">sim</td>
+<td style="text-align: center;">sim</td>
+<td style="text-align: center;">sim</td>
+<td style="text-align: center;">sim</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Livre de inveja?</strong></td>
+<td style="text-align: center;">sim</td>
+<td style="text-align: center;">não (em geral)</td>
+<td style="text-align: center;">não (em geral)</td>
+<td style="text-align: center;">não (em geral)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="destaque teal fragment">
+<p>Todos são <strong>proporcionais</strong>: cada jogador recebe, <strong>na sua avaliação</strong>, pelo menos <span class="math inline">\(\frac1N\)</span>, desde que divida e escolha com <strong>honestidade</strong>, sem conhecer os gostos dos outros.</p>
+</div>
+</section>
+<section id="como-reconhecer-o-método-num-enunciado" class="slide level2">
+<h2>Como reconhecer o método num enunciado</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cartao fragment">
+<p><span class="tcartao">✂️👆 Divisor-Selecionador</span> «Um <strong>divide</strong> em duas partes que considera iguais, o outro <strong>escolhe</strong>.»</p>
+</div>
+<div class="cartao verde fragment">
+<p><span class="tcartao">📋 Divisor Único</span> «Os outros <strong>declaram</strong> (licitam) as partes que consideram <strong>justas</strong>.» Procura-se a distribuição; atenção aos <strong>impasses</strong>.</p>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="cartao mostarda fragment">
+<p><span class="tcartao">👆 Selecionador Único</span> «Cada divisor <strong>subdivide</strong> a sua parte em três (ou <span class="math inline">\(N\)</span>) pedaços; o selecionador <strong>escolhe um de cada</strong>.»</p>
+</div>
+<div class="cartao coral fragment">
+<p><span class="tcartao">🔪 Último a Diminuir</span> «<strong>Retifica</strong> (diminui) a parcela e passa a vez»; <strong>voltas</strong>. Faz uma tabela por volta.</p>
+</div>
+</div></div>
+<div class="destaque fragment">
+<p>E em todos: o <strong>valor de um pedaço</strong> calcula-se por <strong>proporcionalidade</strong> (ângulo ou comprimento) em cada zona, e soma-se (2.0).</p>
+</div>
 
 </section></section>
     </div>

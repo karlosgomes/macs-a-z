@@ -14,7 +14,7 @@ O MACS A...Z é uma só apresentação Reveal.js, feita com Quarto (1.9), organi
                   2.2 Divisor Único        · Resumo → Problemas
                   2.3 Selecionador Único   · Resumo → Problemas
                   2.4 Último a Diminuir    · Resumo → Problemas
-                  (síntese do capítulo: por fazer)
+                  Síntese: os quatro métodos (#sintese-c)
 ```
 
 - **Navegação:** **→** passa de secção em secção e **↓** desce dentro de cada secção (`navigation-mode: vertical`). Cada diapositivo tem um link de regresso: «↩ índice» nos resumos e nas aberturas, «↩ problemas» nos problemas.
@@ -33,6 +33,7 @@ O MACS A...Z é uma só apresentação Reveal.js, feita com Quarto (1.9), organi
 | `_fonte_licitacoes/problemas_anteriores.qmd` | Problemas que saíram das licitações quando entraram os itens de exame |
 | `_fonte_continuo/_04_valor_modelo.qmd`, `_05_divisor_selecionador_modelo.qmd`, `_06_divisor_unico_modelo.qmd`, `_07_selecionador_unico_modelo.qmd`, `_08_ultimo_a_diminuir_modelo.qmd` + `figuras.py` | Capítulo 2 (caso contínuo): `figuras.py` desenha as figuras em SVG (bolos em setores com `bolo()`, sandwiches, terrenos e parques em faixas com `barra()`), troca cada linha `{{F:nome}}` do modelo pela figura e escreve os `_corpo_04_…`, `_corpo_05_…`, `_corpo_06_…qmd` (**gerados, não editar**). Também desenha o terreno (`terreno()`) e verifica as declarações e distribuições do Divisor Único (`declara`, `distribuicoes`). As contas dos problemas estão lá, em frações, com `assert` |
 | `_sintese.qmd` | Quadro final: os três métodos do caso discreto |
+| `_sintese_continuo.qmd` | Quadro final do Capítulo 2 (os quatro métodos) e «Como reconhecer o método num enunciado» (escrito à mão, sem gerador) |
 | `_quarto.yml`, `estilo.scss` | Configuração e tema (estilo «clean» do Matemática A...Z) |
 | `_ferramentas/site/` | Barra do weblog, com os mesmos ícones do Matemática A...Z, e faixa do título (`barra.html`, `cabecalho.html`); `navegacao.html`: links de regresso, faixa só no índice (com o conteúdo a começar abaixo dela) e os botões do canto inferior esquerdo, iguais aos do Matemática A...Z (índice, todos os diapositivos, caneta, quadro, apagar, ecrã inteiro; feitos à mão com o CSS do plugin customcontrols e Font Awesome 6) |
 | `_ferramentas/publicar_site.sh` | Gera tudo e põe `index.html` + `libs/` na raiz de `~/site/macs-a-z` |

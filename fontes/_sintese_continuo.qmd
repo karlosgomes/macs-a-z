@@ -1,0 +1,45 @@
+# Os quatro métodos do caso contínuo {#sintese-c}
+
+::: {style="font-size: .82em"}
+| | Divisor-Selecionador | Divisor Único | Selecionador Único | Último a Diminuir |
+|:--|:--:|:--:|:--:|:--:|
+| **Jogadores** | só 2 | 3 ou mais | 3 ou mais | 3 ou mais |
+| **Quem divide** | um | um | todos menos um | quem reclama e quem diminui |
+| **Quem escolhe** | o outro | todos os outros | um | ninguém: fica o último a diminuir |
+| **Quando acaba** | logo | numa ronda (mais, se houver impasse) | depois de duas divisões | ao fim de $N-1$ voltas |
+| **Parte justa garantida?** | sim | sim | sim | sim |
+| **Livre de inveja?** | sim | não (em geral) | não (em geral) | não (em geral) |
+:::
+
+::: {.destaque .teal .fragment}
+Todos são **proporcionais**: cada jogador recebe, **na sua avaliação**, pelo menos $\frac1N$, desde que divida e escolha com **honestidade**, sem conhecer os gostos dos outros.
+:::
+
+## Como reconhecer o método num enunciado
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.cartao .fragment}
+[✂️👆 Divisor-Selecionador]{.tcartao}
+«Um **divide** em duas partes que considera iguais, o outro **escolhe**.»
+:::
+::: {.cartao .verde .fragment}
+[📋 Divisor Único]{.tcartao}
+«Os outros **declaram** (licitam) as partes que consideram **justas**.» Procura-se a distribuição; atenção aos **impasses**.
+:::
+:::
+::: {.column width="50%"}
+::: {.cartao .mostarda .fragment}
+[👆 Selecionador Único]{.tcartao}
+«Cada divisor **subdivide** a sua parte em três (ou $N$) pedaços; o selecionador **escolhe um de cada**.»
+:::
+::: {.cartao .coral .fragment}
+[🔪 Último a Diminuir]{.tcartao}
+«**Retifica** (diminui) a parcela e passa a vez»; **voltas**. Faz uma tabela por volta.
+:::
+:::
+:::
+
+::: {.destaque .fragment}
+E em todos: o **valor de um pedaço** calcula-se por **proporcionalidade** (ângulo ou comprimento) em cada zona, e soma-se (2.0).
+:::
