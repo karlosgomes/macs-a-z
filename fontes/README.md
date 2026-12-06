@@ -3,11 +3,15 @@
 O MACS A...Z é uma só apresentação Reveal.js, feita com Quarto (1.9), organizada como o Matemática A...Z. Abre logo com o índice (com a faixa escura do título, como no Matemática A...Z), e cada capítulo divide-se em subcapítulos.
 
 ```
-índice → Capítulo 1 · Divisão Justa
+índice → Capítulo 1 · Divisão Justa (caso discreto)
                   1.1 Licitações secretas · Resumo (↓ diapositivos) → Problemas (↓ lista e problemas)
                   1.2 Ajuste na Partilha  · Resumo → Problemas
                   1.3 Marcadores          · Resumo → Problemas
                   Síntese: os três métodos
+       → Capítulo 2 · Divisão Justa (caso contínuo)
+                  2.0 O valor de um pedaço · Resumo → Problemas
+                  2.1 Divisor-Selecionador · Resumo → Problemas
+                  (2.2 Divisor Único, 2.3 Selecionador Único, 2.4 Último a Diminuir: por fazer)
 ```
 
 - **Navegação:** **→** passa de secção em secção e **↓** desce dentro de cada secção (`navigation-mode: vertical`). Cada diapositivo tem um link de regresso: «↩ índice» nos resumos e nas aberturas, «↩ problemas» nos problemas.
@@ -24,6 +28,7 @@ O MACS A...Z é uma só apresentação Reveal.js, feita com Quarto (1.9), organi
 | `_fonte_ajuste/_02_ajuste_na_partilha_modelo.qmd` + `tabela_aw.py` | Modelo e gerador do Ajuste na Partilha (`{{A:caso:estados}}`) |
 | `_fonte_marcadores/_03_marcadores_modelo.qmd` + `linhas.py` | Modelo e gerador dos marcadores (`{{L:linha}}`, `{{S:caso:estados}}`) |
 | `_fonte_licitacoes/problemas_anteriores.qmd` | Problemas que saíram das licitações quando entraram os itens de exame |
+| `_fonte_continuo/_04_valor_modelo.qmd`, `_05_divisor_selecionador_modelo.qmd` + `figuras.py` | Capítulo 2 (caso contínuo): `figuras.py` desenha as figuras em SVG (bolos em setores com `bolo()`, sandwiches, terrenos e parques em faixas com `barra()`), troca cada linha `{{F:nome}}` do modelo pela figura e escreve `_corpo_04_valor.qmd`, `_corpo_05_divisor_selecionador.qmd` (**gerados, não editar**). As contas dos problemas estão lá, em frações, com `assert` |
 | `_sintese.qmd` | Quadro final: os três métodos do caso discreto |
 | `_quarto.yml`, `estilo.scss` | Configuração e tema (estilo «clean» do Matemática A...Z) |
 | `_ferramentas/site/` | Barra do weblog, com os mesmos ícones do Matemática A...Z, e faixa do título (`barra.html`, `cabecalho.html`); `navegacao.html`: links de regresso, faixa só no índice (com o conteúdo a começar abaixo dela) e os botões do canto inferior esquerdo, iguais aos do Matemática A...Z (índice, todos os diapositivos, caneta, quadro, apagar, ecrã inteiro; feitos à mão com o CSS do plugin customcontrols e Font Awesome 6) |
@@ -66,3 +71,9 @@ Os problemas das licitações são itens de exame. Os do Ajuste vêm das fichas 
 - **Teste de 06/12/2018 (V2.5), q. 5 (Ajuste na Partilha):** as opções usam 53 em vez de 55, por isso nenhuma está correta.
 - **`Aplicaçaometodospartilha.pdf`:** ajusta pelo gato em vez de pelo apartamento, escreve «Pedro» em vez de «Gonçalo» e diz que as licitações são «livres de inveja».
 - **`Teoria das Partilhas.pdf`, p. 14:** escreve «145 000 − 120 000 = 265 000», com o sinal trocado.
+
+## Caso contínuo (Capítulo 2, desde 2026-12-06)
+- **Nomes dos métodos** (os do professor): Divisor-Selecionador, Divisor Único, Selecionador Único, Último a Diminuir. O 2.0 «O valor de um pedaço» (sistema de valores, valor de um setor ou faixa por regra de três, parte justa ≥ 1/N) vem antes dos métodos, porque é o que mais sai em exame.
+- **Fontes:** ficha «Partilha Equilibrada (caso contínuo)» de 2021/22 (48 problemas) e apresentação da aula observada (Divisor único), em `/media/carlos/370A2B54099B0110/MACS/Divisao_Justa/Materiais/2021_2022/`; itens de exame em `~/MACS_26_27/Partilha/divisao_caso_continuo.pdf` (+ `_resol`), compilação do mat.absolutamente.net de 27/11/2026.
+- **Itens de exame do caso contínuo** (todos os que há até 2026): valor de um pedaço — 2023 2.ª F (pizza do José, está no 2.1), 2021 2.ª F (anfiteatro), 2020 Ép. esp. (parque), 2019 Ép. esp. (centro comercial), 2018 2.ª F (ilha); Último a Diminuir — 2025 1.ª F (piza dos primos), 2022 2.ª F (parque de campismo), 2020 2.ª F (Interrail), 2016 1.ª F (MaréFest). Em 2024 e 2026 não saiu caso contínuo.
+- **Exemplo dos resumos 2.0 e 2.1:** o bolo do Jacinto (24 €, chocolate 18 €, baunilha 6 € para ele; corte justo $P_1$ = 120° de chocolate); o Jerónimo gosta por igual dos dois sabores (acrescentado para o exemplo: escolhe $P_2$, 16 €).

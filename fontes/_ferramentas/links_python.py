@@ -1,7 +1,7 @@
 """Acrescenta (ou atualiza), a seguir a cada bloco de código Python dos diapositivos, um link que abre
 o programa na app «Python no navegador» (https://karlosgomes.github.io/apps-matematica/python/).
 O link usa o formato da app: #codigo=<base64 do texto em UTF-8>&nome=<nome.py>.
-Uso: python3 _ferramentas/links_python.py   (corre sobre os três ficheiros-fonte; é idempotente)"""
+Uso: python3 _ferramentas/links_python.py   (corre sobre os ficheiros-fonte; é idempotente)"""
 import base64, pathlib, re, urllib.parse
 
 APP = "https://karlosgomes.github.io/apps-matematica/python/"
@@ -10,6 +10,7 @@ FONTES = {
     "_fonte_licitacoes/_01_licitacoes_secretas_modelo.qmd": "licitacoes_secretas.py",
     "_fonte_ajuste/_02_ajuste_na_partilha_modelo.qmd": "ajuste_na_partilha.py",
     "_fonte_marcadores/_03_marcadores_modelo.qmd": "marcadores.py",
+    "_fonte_continuo/_05_divisor_selecionador_modelo.qmd": "divisor_selecionador.py",
 }
 BLOCO = re.compile(r"(```\{\.python[^}]*\}\n)(.*?)(\n```\n)((?:\n\[[^\n]*\{\.app-python[^\n]*\}\n)*)", re.S)
 

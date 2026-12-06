@@ -193,6 +193,8 @@ $p1: $azul; $p2: $vermelho; $p3: $laranja; $p4: $violeta;
 .reveal .slides section#indice { font-family: $palatino; text-align: center; }
 .reveal .slides section#indice > h1 { font-family: $palatino; color: #222; font-weight: 600; font-size: 46px; margin: 0; text-align: center; }
 .reveal #indice .indice { text-align: left; margin: 30px auto 0; width: 1100px; font-size: 34.5px; line-height: 1.7; }
+// dois capítulos lado a lado (desde o Capítulo 2, caso contínuo)
+.reveal #indice .indice:has(.topico + .topico) { width: 1480px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 50px; font-size: 30px; line-height: 1.6; }
 .reveal #indice .indice .topico { border-left: 5px solid #1d4ed8; padding: 4px 0 4px 24px; margin-bottom: 28px; }
 .reveal #indice .indice .nome-topico { margin: 0; font-size: 1.25em; font-weight: 600; color: #111; }
 .reveal #indice .indice .links-topico { margin: 0 0 4px; }
@@ -226,6 +228,10 @@ $p1: $azul; $p2: $vermelho; $p3: $laranja; $p4: $violeta;
 .reveal .lista-problemas .indice ol.duas-colunas li { break-inside: avoid; margin: 0 0 .55em; padding: 0; }
 .reveal .lista-problemas .indice a { color: $link-color; }
 
+
+// ---------- figuras do caso contínuo (SVG gerado por _fonte_continuo/figuras.py) ----------
+.reveal div.fig-continuo { text-align: center; margin: .2em 0; line-height: 0; }
+.reveal div.fig-continuo svg { display: inline-block; width: 100%; height: auto; }
 
 // MathJax 3 aumenta as fórmulas (~113 %) para igualar a altura-x da letra do texto: fica grande demais
 .reveal mjx-container[jax="CHTML"] { font-size: 100% !important; }

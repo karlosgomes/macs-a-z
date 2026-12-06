@@ -9,6 +9,7 @@ python3 _ferramentas/links_python.py
 python3 _fonte_licitacoes/tabela.py
 python3 _fonte_ajuste/tabela_aw.py
 python3 _fonte_marcadores/linhas.py
+python3 _fonte_continuo/figuras.py
 rm -rf _site
 quarto render
 rm -rf "${SITE:?}/libs"

@@ -1,0 +1,432 @@
+# O valor de um pedaço {#val .capitulo data-rotulo="2.0 · Resumo"}
+
+<!-- FICHEIRO GERADO: editar _fonte_continuo/_04_valor_modelo.qmd e correr python3 _fonte_continuo/figuras.py -->
+
+
+## Do discreto ao contínuo
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.cartao}
+[🏠 Caso discreto (Capítulo 1)]{.tcartao}
+Itens que **não se partem**: uma casa, um carro, doces. Cada item vai inteiro para alguém.
+:::
+::: {.cartao .verde .fragment}
+[🍰 Caso contínuo]{.tcartao}
+Um item que se pode **cortar em qualquer sítio**, em pedaços tão pequenos quanto se queira: um bolo, uma pizza, um terreno, o tempo.
+:::
+:::
+::: {.column width="50%" .centro}
+{{F:jac_bolo}}
+:::
+:::
+
+[Como cortar um bolo de forma justa, se cada um gosta de partes diferentes?]{.pergunta .fragment}
+
+## O sistema de valores
+
+::: {.columns}
+::: {.column width="42%" .centro}
+{{F:jac_bolo}}
+:::
+::: {.column width="58%" .texto-passo}
+O **Jacinto** e o **Jerónimo** compraram um bolo metade chocolate, metade baunilha, por **24 €**.
+
+Para o Jacinto, **25 %** do valor do bolo está na metade de baunilha e **75 %** na de chocolate:
+
+::: {.fragment}
+$$\text{baunilha: } 0{,}25\times 24 = 6\text{ €} \qquad \text{chocolate: } 0{,}75\times 24 = 18\text{ €}$$
+:::
+
+::: {.destaque .teal .fragment}
+É o **sistema de valores** do Jacinto: o valor que **ele** dá a cada parte. O do Jerónimo pode ser muito diferente, e cada um só conhece o seu.
+:::
+:::
+:::
+
+## As regras do jogo
+
+::: {.columns}
+::: {.column width="33%"}
+::: {.cartao .fragment}
+[🔒 Valores secretos]{.tcartao}
+Cada jogador tem o **seu** sistema de valores e não conhece o dos outros.
+:::
+:::
+::: {.column width="33%"}
+::: {.cartao .mostarda .fragment}
+[➕ Valores somam-se]{.tcartao}
+O valor de um pedaço é a **soma** dos valores das partes que o formam.
+:::
+:::
+::: {.column width="33%"}
+::: {.cartao .verde .fragment}
+[📐 Valor uniforme]{.tcartao}
+Dentro de cada zona, o valor reparte-se **por igual**: é proporcional ao **ângulo** (bolo, pizza) ou ao **comprimento** (sandwich, terreno).
+:::
+:::
+:::
+
+::: {.destaque .fragment}
+Num setor de $\alpha$ graus de uma metade que vale $V$: $\quad\text{valor} = \dfrac{\alpha}{180^\circ}\times V$
+:::
+
+## O valor de um pedaço · 1
+
+::: {.columns}
+::: {.column width="42%" .centro}
+{{F:jac_pedaco_c}}
+:::
+::: {.column width="58%" .texto-passo}
+O pedaço $P$ tem **$60^\circ$ de baunilha** e **$120^\circ$ de chocolate**. Quanto vale para o Jacinto?
+
+::: {.fragment}
+$$\frac{60}{180}\times 6 + \frac{120}{180}\times 18 = 2 + 12 = \mathbf{14\text{ €}}$$
+:::
+
+::: {.fragment}
+Em alternativa, com **frações da metade**: $60^\circ$ é $\tfrac13$ da baunilha e $120^\circ$ é $\tfrac23$ do chocolate: $\tfrac13\times 6 + \tfrac23\times 18 = 2 + 12$.
+:::
+
+::: {.destaque .teal .fragment}
+Metade do bolo **em tamanho**, mas mais de metade **em valor** (14 € de 24 €): tem muito chocolate.
+:::
+:::
+:::
+
+## O valor de um pedaço · 2
+
+::: {.columns}
+::: {.column width="42%" .centro}
+{{F:jac_pedaco_d}}
+:::
+::: {.column width="58%" .texto-passo}
+O pedaço $Q$ tem **$45^\circ$ de chocolate** e **$135^\circ$ de baunilha**. Quanto vale para o Jacinto?
+
+::: {.fragment}
+$$\frac{45}{180}\times 18 + \frac{135}{180}\times 6 = 4{,}5 + 4{,}5 = \mathbf{9\text{ €}}$$
+:::
+
+::: {.fragment}
+Em alternativa, com **frações da metade**: $45^\circ$ é $\tfrac14$ do chocolate e $135^\circ$ é $\tfrac34$ da baunilha: $\tfrac14\times 18 + \tfrac34\times 6 = 4{,}5 + 4{,}5$.
+:::
+:::
+:::
+
+## Parte justa
+
+::: {.columns}
+::: {.column width="42%" .centro}
+{{F:jac_justo}}
+:::
+::: {.column width="58%" .texto-passo}
+::: {.destaque .teal}
+Com $N$ jogadores, uma **parte justa** para um jogador é um pedaço que vale, **para ele**, pelo menos $\dfrac1N$ do total.
+:::
+
+::: {.fragment}
+Com 2 jogadores, uma parte justa para o Jacinto vale pelo menos $\tfrac12\times 24 = 12$ €. Como cortaria ele o bolo em **duas partes justas**?
+:::
+
+::: {.fragment}
+- $P_1$: $120^\circ$ de chocolate → $\frac{120}{180}\times 18 = 12$ €
+- $P_2$: o resto, $60^\circ$ de chocolate e a baunilha toda → $6 + 6 = 12$ €
+:::
+
+[Há muitas outras maneiras: basta que cada lado valha 12 € **para ele**.]{.pequeno .fragment}
+:::
+:::
+
+## Em resumo
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.cartao}
+[📊 Sistema de valores]{.tcartao}
+Quanto vale cada zona **para cada jogador** (em euros ou em percentagem).
+:::
+::: {.cartao .mostarda .fragment}
+[🧮 Valor de um pedaço]{.tcartao}
+Em cada zona, uma **regra de três** (ângulo ou comprimento); depois **soma-se**.
+:::
+:::
+::: {.column width="50%"}
+::: {.cartao .verde .fragment}
+[⚖️ Parte justa]{.tcartao}
+Um pedaço que vale, para quem o recebe, **pelo menos $\frac1N$** do total.
+:::
+::: {.destaque .teal .fragment}
+Nos métodos que se seguem (2.1 a 2.4), cada jogador só precisa de conhecer **o seu** sistema de valores, e todos recebem uma parte justa.
+:::
+:::
+:::
+
+
+# O valor de um pedaço — Problemas {#val-problemas .lista-problemas}
+
+```{=html}
+<div class="indice largo">
+  <p class="links-topico"><a href="#/val">Ver o resumo teórico</a></p>
+  <ol class="duas-colunas">
+    <li><a href="#/val-p1">A mousse da Angelina — metades e fatias</a></li>
+    <li><a href="#/val-p2">As fatias do Fred — três fatias, dois sabores</a></li>
+    <li><a href="#/val-p3">O anfiteatro — Exame 2021, 2.ª fase: o setor com maior receita</a></li>
+    <li><a href="#/val-p4">A ilha — Exame 2018, 2.ª fase: a amplitude do setor do Bruno</a></li>
+    <li><a href="#/val-p5">O centro comercial — Exame 2019, Época especial: a largura da parcela</a></li>
+    <li><a href="#/val-p6">O parque municipal — Exame 2020, Época especial: três frações do parque</a></li>
+  </ol>
+</div>
+```
+
+## Problema 1 · A mousse da Angelina [básico]{.etiqueta} {#val-p1}
+
+::: {.columns}
+::: {.column width="40%" .centro}
+{{F:ang_bolo}}
+:::
+::: {.column width="60%" .texto-passo}
+A **Angelina** e o **Brad** compraram uma mousse metade chocolate, metade framboesa, por **24 €**. A Angelina gosta **três vezes mais** de chocolate do que de framboesa.
+
+Qual o valor, para a Angelina, de:
+
+a) a metade de framboesa;
+b) a metade de chocolate;
+c) uma fatia de $60^\circ$ de framboesa;
+d) uma fatia de $45^\circ$ de chocolate?
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+:::
+
+## Problema 1 · Resolução
+
+::: {.columns}
+::: {.column width="40%" .centro}
+{{F:ang_fatias}}
+:::
+::: {.column width="60%" .texto-passo}
+«Três vezes mais»: o valor reparte-se em **4 partes iguais**, 1 para a framboesa e 3 para o chocolate.
+
+::: {.fragment}
+a) framboesa: $\tfrac14\times 24 = \mathbf{6}$ €
+b) chocolate: $\tfrac34\times 24 = \mathbf{18}$ €
+:::
+
+::: {.fragment}
+c) $\dfrac{60}{180}\times 6 = \mathbf{2}$ €
+d) $\dfrac{45}{180}\times 18 = \mathbf{4{,}50}$ €
+:::
+:::
+:::
+
+## Problema 2 · As fatias do Fred [básico]{.etiqueta} {#val-p2}
+
+::: {.columns}
+::: {.column width="40%" .centro}
+{{F:fred_bolo}}
+:::
+::: {.column width="60%" .texto-passo}
+O **Fred** comprou um bolo metade baunilha, metade morango, por **9 €**. Gosta **duas vezes mais** de baunilha do que de morango.
+
+Determina o valor, para o Fred, das fatias:
+
+- $S_1$: $60^\circ$ de morango;
+- $S_2$: $45^\circ$ de baunilha;
+- $S_3$: $30^\circ$ de morango e $40^\circ$ de baunilha.
+
+[Ficha «Partilha Equilibrada (caso contínuo)», ESA]{.fonte}
+:::
+:::
+
+## Problema 2 · Resolução
+
+::: {.columns}
+::: {.column width="42%" .centro}
+{{F:fred_fatias}}
+:::
+::: {.column width="58%" .texto-passo}
+«Duas vezes mais»: 3 partes, 1 para o morango e 2 para a baunilha. **Morango: 3 €**; **baunilha: 6 €**.
+
+::: {.fragment}
+$S_1 = \dfrac{60}{180}\times 3 = \mathbf{1}$ €
+
+$S_2 = \dfrac{45}{180}\times 6 = \mathbf{1{,}50}$ €
+:::
+
+::: {.fragment}
+$S_3 = \dfrac{30}{180}\times 3 + \dfrac{40}{180}\times 6 = 0{,}50 + 1{,}(3) \approx \mathbf{1{,}83}$ €
+:::
+:::
+:::
+
+## Problema 3 · O anfiteatro [exame]{.etiqueta} {#val-p3}
+
+::: {.columns}
+::: {.column width="34%" .centro}
+{{F:anf}}
+:::
+::: {.column width="66%" .texto-passo .compacto}
+Um anfiteatro aproximadamente circular, com o palco ao centro, está dividido em duas metades iguais: **Oeste** (a cinzento) e **Este**. O espetáculo esgotou e os bilhetes da metade Oeste foram vendidos a **um quarto** do valor dos da metade Este.
+
+Em cada opção está realçado um setor circular. Em qual se obtém **maior receita** de bilheteira?
+
+- **(A)** $110^\circ$ no Oeste
+- **(B)** $28^\circ$ no Este
+- **(C)** $40^\circ$ no Oeste e $20^\circ$ no Este
+- **(D)** $20^\circ$ no Oeste e $24^\circ$ no Este
+
+[Exame Nacional de MACS, 2021, 2.ª fase (adaptado)]{.fonte}
+:::
+:::
+
+## Problema 3 · As quatro opções
+
+::: {.columns}
+::: {.column width="25%" .centro}
+{{F:anf_A}}
+:::
+::: {.column width="25%" .centro}
+{{F:anf_B}}
+:::
+::: {.column width="25%" .centro}
+{{F:anf_C}}
+:::
+::: {.column width="25%" .centro}
+{{F:anf_D}}
+:::
+:::
+
+::: {.texto-passo}
+«Um quarto»: em 5 partes da receita, o **Oeste** fica com $\frac15$ e o **Este** com $\frac45$.
+
+::: {.fragment}
+::: {.columns}
+::: {.column width="50%"}
+- **(A)** $\frac{110}{180}\times\frac15 = \frac{110}{900}$
+- **(B)** $\frac{28}{180}\times\frac45 = \frac{112}{900}$
+:::
+::: {.column width="50%"}
+- **(C)** $\frac{40}{180}\times\frac15 + \frac{20}{180}\times\frac45 = \frac{120}{900}$
+- **(D)** $\frac{20}{180}\times\frac15 + \frac{24}{180}\times\frac45 = \frac{116}{900}$
+:::
+:::
+:::
+
+::: {.destaque .fragment}
+A maior receita é a da opção **(C)**: $\frac{120}{900}\approx 13{,}3\,\%$ da receita total.
+:::
+:::
+
+## Problema 4 · A ilha [exame]{.etiqueta} {#val-p4}
+
+::: {.columns}
+::: {.column width="38%" .centro}
+{{F:ilha}}
+:::
+::: {.column width="62%" .texto-passo .compacto}
+Três irmãos, a **Ana**, o **Bruno** e o **Carlos**, herdaram uma ilha aproximadamente circular, avaliada em **270 000 PRC**. A metade **sul** vale o **dobro** da metade **norte** (a cinzento). Cada um deve ficar com um setor que valha, para si, **um terço** do valor da ilha.
+
+A Ana traça um raio; o Bruno, no sentido dos ponteiros do relógio, traça outro raio e delimita um setor que considera justo. A parte a cinzento (norte) desse setor vale **15 000 PRC**.
+
+[Determina a amplitude total do setor delimitado pelo Bruno.]{.pergunta}
+
+[Exame Nacional de MACS, 2018, 2.ª fase (adaptado)]{.fonte}
+:::
+:::
+
+## Problema 4 · Resolução
+
+::: {.columns}
+::: {.column width="38%" .centro}
+{{F:ilha_sol}}
+:::
+::: {.column width="62%" .texto-passo}
+Norte: $\tfrac13\times 270\,000 = 90\,000$ PRC; sul: $180\,000$ PRC. O Bruno quer $\tfrac13$: **90 000 PRC**.
+
+::: {.fragment}
+- Norte: $\dfrac{15\,000}{90\,000}\times 180^\circ = 30^\circ$
+- Sul: falta $90\,000 - 15\,000 = 75\,000$ PRC → $\dfrac{75\,000}{180\,000}\times 180^\circ = 75^\circ$
+:::
+
+::: {.destaque .fragment}
+Amplitude do setor do Bruno: $30^\circ + 75^\circ = \mathbf{105^\circ}$.
+:::
+:::
+:::
+
+## Problema 5 · O centro comercial [exame]{.etiqueta} {#val-p5}
+
+{{F:cc}}
+
+::: {.texto-passo .compacto}
+Uma área comercial é arrendada por **1650 €** mensais e está dividida em três espaços: **E1** (10 m de largura, 40 % do valor), **E2** (12 m, 40 %) e **E3** (8 m, 20 %).
+
+A **Cristina** e o **Jorge** vão partilhá-la com uma linha perpendicular à rua, de modo que a parcela da Cristina (do lado de E1) tenha **o dobro** do valor da do Jorge.
+
+[Determina a largura, em metros, da parcela da Cristina.]{.pergunta}
+
+[Exame Nacional de MACS, 2019, Época especial (adaptado)]{.fonte}
+:::
+
+## Problema 5 · Resolução
+
+{{F:cc_sol}}
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+«O dobro»: Cristina $\tfrac23\times 1650 = \mathbf{1100}$ €; Jorge $\mathbf{550}$ €.
+
+::: {.fragment}
+E1 vale $0{,}4\times 1650 = 660$ €: falta à Cristina $1100 - 660 = 440$ € de **E2** (que vale 660 € em 12 m).
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+$$\frac{440}{660}\times 12 = 8\text{ m de E2}$$
+:::
+
+::: {.destaque .fragment}
+Largura da parcela da Cristina: $10 + 8 = \mathbf{18}$ m.
+:::
+:::
+:::
+
+## Problema 6 · O parque municipal [exame]{.etiqueta} {#val-p6}
+
+{{F:parque}}
+
+::: {.texto-passo .compacto}
+A **Paula**, o **Rui** e o **Xavier** vão limpar o parque, que precisa de **36 horas** de trabalho por semana. Cada um fica com uma fração que corresponde a **um terço** das horas. O parque tem duas zonas: **A** (2700 m) e **B** (900 m); a zona B precisa do **triplo** das horas da zona A.
+
+O parque é dividido em três frações retangulares por duas linhas perpendiculares à Rua do Parque: a Paula fica com a fração junto à Rua do Jardim (à esquerda), o Rui com a do meio e o Xavier com a restante.
+
+[Determina o comprimento de cada uma das três frações.]{.pergunta}
+
+[Exame Nacional de MACS, 2020, Época especial (adaptado)]{.fonte}
+:::
+
+## Problema 6 · Resolução
+
+{{F:parque_sol}}
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+«O triplo»: zona A $\tfrac14\times 36 = 9$ h; zona B $27$ h. Cada um: $12$ h.
+
+::: {.fragment}
+A Paula fica com a zona A toda (9 h) e mais **3 h** da zona B.
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+Na zona B, 27 h correspondem a 900 m:
+
+- 3 h → $\frac{3}{27}\times 900 = 100$ m
+- 12 h → $\frac{12}{27}\times 900 = 400$ m
+:::
+
+::: {.destaque .fragment}
+Paula: $2700 + 100 = \mathbf{2800}$ m · Rui: **400** m · Xavier: **400** m.
+:::
+:::
+:::
