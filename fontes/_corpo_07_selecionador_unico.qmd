@@ -169,6 +169,17 @@ print("Total para o Carlos:", round(total, 2))     # 22.67
 [▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyB2YWxvciBwb3IgZ3JhdSwgcGFyYSBvIENhcmxvczogYmF1bmlsaGEgMjQvMTgwLCBmcmFtYm9lc2EgMTIvMTgwIChlbSBldXJvcykKZGVmIGNhcmxvcyhiYXVuLCBmcmFtKToKICAgIHJldHVybiBiYXVuICogMjQgLyAxODAgKyBmcmFtICogMTIgLyAxODAKIyBwZWRhw6dvcyBkZSBjYWRhIGRpdmlzb3I6IChncmF1cyBkZSBiYXVuaWxoYSwgZ3JhdXMgZGUgZnJhbWJvZXNhKQphbmdlbGEgPSB7IkExIjogKDkwLCAxMCksICJBMiI6ICgwLCA0MCksICJBMyI6ICgwLCA0MCl9CmJvcmlzID0geyJCMSI6ICg3NSwgMCksICJCMiI6ICgxNSwgNDApLCAiQjMiOiAoMCwgNTApfQp0b3RhbCA9IDAKZm9yIHBlZGFjb3MgaW4gKGFuZ2VsYSwgYm9yaXMpOgogICAgbWVsaG9yID0gbWF4KHBlZGFjb3MsIGtleT1sYW1iZGEgcDogY2FybG9zKCpwZWRhY29zW3BdKSkKICAgIHByaW50KCJPIENhcmxvcyBlc2NvbGhlIiwgbWVsaG9yLCByb3VuZChjYXJsb3MoKnBlZGFjb3NbbWVsaG9yXSksIDIpKQogICAgdG90YWwgPSB0b3RhbCArIGNhcmxvcygqcGVkYWNvc1ttZWxob3JdKQpwcmludCgiVG90YWwgcGFyYSBvIENhcmxvczoiLCByb3VuZCh0b3RhbCwgMikpICAgICAjIDIyLjY3Cg%3D%3D&nome=selecionador_unico.py){.app-python target="_blank"}
 
 
+## Experimenta!
+
+::: {.texto-passo}
+Na app **Divisão Justa** (caso contínuo), com a Ângela, o Boris e o Carlos: escolhe o selecionador e quem corta primeiro, e vê as duas divisões e a seleção, com os valores de cada pedaço.
+
+O item pode ser um **bolo** (zonas em graus) ou uma **faixa** (sandwich, terreno), com até seis zonas e cinco jogadores.
+
+[↗ Abrir na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=csu&ex=0){.app-python target="_blank"}
+:::
+
+
 # Selecionador Único — Problemas {#su-problemas .lista-problemas}
 
 ```{=html}

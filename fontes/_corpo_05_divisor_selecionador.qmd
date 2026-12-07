@@ -146,6 +146,17 @@ Muda os valores do Jerónimo (por exemplo, chocolate 20 e baunilha 4) e vê que 
 :::
 
 
+## Experimenta!
+
+::: {.texto-passo}
+Na app **Divisão Justa** (caso contínuo), com o Jacinto e o Jerónimo: muda os gostos de cada um, troca o divisor e vê, passo a passo, o corte, a escolha e quanto vale cada parte para cada um.
+
+O item pode ser um **bolo** (zonas em graus) ou uma **faixa** (sandwich, terreno), com até seis zonas e cinco jogadores.
+
+[↗ Abrir na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=cds&ex=0){.app-python target="_blank"}
+:::
+
+
 # Divisor-Selecionador — Problemas {#ds-problemas .lista-problemas}
 
 ```{=html}

@@ -157,6 +157,17 @@ print("Divisor-Selecionador:", ordem[inicio:] + ordem[:inicio])
 [▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=b3JkZW0gPSBbIkFuYSIsICJCcnVubyIsICJDYXJsYSIsICJEaW9nbyIsICJFdmEiXQpkaW1pbnVlbSA9IFt7IkNhcmxhIiwgIkRpb2dvIn0sIHNldCgpLCB7IkJydW5vIn1dICAgICMgcXVlbSBkaW1pbnVpIGVtIGNhZGEgdm9sdGEKaW5pY2lvID0gMApmb3Igdm9sdGEsIGQgaW4gZW51bWVyYXRlKGRpbWludWVtLCBzdGFydD0xKToKICAgIGpvZ2Fkb3JlcyA9IG9yZGVtW2luaWNpbzpdICsgb3JkZW1bOmluaWNpb10gICAgICAgIyBhIHZvbHRhIGNvbWXDp2EgZW0gb3JkZW1baW5pY2lvXQogICAgcmVjZWJlID0gam9nYWRvcmVzWzBdICAgICAgICAgICAgICAgICAgICAgICAgICAgICAjIHNlIG5pbmd1w6ltIGRpbWludWlyLCBmaWNhIGNvbSBxdWVtIGNvcnRvdQogICAgZm9yIGogaW4gam9nYWRvcmVzWzE6XToKICAgICAgICBpZiBqIGluIGQ6CiAgICAgICAgICAgIHJlY2ViZSA9IGogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICMgbyDDumx0aW1vIGEgZGltaW51aXIKICAgIHByaW50KCJWb2x0YSIsIHZvbHRhLCBqb2dhZG9yZXMsICItPiIsIHJlY2ViZSkKICAgIGsgPSBvcmRlbS5pbmRleChyZWNlYmUpOyBvcmRlbS5yZW1vdmUocmVjZWJlKTsgaW5pY2lvID0gayAlIGxlbihvcmRlbSkKcHJpbnQoIkRpdmlzb3ItU2VsZWNpb25hZG9yOiIsIG9yZGVtW2luaWNpbzpdICsgb3JkZW1bOmluaWNpb10pCg%3D%3D&nome=ultimo_a_diminuir.py){.app-python target="_blank"}
 
 
+## Experimenta!
+
+::: {.texto-passo}
+Na app **Divisão Justa** (caso contínuo), com a sandwich XXL do Problema 3: muda a ordem (🎲) ou os gostos e vê, volta a volta, quem corta, quem diminui e quem recebe, até ao Divisor-Selecionador final.
+
+O item pode ser um **bolo** (zonas em graus) ou uma **faixa** (sandwich, terreno), com até seis zonas e cinco jogadores.
+
+[↗ Abrir na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=cud&ex=0){.app-python target="_blank"}
+:::
+
+
 # Último a Diminuir — Problemas {#ud-problemas .lista-problemas}
 
 ```{=html}

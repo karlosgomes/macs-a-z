@@ -196,6 +196,17 @@ Muda as declarações para {"Berta": {"P1"}, "Carla": {"P1"}}: o programa não e
 :::
 
 
+## Experimenta!
+
+::: {.texto-passo}
+Na app **Divisão Justa** (caso contínuo), com o impasse da Ana, da Berta e da Carla: muda quem divide ou os gostos de cada um e vê as declarações, as distribuições possíveis e, quando há impasse, como se junta e volta a dividir.
+
+O item pode ser um **bolo** (zonas em graus) ou uma **faixa** (sandwich, terreno), com até seis zonas e cinco jogadores.
+
+[↗ Abrir na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=cdu&ex=1){.app-python target="_blank"}
+:::
+
+
 # Divisor Único — Problemas {#du-problemas .lista-problemas}
 
 ```{=html}

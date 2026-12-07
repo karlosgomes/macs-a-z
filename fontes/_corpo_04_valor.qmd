@@ -149,6 +149,17 @@ Nos métodos que se seguem (2.1 a 2.4), cada jogador só precisa de conhecer **o
 :::
 
 
+## Experimenta!
+
+::: {.texto-passo}
+Na app **Divisão Justa** (caso contínuo), com o bolo do Jacinto: muda os valores de cada zona e o pedaço (onde começa e onde acaba) e vê as contas, para cada jogador. Também tem os itens de exame (anfiteatro, ilha, centro comercial, parque).
+
+O item pode ser um **bolo** (zonas em graus) ou uma **faixa** (sandwich, terreno), com até seis zonas e cinco jogadores.
+
+[↗ Abrir na app Divisão Justa](https://karlosgomes.github.io/apps-matematica/divisao-justa/#m=cval&ex=0){.app-python target="_blank"}
+:::
+
+
 # O valor de um pedaço — Problemas {#val-problemas .lista-problemas}
 
 ```{=html}
