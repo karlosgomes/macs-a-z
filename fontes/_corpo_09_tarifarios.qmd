@@ -1,0 +1,848 @@
+# Comparar propostas e tarifários {#tar .capitulo data-rotulo="3.1 · Resumo"}
+
+<!-- Escrito à mão (sem gerador). Capítulo 3 · Modelos Matemáticos em Finanças, 3.1 (2026-12-25, pedido do utilizador).
+     Problemas: itens de exame da compilação ~/…/MACS/2024_25/10CLH1/Modelos_Financeiros/modelos_financeiros.pdf.
+     As células Observable usam nomes com prefixo (tr…, t1…, t6…): o runtime é um só para o livro inteiro. -->
+
+## Escolher a proposta mais vantajosa
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.cartao}
+[🧾 O problema]{.tcartao}
+Há **duas ou mais propostas** (tarifários, promoções, alugueres, lojas) e uma **situação concreta**: tantos dias, tantos km, tantas pessoas.
+:::
+::: {.cartao .mostarda .fragment}
+[🧮 O que fazer]{.tcartao}
+
+1. Ler, em cada proposta, **o que se paga**: valor fixo, valor por unidade, descontos, taxas.
+2. **Calcular o custo de cada proposta** para a situação dada.
+3. **Comparar** e concluir.
+:::
+:::
+::: {.column width="50%"}
+::: {.destaque .teal .fragment}
+Nos exames pede-se sempre **o valor de cada proposta**, e não só qual é a melhor: a conclusão tem de vir acompanhada dos cálculos.
+:::
+::: {.destaque .coral .fragment}
+Cuidado com as **condições escondidas**: capacidade (quantas pessoas cabem), despesas não incluídas, promoções que não se acumulam, arredondamentos pedidos.
+:::
+:::
+:::
+
+## Custo fixo + custo por unidade
+
+::: {.columns}
+::: {.column width="40%" .texto-passo}
+Dois ginásios:
+
+- **A**: 20 € por mês **+ 3 € por aula**;
+- **B**: 50 € por mês, aulas sem limite.
+
+::: {.fragment}
+Com $n$ aulas num mês:
+$$A = 20 + 3n \qquad B = 50$$
+:::
+
+::: {.fragment}
+$20 + 3n = 50 \iff n = 10$
+:::
+
+::: {.destaque .teal .fragment}
+Até **10 aulas** compensa o A; a partir daí, o B. Com 10 aulas, custam o mesmo.
+:::
+:::
+::: {.column width="60%"}
+```{ojs}
+//| echo: false
+fmtPT = d => d.toLocaleString("pt-PT")
+viewof trN = Inputs.range([0, 20], {value: 6, step: 1, label: "Aulas no mês"})
+```
+```{ojs}
+//| echo: false
+trA = n => 20 + 3 * n
+Plot.plot({
+  width: 860, height: 430, marginTop: 40, marginRight: 50, marginLeft: 60, marginBottom: 50, style: {fontSize: "20px"},
+  x: {tickFormat: fmtPT, label: "aulas no mês →", domain: [0, 20]}, y: {tickFormat: fmtPT, label: "↑ custo (€)", domain: [0, 85], grid: true},
+  color: {domain: ["A", "B"], range: ["#1d4ed8", "#ea580c"]},
+  marks: [
+    Plot.line(d3.range(0, 21), {x: d => d, y: trA, stroke: () => "A", strokeWidth: 3}),
+    Plot.line([0, 20], {x: d => d, y: () => 50, stroke: () => "B", strokeWidth: 3}),
+    Plot.text([20], {x: d => d, y: trA, text: () => "A", dx: 10, textAnchor: "start", fill: "#1d4ed8", fontSize: 24, fontWeight: 700}),
+    Plot.text([20], {x: d => d, y: () => 50, text: () => "B", dx: 10, textAnchor: "start", fill: "#ea580c", fontSize: 24, fontWeight: 700}),
+    Plot.ruleX([trN], {stroke: "#64748b", strokeDasharray: "6 4"}),
+    Plot.dot([trN], {x: d => d, y: trA, fill: "#1d4ed8", r: 8}),
+    Plot.dot([trN], {x: d => d, y: () => 50, fill: "#ea580c", r: 8}),
+    Plot.text([trN], {x: d => d, y: () => 80, text: n => `A = ${trA(n)} €  ·  B = 50 €`, fontSize: 22, fontWeight: 700,
+      fill: n => trA(n) < 50 ? "#1d4ed8" : trA(n) > 50 ? "#ea580c" : "#16a34a"})
+  ]
+})
+```
+:::
+:::
+
+## Tarifário por escalões
+
+::: {.columns}
+::: {.column width="44%" .texto-passo}
+Tarifário da água de uma câmara municipal:
+
+| Consumo mensal | Preço por m³ |
+|:--|:-:|
+| primeiros 5 m³ | 0,50 € |
+| de 5 a 15 m³ | 1,00 € |
+| acima de 15 m³ | 2,00 € |
+
+::: {.fragment}
+Com **18 m³**, cada parte do consumo paga o preço do **seu** escalão:
+$$5\times 0{,}50 + 10\times 1{,}00 + 3\times 2{,}00 = 18{,}50\text{ €}$$
+:::
+
+::: {.destaque .coral .fragment}
+**Erro frequente:** $18\times 2{,}00 = 36$ €. O preço mais alto só se aplica aos m³ **acima** dos 15.
+:::
+:::
+::: {.column width="56%"}
+```{ojs}
+//| echo: false
+viewof trM = Inputs.range([0, 25], {value: 18, step: 1, label: "Consumo (m³)"})
+```
+```{ojs}
+//| echo: false
+trEsc = [{a: 0, b: 5, p: 0.5, cor: "#16a34a"}, {a: 5, b: 15, p: 1, cor: "#ea580c"}, {a: 15, b: 25, p: 2, cor: "#dc2626"}]
+trCusto = m => trEsc.reduce((s, e) => s + Math.max(0, Math.min(m, e.b) - e.a) * e.p, 0)
+trPartes = trEsc.filter(e => trM > e.a).map(e => `${Math.min(trM, e.b) - e.a} × ${e.p.toFixed(2).replace(".", ",")}`)
+Plot.plot({
+  width: 820, height: 400, marginTop: 40, marginLeft: 60, marginBottom: 50, style: {fontSize: "20px"},
+  x: {tickFormat: fmtPT, label: "consumo (m³) →", domain: [0, 25]}, y: {tickFormat: fmtPT, label: "↑ custo (€)", domain: [0, 40], grid: true},
+  marks: [
+    trEsc.map(e => Plot.line([e.a, e.b], {x: d => d, y: trCusto, stroke: e.cor, strokeWidth: 4})),
+    Plot.ruleX([trM], {stroke: "#64748b", strokeDasharray: "6 4"}),
+    Plot.dot([trM], {x: d => d, y: trCusto, fill: "#111", r: 8})
+  ]
+})
+```
+```{ojs}
+//| echo: false
+html`<p class="centro" style="font-size:26px">${trPartes.join(" + ") || "0"} = <b>${trCusto(trM).toFixed(2).replace(".", ",")} €</b></p>`
+```
+:::
+:::
+
+## Percentagens: descontos, aumentos e IVA
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao .verde}
+[⬇️ Desconto de $p\,\%$]{.tcartao}
+multiplica-se por $1 - \frac{p}{100}$. Exemplo: 15 % de desconto em 80 € → $80\times 0{,}85 = 68$ €.
+:::
+::: {.cartao .coral .fragment}
+[⬆️ Aumento de $p\,\%$ (IVA, taxas, juros)]{.tcartao}
+multiplica-se por $1 + \frac{p}{100}$. Exemplo: IVA a 23 % sobre 50 € → $50\times 1{,}23 = 61{,}50$ €.
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+**Que desconto foi feito?** Um artigo de 80 € passou a 68 €:
+$$\frac{80 - 68}{80} = 0{,}15 = 15\,\%$$
+:::
+
+::: {.destaque .coral .fragment}
+**Descontos seguidos não se somam:** 20 % e depois mais 10 % dá $0{,}80\times 0{,}90 = 0{,}72$, ou seja, **28 %** de desconto (e não 30 %).
+:::
+
+::: {.destaque .teal .fragment}
+**Preço sem IVA:** se o preço final é 61,50 € com IVA a 23 %, o preço base é $61{,}50 : 1{,}23 = 50$ €.
+:::
+:::
+:::
+
+## Linear ou exponencial?
+
+::: {.columns}
+::: {.column width="40%" .texto-passo}
+Algumas propostas trazem uma **fórmula com potências**, como $V = 100\times 1{,}2^n$: em cada dia, o valor **multiplica-se** por 1,2.
+
+::: {.fragment}
+Uma proposta **linear** soma sempre o mesmo: $V = 300 + 60n$.
+:::
+
+::: {.destaque .teal .fragment}
+A exponencial começa **abaixo** e pode compensar durante uns dias, mas acaba sempre por **disparar**. Por isso conta **quanto tempo** (ou quantos kg) está em causa.
+:::
+:::
+::: {.column width="60%"}
+```{ojs}
+//| echo: false
+viewof trD = Inputs.range([0, 15], {value: 5, step: 1, label: "Dias"})
+```
+```{ojs}
+//| echo: false
+trL = n => 300 + 60 * n
+trE = n => 100 * 1.2 ** n
+Plot.plot({
+  width: 820, height: 430, marginTop: 40, marginRight: 175, marginLeft: 70, marginBottom: 50, style: {fontSize: "20px"},
+  x: {tickFormat: fmtPT, label: "dias →", domain: [0, 15]}, y: {tickFormat: fmtPT, label: "↑ valor (€)", domain: [0, 1600], grid: true},
+  color: {domain: ["300 + 60n", "100 × 1,2ⁿ"], range: ["#1d4ed8", "#dc2626"]},
+  marks: [
+    Plot.line(d3.range(0, 15.01, 0.1), {x: d => d, y: trL, stroke: () => "300 + 60n", strokeWidth: 3}),
+    Plot.line(d3.range(0, 15.01, 0.1), {x: d => d, y: trE, stroke: () => "100 × 1,2ⁿ", strokeWidth: 3}),
+    Plot.text([15], {x: d => d, y: trL, text: () => "linear", dx: 10, textAnchor: "start", fill: "#1d4ed8", fontSize: 24, fontWeight: 700}),
+    Plot.text([15], {x: d => d, y: trE, text: () => "exponencial", dx: 10, textAnchor: "start", fill: "#dc2626", fontSize: 22, fontWeight: 700}),
+    Plot.ruleX([trD], {stroke: "#64748b", strokeDasharray: "6 4"}),
+    Plot.dot([trD], {x: d => d, y: trL, fill: "#1d4ed8", r: 8}),
+    Plot.dot([trD], {x: d => d, y: trE, fill: "#dc2626", r: 8}),
+    Plot.text([trD], {x: () => 7.5, y: () => 1500, fontSize: 22, fontWeight: 700,
+      text: n => `linear: ${trL(n)} €  ·  exponencial: ${trE(n).toFixed(2).replace(".", ",")} €`})
+  ]
+})
+```
+:::
+:::
+
+## Em Python: o preço com IVA
+
+::: {.columns}
+::: {.column width="58%"}
+```{.python}
+# preço com IVA a partir do preço base
+p = float(input("Qual é o preço base do artigo? "))
+iva = int(input("Taxa de IVA (6, 13 ou 23)? "))
+if iva == 6 or iva == 13 or iva == 23:
+    pf = p * (1 + iva / 100)
+    print("Preço com IVA:", round(pf, 2), "€")
+else:
+    print("Não existe a taxa de IVA de", iva, "%")
+```
+
+[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyBwcmXDp28gY29tIElWQSBhIHBhcnRpciBkbyBwcmXDp28gYmFzZQpwID0gZmxvYXQoaW5wdXQoIlF1YWwgw6kgbyBwcmXDp28gYmFzZSBkbyBhcnRpZ28%2FICIpKQppdmEgPSBpbnQoaW5wdXQoIlRheGEgZGUgSVZBICg2LCAxMyBvdSAyMyk%2FICIpKQppZiBpdmEgPT0gNiBvciBpdmEgPT0gMTMgb3IgaXZhID09IDIzOgogICAgcGYgPSBwICogKDEgKyBpdmEgLyAxMDApCiAgICBwcmludCgiUHJlw6dvIGNvbSBJVkE6Iiwgcm91bmQocGYsIDIpLCAi4oKsIikKZWxzZToKICAgIHByaW50KCJOw6NvIGV4aXN0ZSBhIHRheGEgZGUgSVZBIGRlIiwgaXZhLCAiJSIpCg%3D%3D&nome=preco_com_iva.py){.app-python target="_blank"}
+:::
+::: {.column width="42%" .texto-passo}
+Exemplo das Aprendizagens Essenciais de MACS (10.º ano), adaptado.
+
+::: {.fragment}
+Em Portugal continental, as taxas de IVA são **6 %** (reduzida), **13 %** (intermédia) e **23 %** (normal).
+:::
+
+::: {.fragment}
+**Experimenta mudar o programa:** em vez do preço base, pede o **preço final** e calcula o preço sem IVA (divide por $1 + \frac{\text{iva}}{100}$).
+:::
+:::
+:::
+
+## Em resumo
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.cartao}
+[📏 Fixo + por unidade]{.tcartao}
+$\text{custo} = \text{fixo} + \text{preço}\times n$: no gráfico, uma reta. Duas propostas destas trocam de posição num ponto.
+:::
+::: {.cartao .mostarda .fragment}
+[🪜 Escalões]{.tcartao}
+Cada parte paga o preço **do seu escalão**; somam-se as partes.
+:::
+:::
+::: {.column width="50%"}
+::: {.cartao .verde .fragment}
+[％ Percentagens]{.tcartao}
+Desconto: $\times\left(1 - \frac{p}{100}\right)$. Aumento: $\times\left(1 + \frac{p}{100}\right)$. Descontos seguidos multiplicam-se.
+:::
+::: {.destaque .teal .fragment}
+**Decidir** = calcular o custo de **cada** proposta para a situação dada, apresentar os valores e concluir.
+:::
+:::
+:::
+
+
+# Comparar propostas e tarifários — Problemas {#tar-problemas .lista-problemas}
+
+```{=html}
+<div class="indice largo">
+  <p class="links-topico"><a href="#/tar">Ver o resumo teórico</a></p>
+  <ol class="duas-colunas">
+    <li><a href="#/tar-p1">O CineJov — Exame 2017, Época especial: bilhetes diários ou passe?</a></li>
+    <li><a href="#/tar-p2">O parque de diversões — Exame 2017, 1.ª fase: duas promoções</a></li>
+    <li><a href="#/tar-p3">O aluguer de automóveis — Exame 2018, Época especial: dois carros ou um?</a></li>
+    <li><a href="#/tar-p4">As bicicletas BEA — Exame 2020, Época especial: um tarifário por escalões</a></li>
+    <li><a href="#/tar-p5">A peça de teatro — Exame 2018, 2.ª fase: linear ou exponencial?</a></li>
+    <li><a href="#/tar-p6">A rádio OnOfff — Exame 2021, Época especial: portes por escalões ou exponenciais?</a></li>
+  </ol>
+</div>
+```
+
+## Problema 1 · O CineJov [exame]{.etiqueta} {#tar-p1}
+
+::: {.columns}
+::: {.column width="46%"}
+| Tipo de bilhete | | Preço |
+|:--|:--|:-:|
+| **Diário** | de 2.ª a 6.ª feira | 12 € |
+| | sábado ou domingo | 16 € |
+| **Passe** | válido só para o fim de semana | 24 € |
+| | válido para todos os dias | 74 € |
+:::
+::: {.column width="54%" .texto-passo}
+O CineJov decorre de segunda-feira a domingo. O preço dos bilhetes varia de acordo com o tipo de bilhete e com o dia da semana.
+
+Dois amigos pretendem ir ao CineJov. Um deles pretende comprar bilhetes para **4 dias úteis** e o **passe para o fim de semana**; o outro pretende comprar bilhetes para os **5 dias úteis** e para o **sábado**.
+
+[Averigua, para cada um dos dois amigos, se a compra do passe válido para todos os dias do CineJov é vantajosa.]{.pergunta}
+
+[Exame Nacional de MACS, 2017, Época especial (adaptado)]{.fonte}
+:::
+:::
+
+## Problema 1 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[🎬 1.º amigo]{.tcartao}
+4 dias úteis e o passe do fim de semana:
+$$4\times 12 + 24 = 72\text{ €}$$
+:::
+::: {.destaque .fragment}
+$72 < 74$: o passe para todos os dias **não é vantajoso**.
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+::: {.cartao .verde}
+[🎬 2.º amigo]{.tcartao}
+5 dias úteis e o sábado:
+$$5\times 12 + 16 = 76\text{ €}$$
+:::
+:::
+::: {.destaque .teal .fragment}
+$76 > 74$: para este amigo, o passe para todos os dias **é vantajoso** (poupa 2 €), e ainda pode ir no domingo.
+:::
+:::
+:::
+
+## Problema 1 · Explora
+
+::: {.texto-passo}
+Escolhe os dias em que vais ao CineJov e compara a forma mais barata de comprar bilhetes avulsos com o passe de 74 €.
+:::
+
+```{ojs}
+//| echo: false
+viewof t1Dias = Inputs.checkbox(["2.ª", "3.ª", "4.ª", "5.ª", "6.ª", "sábado", "domingo"], {value: ["2.ª", "3.ª", "4.ª", "5.ª", "6.ª", "sábado"], label: "Dias"})
+```
+```{ojs}
+//| echo: false
+t1 = {
+  const uteis = t1Dias.filter(d => d.endsWith("ª")).length, fds = t1Dias.length - uteis
+  const fdsMin = Math.min(16 * fds, fds > 0 ? 24 : 0)
+  const avulso = 12 * uteis + fdsMin
+  const como = [uteis ? `${uteis} × 12` : null, fds ? (16 * fds <= 24 ? `${fds} × 16` : "24 (passe do fim de semana)") : null].filter(x => x)
+  return {avulso, como}
+}
+html`<div class="ojs-tabela centro" style="font-size:30px; margin-top:1em">
+<p style="font-size:30px">Bilhetes avulsos (a forma mais barata): ${t1.como.join(" + ") || "0"} = <b>${t1.avulso} €</b></p>
+<p style="font-size:30px">Passe para todos os dias: <b>74 €</b></p>
+<p style="font-size:34px; font-weight:700; color:${t1.avulso > 74 ? "#16a34a" : "#1d4ed8"}">${t1.avulso > 74 ? `O passe compensa: poupas ${t1.avulso - 74} €.` : t1.avulso === 74 ? "Custa o mesmo." : `O passe não compensa (custa mais ${74 - t1.avulso} €).`}</p>
+</div>`
+```
+
+## Problema 2 · O parque de diversões [exame]{.etiqueta} {#tar-p2}
+
+::: {.columns}
+::: {.column width="42%"}
+| Bilhete | Preço por pessoa |
+|:--|:-:|
+| Geral (11 aos 64 anos) | 27 € |
+| Júnior (5 aos 10 anos) | 19 € |
+| Sénior (> 64 anos) | 19 € |
+| Infantil (≤ 4 anos) | Grátis |
+:::
+::: {.column width="58%" .texto-passo .compacto}
+O Manuel está a organizar uma visita ao parque de diversões. Pretende comprar bilhetes para **3 adultos**, com idades inferiores a 50 anos, e para **3 crianças**, com idades compreendidas entre os 8 e os 10 anos. Na tabela, reproduz-se o preçário disponível na bilheteira.
+
+O Manuel dispõe de duas promoções, **não acumuláveis** entre si.
+
+- **Promoção 1** – Bilhete Familiar, válido na compra simultânea de 2 bilhetes Gerais e de 2 ou 3 bilhetes Juniores, com o bilhete Geral vendido a 25 euros e o bilhete Júnior vendido a 16 euros.
+- **Promoção 2** – 15 % de desconto se efetuar a compra dos bilhetes online.
+
+[Qual das duas promoções será mais vantajosa para o Manuel?]{.pergunta}
+
+[Exame Nacional de MACS, 2017, 1.ª fase (adaptado)]{.fonte}
+:::
+:::
+
+## Problema 2 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+3 adultos com menos de 50 anos → bilhete **Geral**; 3 crianças de 8 a 10 anos → bilhete **Júnior**.
+
+::: {.cartao .fragment}
+[🎟️ Promoção 1]{.tcartao}
+O Bilhete Familiar só abrange **2** Gerais: o 3.º adulto paga o preço normal.
+$$\underbrace{2\times 25 + 3\times 16}_{\text{Bilhete Familiar}} + \underbrace{27}_{\text{3.º adulto}} = 125\text{ €}$$
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.cartao .verde .fragment}
+[💻 Promoção 2]{.tcartao}
+Sem promoção: $3\times 27 + 3\times 19 = 138$ €.
+$$138\times 0{,}85 = 117{,}30\text{ €}$$
+:::
+::: {.destaque .teal .fragment}
+$117{,}30 < 125$: a **Promoção 2** é a mais vantajosa (poupa 7,70 € em relação à Promoção 1).
+:::
+:::
+:::
+
+## Problema 2 · Explora
+
+::: {.columns}
+::: {.column width="38%" .texto-passo}
+O que acontece com **outro grupo** ou **outro desconto online**?
+
+```{ojs}
+//| echo: false
+viewof t2 = Inputs.form({
+  a: Inputs.range([2, 6], {value: 3, step: 1, label: "Adultos"}),
+  j: Inputs.range([2, 3], {value: 3, step: 1, label: "Crianças"}),
+  p: Inputs.range([0, 20], {value: 15, step: 1, label: "Desconto online (%)"})
+})
+```
+
+::: {.destaque .teal}
+A Promoção 1 poupa um valor **fixo**; a Promoção 2 poupa uma **percentagem**, que cresce com o total.
+:::
+:::
+::: {.column width="62%"}
+```{ojs}
+//| echo: false
+t2c = {
+  const normal = 27 * t2.a + 19 * t2.j
+  return [
+    {p: "Sem promoção", v: normal},
+    {p: "Promoção 1", v: 2 * 25 + t2.j * 16 + (t2.a - 2) * 27},
+    {p: "Promoção 2", v: Math.round(normal * (1 - t2.p / 100) * 100) / 100}
+  ]
+}
+t2min = Math.min(t2c[1].v, t2c[2].v)
+Plot.plot({
+  width: 900, height: 380, marginTop: 40, marginLeft: 190, marginRight: 120, style: {fontSize: "22px"},
+  x: {tickFormat: fmtPT, label: "custo (€) →", domain: [0, 240], grid: true}, y: {tickFormat: fmtPT, label: null, domain: t2c.map(d => d.p)},
+  marks: [
+    Plot.barX(t2c, {x: "v", y: "p", fill: d => d.p === "Sem promoção" ? "#cbd5e1" : d.v === t2min ? "#16a34a" : "#93c5fd"}),
+    Plot.text(t2c, {x: "v", y: "p", text: d => d.v.toFixed(2).replace(".", ",") + " €", dx: 10, textAnchor: "start", fontWeight: 700, fontSize: 24})
+  ]
+})
+```
+:::
+:::
+
+## Problema 3 · O aluguer de automóveis [exame]{.etiqueta} {#tar-p3}
+
+::: {.texto-passo}
+Para se deslocar à festa do município de Fonte Melo, a família Silva consultou uma empresa de aluguer de automóveis. Na tabela seguinte, apresentam-se as condições de aluguer propostas pela empresa.
+
+| Automóvel | Capacidade (n.º de passageiros) | Consumo (n.º de litros\* / 100 km) | Aluguer por dia (euros) |
+|:-:|:-:|:-:|:-:|
+| Tipo 1 | 4 | 4,7 | 40 |
+| Tipo 2 | 7 | 6,8 | 85 |
+
+[\* Admite que o preço do litro de combustível é 1,3 €.]{.pequeno}
+
+A família Silva é composta por **cinco pessoas**, das quais **duas** possuem carta de condução. A família prevê fazer deslocações durante **6 dias** e percorrer uma distância total de **1300 km**.
+
+[Que tipo(s) de automóvel alugou a família, sabendo-se que optou pela proposta mais económica?]{.pergunta}
+
+Na tua resposta, apresenta os custos associados ao aluguer de automóveis do Tipo 1 e do Tipo 2.
+
+[Exame Nacional de MACS, 2018, Época especial (adaptado)]{.fonte}
+:::
+
+## Problema 3 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+São **5 pessoas** e o Tipo 1 só leva 4: são precisos **dois** automóveis do Tipo 1 (há dois condutores), e cada um faz os 1300 km.
+
+::: {.cartao .fragment}
+[🚗🚗 Dois automóveis do Tipo 1]{.tcartao}
+aluguer: $2\times 6\times 40 = 480$ €
+
+combustível: $2\times 1300\times \dfrac{4{,}7}{100} = 122{,}2$ L → $122{,}2\times 1{,}3 = 158{,}86$ €
+
+total: $480 + 158{,}86 = \mathbf{638{,}86}$ €
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.cartao .verde .fragment}
+[🚐 Um automóvel do Tipo 2]{.tcartao}
+aluguer: $6\times 85 = 510$ €
+
+combustível: $1300\times \dfrac{6{,}8}{100} = 88{,}4$ L → $88{,}4\times 1{,}3 = 114{,}92$ €
+
+total: $510 + 114{,}92 = \mathbf{624{,}92}$ €
+:::
+::: {.destaque .teal .fragment}
+$624{,}92 < 638{,}86$: a família alugou **um automóvel do Tipo 2**.
+:::
+:::
+:::
+
+## Problema 3 · Explora
+
+::: {.columns}
+::: {.column width="34%" .texto-passo}
+Com **outra viagem**, a escolha seria a mesma?
+
+```{ojs}
+//| echo: false
+viewof t3 = Inputs.form({
+  d: Inputs.range([1, 10], {value: 6, step: 1, label: "Dias"}),
+  k: Inputs.range([0, 2500], {value: 1300, step: 50, label: "Distância (km)"})
+})
+```
+
+```{ojs}
+//| echo: false
+t3T1 = k => 2 * t3.d * 40 + 2 * k * 0.047 * 1.3
+t3T2 = k => t3.d * 85 + k * 0.068 * 1.3
+t3x = 5 * t3.d / (2 * 0.047 * 1.3 - 0.068 * 1.3)
+html`<p style="font-size:26px">Tipo 1 (dois): <b>${t3T1(t3.k).toFixed(2).replace(".", ",")} €</b><br>Tipo 2: <b>${t3T2(t3.k).toFixed(2).replace(".", ",")} €</b></p>
+<p style="font-size:24px; color:#16a34a; font-weight:700">Em ${t3.d} dias, o Tipo 2 compensa a partir de ${Math.round(t3x)} km.</p>`
+```
+:::
+::: {.column width="66%"}
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 960, height: 520, marginTop: 40, marginRight: 190, marginLeft: 70, marginBottom: 50, style: {fontSize: "20px"},
+  x: {tickFormat: fmtPT, label: "distância (km) →", domain: [0, 2500]}, y: {tickFormat: fmtPT, label: "↑ custo (€)", domain: [0, 1600], grid: true},
+  color: {domain: ["dois do Tipo 1", "um do Tipo 2"], range: ["#1d4ed8", "#ea580c"]},
+  marks: [
+    Plot.line([0, 2500], {x: d => d, y: t3T1, stroke: () => "dois do Tipo 1", strokeWidth: 3}),
+    Plot.line([0, 2500], {x: d => d, y: t3T2, stroke: () => "um do Tipo 2", strokeWidth: 3}),
+    Plot.text([2500], {x: d => d, y: t3T1, text: () => "dois do Tipo 1", dx: 10, textAnchor: "start", fill: "#1d4ed8", fontSize: 24, fontWeight: 700, dy: -14}),
+    Plot.text([2500], {x: d => d, y: t3T2, text: () => "um do Tipo 2", dx: 10, textAnchor: "start", fill: "#ea580c", fontSize: 24, fontWeight: 700, dy: 14}),
+    Plot.ruleX([t3.k], {stroke: "#64748b", strokeDasharray: "6 4"}),
+    Plot.dot([t3.k], {x: d => d, y: t3T1, fill: "#1d4ed8", r: 8}),
+    Plot.dot([t3.k], {x: d => d, y: t3T2, fill: "#ea580c", r: 8})
+  ]
+})
+```
+:::
+:::
+
+## Problema 4 · As bicicletas BEA [exame]{.etiqueta} {#tar-p4}
+
+::: {.columns}
+::: {.column width="16%" .centro}
+[🚲]{style="font-size:4em"}
+:::
+::: {.column width="84%" .texto-passo .compacto}
+O programa de aluguer das BEA, bicicletas elétricas de Avelares, permite o aluguer mensal de bicicletas com adesão ao tarifário BÓNUS100+. As condições do tarifário são as seguintes:
+
+- **5 cêntimos por quilómetro**, até aos primeiros 100 quilómetros mensais;
+- uma **redução de 20 %** no custo por quilómetro **a cada 100 quilómetros**, após os primeiros 100 quilómetros.
+
+Por exemplo, se uma BEA for utilizada num mês para percorrer 250 quilómetros, o utilizador paga os primeiros 100 quilómetros a 5 cêntimos por quilómetro, mas os quilómetros percorridos para além dos 100 e não acima dos 200 terão uma redução de 20 % no custo por quilómetro. Volta a haver uma nova redução de 20 % no custo por quilómetro para os quilómetros percorridos acima dos 200.
+
+O Xavier pretende utilizar uma BEA para ir para a escola e voltar durante **22 dias**. A distância entre a escola e a casa do Xavier é **6,5 quilómetros**.
+
+[Determina o valor que o Xavier terá de pagar.]{.pergunta}
+
+Apresenta o resultado em euros, com arredondamento às centésimas.
+
+[Exame Nacional de MACS, 2020, Época especial (adaptado)]{.fonte}
+:::
+:::
+
+## Problema 4 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+Ida e volta em 22 dias: $22\times 2\times 6{,}5 = \mathbf{286}$ km.
+
+::: {.fragment}
+Preço por km em cada escalão (cada redução de 20 % multiplica por 0,8):
+
+| Quilómetros | Preço por km |
+|:--|:-:|
+| até 100 | 0,05 € |
+| de 100 a 200 | $0{,}05\times 0{,}8 = 0{,}04$ € |
+| acima de 200 | $0{,}04\times 0{,}8 = 0{,}032$ € |
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+Os 286 km dividem-se em **100 + 100 + 86**:
+$$100\times 0{,}05 + 100\times 0{,}04 + 86\times 0{,}032$$
+$$= 5 + 4 + 2{,}752 = 11{,}752$$
+:::
+
+::: {.destaque .teal .fragment}
+O Xavier terá de pagar **11,75 €**.
+:::
+
+::: {.destaque .coral .fragment}
+A segunda redução é 20 % de **0,04** (e não de 0,05): os 86 km pagam 0,032 € por km, e não 0,03 €.
+:::
+:::
+:::
+
+## Problema 4 · Explora
+
+::: {.columns}
+::: {.column width="34%" .texto-passo}
+```{ojs}
+//| echo: false
+viewof t4k = Inputs.range([0, 500], {value: 286, step: 1, label: "Distância (km)"})
+```
+
+```{ojs}
+//| echo: false
+t4esc = d3.range(5).map(i => ({a: 100 * i, b: 100 * (i + 1), p: 0.05 * 0.8 ** i}))
+t4custo = k => t4esc.reduce((s, e) => s + Math.max(0, Math.min(k, e.b) - e.a) * e.p, 0)
+t4cor = ["#16a34a", "#ea580c", "#dc2626", "#7c3aed", "#db2777"]
+html`<div style="font-size:24px">${t4esc.filter(e => t4k > e.a).map((e, i) => html`<p style="margin:.2em 0; color:${t4cor[i]}">${Math.min(t4k, e.b) - e.a} km × ${e.p.toFixed(4).replace(/0+$/, "").replace(".", ",")} €</p>`)}
+<p style="font-size:28px; font-weight:700">total: ${t4custo(t4k).toFixed(2).replace(".", ",")} €</p></div>`
+```
+:::
+::: {.column width="66%"}
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 960, height: 520, marginTop: 40, marginLeft: 70, marginBottom: 50, style: {fontSize: "20px"},
+  x: {tickFormat: fmtPT, label: "distância no mês (km) →", domain: [0, 500]}, y: {tickFormat: fmtPT, label: "↑ custo (€)", domain: [0, 20], grid: true},
+  marks: [
+    t4esc.map((e, i) => Plot.line([e.a, e.b], {x: d => d, y: t4custo, stroke: t4cor[i], strokeWidth: 4})),
+    Plot.ruleX([t4k], {stroke: "#64748b", strokeDasharray: "6 4"}),
+    Plot.dot([t4k], {x: d => d, y: t4custo, fill: "#111", r: 8}),
+    Plot.text(t4esc, {x: e => (e.a + e.b) / 2, y: e => t4custo(e.a) + 3.2, text: e => e.p.toFixed(4).replace(/0+$/, "").replace(".", ",") + " €/km",
+      fill: (e, i) => t4cor[i], fontSize: 18, fontWeight: 700})
+  ]
+})
+```
+:::
+:::
+
+## Problema 5 · A peça de teatro [exame]{.etiqueta} {#tar-p5}
+
+::: {.texto-passo}
+A peça de teatro estreou num espaço alugado para o efeito. Antes de celebrar o contrato de aluguer, o diretor da companhia de teatro teve de optar entre duas propostas, A e B, apresentadas pelo proprietário do espaço.
+:::
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.cartao}
+[Proposta A]{.tcartao}
+
+- Paga 420 € por cada dia de aluguer, acrescidos de um valor fixo de 4800 €.
+- As despesas com água e eletricidade estão incluídas.
+:::
+:::
+::: {.column width="50%"}
+::: {.cartao .mostarda}
+[Proposta B]{.tcartao}
+
+- O valor total a pagar pelo período de aluguer, em euros, arredondado às unidades, é dado por $V = 3000\times 1{,}14^n - 3000$, em que $n$ é o número de dias de aluguer.
+- As despesas com água e eletricidade não estão incluídas.
+:::
+:::
+:::
+
+::: {.texto-passo}
+O espaço foi alugado por um período de **10 dias**. Admite que as despesas com água e eletricidade perfazem **71 € por dia**. O diretor da companhia optou pela proposta B.
+
+[Terá sido a decisão mais económica?]{.pergunta}
+
+Caso procedas a arredondamentos nos cálculos intermédios, conserva, exatamente, quatro casas decimais.
+
+[Exame Nacional de MACS, 2018, 2.ª fase (adaptado)]{.fonte}
+:::
+
+## Problema 5 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[Proposta A (água e eletricidade incluídas)]{.tcartao}
+$$420\times 10 + 4800 = \mathbf{9000}\text{ €}$$
+:::
+::: {.cartao .mostarda .fragment}
+[Proposta B]{.tcartao}
+$1{,}14^{10}\approx 3{,}7072$
+
+$V = 3000\times 3{,}7072 - 3000 = 8121{,}6 \approx 8122$ €
+
+água e eletricidade: $71\times 10 = 710$ €
+
+total: $8122 + 710 = \mathbf{8832}$ €
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.destaque .teal .fragment}
+$8832 < 9000$: **sim**, a proposta B foi a mais económica (menos 168 €).
+:::
+
+::: {.destaque .coral .fragment}
+Não esquecer as despesas com **água e eletricidade**, que só a proposta B não inclui.
+:::
+:::
+:::
+
+## Problema 5 · Explora
+
+::: {.columns}
+::: {.column width="34%" .texto-passo}
+E se o aluguer fosse **mais longo**?
+
+```{ojs}
+//| echo: false
+viewof t5n = Inputs.range([1, 14], {value: 10, step: 1, label: "Dias"})
+```
+
+```{ojs}
+//| echo: false
+t5A = n => 420 * n + 4800
+t5B = n => Math.round(3000 * 1.14 ** n - 3000) + 71 * n
+html`<p style="font-size:26px">A: <b>${t5A(t5n)} €</b><br>B (com água e eletricidade): <b>${t5B(t5n)} €</b></p>
+<p style="font-size:26px; font-weight:700; color:${t5B(t5n) < t5A(t5n) ? "#ea580c" : "#1d4ed8"}">Mais económica: proposta ${t5B(t5n) < t5A(t5n) ? "B" : "A"}</p>`
+```
+
+::: {.destaque .teal}
+A proposta B só compensa até aos **10 dias**: com 11, já custa mais 1040 €.
+:::
+:::
+::: {.column width="66%"}
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 960, height: 520, marginTop: 40, marginRight: 50, marginLeft: 80, marginBottom: 50, style: {fontSize: "20px"},
+  x: {tickFormat: fmtPT, label: "dias de aluguer →", domain: [0.5, 14.5], ticks: d3.range(1, 15)}, y: {tickFormat: fmtPT, label: "↑ custo (€)", domain: [0, 20000], grid: true},
+  color: {domain: ["A", "B"], range: ["#1d4ed8", "#ea580c"]},
+  marks: [
+    Plot.line(d3.range(1, 15), {x: d => d, y: t5A, stroke: () => "A", strokeWidth: 2, strokeOpacity: .5}),
+    Plot.line(d3.range(1, 15), {x: d => d, y: t5B, stroke: () => "B", strokeWidth: 2, strokeOpacity: .5}),
+    Plot.dot(d3.range(1, 15), {x: d => d, y: t5A, fill: () => "A", r: d => d === t5n ? 9 : 5}),
+    Plot.dot(d3.range(1, 15), {x: d => d, y: t5B, fill: () => "B", r: d => d === t5n ? 9 : 5}),
+    Plot.text([14], {x: d => d, y: t5A, text: () => "A", dx: 10, textAnchor: "start", fill: "#1d4ed8", fontSize: 24, fontWeight: 700}),
+    Plot.text([14], {x: d => d, y: t5B, text: () => "B", dx: 10, textAnchor: "start", fill: "#ea580c", fontSize: 24, fontWeight: 700}),
+    Plot.ruleX([t5n], {stroke: "#64748b", strokeDasharray: "6 4"})
+  ]
+})
+```
+:::
+:::
+
+## Problema 6 · A rádio OnOfff [exame]{.etiqueta} {#tar-p6}
+
+::: {.texto-passo}
+A rádio OnOfff é uma rádio local que transmite através da Internet. O departamento de compras vai adquirir novos equipamentos e, para garantir o menor custo, o chefe do departamento analisou duas alternativas.
+:::
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.cartao}
+[Alternativa 1 · compra online a empresa nacional]{.tcartao}
+Valor do equipamento: **4500 euros**
+
+Preço dos portes de acordo com a massa da encomenda:
+
+- 5 euros até 10 kg;
+- 3 euros por cada 10 kg, após os primeiros 10 kg.
+
+[Por exemplo, se a encomenda tiver 14 kg, os portes custam 8 euros (5 euros pelos primeiros 10 kg, mais 3 euros pela massa acima dos 10 kg e não acima dos 20 kg).]{.pequeno}
+:::
+:::
+::: {.column width="50%"}
+::: {.cartao .mostarda}
+[Alternativa 2 · compra online a empresa estrangeira]{.tcartao}
+Valor do equipamento: **4000 euros**
+
+Preço dos portes: $20\times 1{,}03^n$, em que $n$ é a massa da encomenda, em quilogramas.
+:::
+:::
+:::
+
+::: {.texto-passo}
+Admite que a massa prevista da encomenda é **73 kg**. [Indica qual das alternativas será, monetariamente, mais vantajosa.]{.pergunta}
+
+Apresenta o custo de cada alternativa, com arredondamento às centésimas; caso procedas a arredondamentos nos cálculos intermédios, conserva três casas decimais.
+
+[Exame Nacional de MACS, 2021, Época especial (adaptado)]{.fonte}
+:::
+
+## Problema 6 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[Alternativa 1]{.tcartao}
+Primeiros 10 kg: **5 €**. Restam $73 - 10 = 63$ kg: são **7** blocos de 10 kg (o último incompleto, de 3 kg, também paga) → $7\times 3 = 21$ €.
+
+portes: $5 + 21 = 26$ €
+
+total: $4500 + 26 = \mathbf{4526{,}00}$ €
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.cartao .mostarda .fragment}
+[Alternativa 2]{.tcartao}
+$1{,}03^{73}\approx 8{,}652$
+
+portes: $20\times 8{,}652 = 173{,}04$ €
+
+total: $4000 + 173{,}04 = \mathbf{4173{,}04}$ €
+:::
+::: {.destaque .teal .fragment}
+$4173{,}04 < 4526{,}00$: a **Alternativa 2** é a mais vantajosa.
+:::
+:::
+:::
+
+## Problema 6 · Explora
+
+::: {.columns}
+::: {.column width="34%" .texto-passo}
+E se a encomenda fosse **mais pesada**?
+
+```{ojs}
+//| echo: false
+viewof t6m = Inputs.range([1, 130], {value: 73, step: 1, label: "Massa (kg)"})
+```
+
+```{ojs}
+//| echo: false
+t6P1 = m => m <= 10 ? 5 : 5 + 3 * Math.ceil((m - 10) / 10)
+t6A1 = m => 4500 + t6P1(m)
+t6A2 = m => 4000 + 20 * 1.03 ** m
+html`<p style="font-size:26px">Alternativa 1: <b>${t6A1(t6m).toFixed(2).replace(".", ",")} €</b><br>Alternativa 2: <b>${t6A2(t6m).toFixed(2).replace(".", ",")} €</b></p>
+<p style="font-size:26px; font-weight:700; color:${t6A2(t6m) < t6A1(t6m) ? "#ea580c" : "#1d4ed8"}">Mais vantajosa: Alternativa ${t6A2(t6m) < t6A1(t6m) ? 2 : 1}</p>`
+```
+
+::: {.destaque .teal}
+Os portes exponenciais passam a pesar mais do que os 500 € de diferença no equipamento a partir dos **112 kg**.
+:::
+:::
+::: {.column width="66%"}
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 960, height: 520, marginTop: 40, marginRight: 180, marginLeft: 80, marginBottom: 50, style: {fontSize: "20px"},
+  x: {tickFormat: fmtPT, label: "massa da encomenda (kg) →", domain: [0, 130]}, y: {tickFormat: fmtPT, label: "↑ custo total (€)", domain: [3900, 5100], grid: true},
+  color: {domain: ["Alternativa 1", "Alternativa 2"], range: ["#1d4ed8", "#ea580c"]},
+  marks: [
+    Plot.line(d3.range(0.1, 130.01, 0.1), {x: d => d, y: t6A1, stroke: () => "Alternativa 1", strokeWidth: 3}),
+    Plot.line(d3.range(0, 130.01, 0.5), {x: d => d, y: t6A2, stroke: () => "Alternativa 2", strokeWidth: 3}),
+    Plot.text([130], {x: d => d, y: t6A1, text: () => "Alternativa 1", dx: 10, textAnchor: "start", fill: "#1d4ed8", fontSize: 24, fontWeight: 700}),
+    Plot.text([130], {x: d => d, y: t6A2, text: () => "Alternativa 2", dx: 10, textAnchor: "start", fill: "#ea580c", fontSize: 24, fontWeight: 700}),
+    Plot.ruleX([t6m], {stroke: "#64748b", strokeDasharray: "6 4"}),
+    Plot.dot([t6m], {x: d => d, y: t6A1, fill: "#1d4ed8", r: 8}),
+    Plot.dot([t6m], {x: d => d, y: t6A2, fill: "#ea580c", r: 8})
+  ]
+})
+```
+:::
+:::
