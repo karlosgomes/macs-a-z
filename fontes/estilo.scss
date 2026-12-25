@@ -229,6 +229,14 @@ $p1: $azul; $p2: $vermelho; $p3: $laranja; $p4: $violeta;
 .reveal .lista-problemas .indice ol.duas-colunas { margin-top: 0; }
 .reveal .lista-problemas .indice ol.duas-colunas li { break-inside: avoid; margin: 0 0 .55em; padding: 0; }
 .reveal .lista-problemas .indice a { color: $link-color; }
+// problemas dos capítulos novos (a partir do Capítulo 3; classe .problemas-az na lista): letra dos problemas de Contagem do Matemática A...Z (2026-12-25, pedido do utilizador)
+// título da lista 39px; título do problema 30px; texto 28,5px; fonte do enunciado 21,4px; «↩ problemas» 19,8px
+.reveal .slides section.problemas-az > h1 { font-size: 39px; }
+.reveal .slides section.problemas-az ~ section { font-size: 31.67px; }   // .texto-passo (.9em) = 28,5px; cartões, tabelas e resultados descem na mesma proporção
+.reveal .slides section.problemas-az ~ section > h2 { font-size: 30px; }
+.reveal .slides section.problemas-az ~ section .pergunta { font-size: 1em; }
+.reveal .slides section.problemas-az ~ section .fonte { font-size: 21.4px; }
+.reveal .slides section.problemas-az a.voltar, .reveal .slides section.problemas-az ~ section a.voltar { font-size: 19.8px; }
 
 
 // ---------- figuras do caso contínuo (SVG gerado por _fonte_continuo/figuras.py) ----------

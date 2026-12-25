@@ -256,7 +256,7 @@ Desconto: $\times\left(1 - \frac{p}{100}\right)$. Aumento: $\times\left(1 + \fra
 :::
 
 
-# Comparar propostas e tarifários — Problemas {#tar-problemas .lista-problemas}
+# Comparar propostas e tarifários — Problemas {#tar-problemas .lista-problemas .problemas-az}
 
 ```{=html}
 <div class="indice largo">
@@ -340,10 +340,10 @@ t1 = {
   const como = [uteis ? `${uteis} × 12` : null, fds ? (16 * fds <= 24 ? `${fds} × 16` : "24 (passe do fim de semana)") : null].filter(x => x)
   return {avulso, como}
 }
-html`<div class="ojs-tabela centro" style="font-size:30px; margin-top:1em">
-<p style="font-size:30px">Bilhetes avulsos (a forma mais barata): ${t1.como.join(" + ") || "0"} = <b>${t1.avulso} €</b></p>
-<p style="font-size:30px">Passe para todos os dias: <b>74 €</b></p>
-<p style="font-size:34px; font-weight:700; color:${t1.avulso > 74 ? "#16a34a" : "#1d4ed8"}">${t1.avulso > 74 ? `O passe compensa: poupas ${t1.avulso - 74} €.` : t1.avulso === 74 ? "Custa o mesmo." : `O passe não compensa (custa mais ${74 - t1.avulso} €).`}</p>
+html`<div class="ojs-tabela centro" style="font-size:26px; margin-top:1em">
+<p style="font-size:26px">Bilhetes avulsos (a forma mais barata): ${t1.como.join(" + ") || "0"} = <b>${t1.avulso} €</b></p>
+<p style="font-size:26px">Passe para todos os dias: <b>74 €</b></p>
+<p style="font-size:26px; font-weight:700; color:${t1.avulso > 74 ? "#16a34a" : "#1d4ed8"}">${t1.avulso > 74 ? `O passe compensa: poupas ${t1.avulso - 74} €.` : t1.avulso === 74 ? "Custa o mesmo." : `O passe não compensa (custa mais ${74 - t1.avulso} €).`}</p>
 </div>`
 ```
 
@@ -358,7 +358,7 @@ html`<div class="ojs-tabela centro" style="font-size:30px; margin-top:1em">
 | Sénior (> 64 anos) | 19 € |
 | Infantil (≤ 4 anos) | Grátis |
 :::
-::: {.column width="58%" .texto-passo .compacto}
+::: {.column width="58%" .texto-passo}
 O Manuel está a organizar uma visita ao parque de diversões. Pretende comprar bilhetes para **3 adultos**, com idades inferiores a 50 anos, e para **3 crianças**, com idades compreendidas entre os 8 e os 10 anos. Na tabela, reproduz-se o preçário disponível na bilheteira.
 
 O Manuel dispõe de duas promoções, **não acumuláveis** entre si.
@@ -540,7 +540,7 @@ Plot.plot({
 ::: {.column width="16%" .centro}
 [🚲]{style="font-size:4em"}
 :::
-::: {.column width="84%" .texto-passo .compacto}
+::: {.column width="84%" .texto-passo}
 O programa de aluguer das BEA, bicicletas elétricas de Avelares, permite o aluguer mensal de bicicletas com adesão ao tarifário BÓNUS100+. As condições do tarifário são as seguintes:
 
 - **5 cêntimos por quilómetro**, até aos primeiros 100 quilómetros mensais;
