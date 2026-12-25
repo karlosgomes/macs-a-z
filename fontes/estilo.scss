@@ -50,8 +50,8 @@ $palatino: "Palatino Linotype", "Book Antiqua", Palatino, "TeX Gyre Pagella", "U
   color: $cinza; letter-spacing: .08em; text-transform: uppercase;
 }
 .reveal .slides section.capitulo h1 {
-  display: inline-block; font-family: $palatino; color: #111; font-weight: 600; font-size: 2.1em;
-  border-bottom: 5px solid $azul; padding-bottom: 18px; margin: 0;
+  display: inline-block; font-family: $palatino; color: #111; font-weight: 600; font-size: 78px;
+  border-bottom: 5px solid $azul; padding-bottom: 18px; margin: 0;  // 78px: igual ao Matemática A...Z (2026-12-25)
 }
 
 
@@ -191,7 +191,7 @@ $p1: $azul; $p2: $vermelho; $p3: $laranja; $p4: $violeta;
 // ---------- livro: o 1.º diapositivo é o índice (com a faixa do weblog), como no Matemática A...Z ----------
 // medidas em px iguais às do Matemática A...Z (lá o texto base é 30px)
 .reveal .slides section#indice { font-family: $palatino; text-align: center; }
-.reveal .slides section#indice > h1 { font-family: $palatino; color: #222; font-weight: 600; font-size: 46px; margin: 0; text-align: center; }
+.reveal .slides section#indice > h1 { font-family: $palatino; color: #222; font-weight: 600; font-size: 39px; margin: 0; text-align: center; }
 .reveal #indice .indice { text-align: left; margin: 30px auto 0; width: 1100px; font-size: 34.5px; line-height: 1.7; }
 // dois capítulos lado a lado (desde o Capítulo 2, caso contínuo)
 .reveal #indice .indice:has(.topico + .topico) { width: 1480px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 50px; font-size: 30px; line-height: 1.6; }
