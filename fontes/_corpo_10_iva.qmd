@@ -193,3 +193,366 @@ o Estado recebeu, somando as prestações, o IVA do preço final.
 :::
 :::
 :::
+
+
+# O percurso do IVA — Problemas {#iva-problemas .lista-problemas .problemas-az}
+
+<!-- Itens de exame da compilação …/MACS/2024_25/10CLH1/Modelos_Financeiros/modelos_financeiros.pdf (2026-12-25, escolhidos pelo utilizador).
+     Soluções verificadas em Python: P1 taxa 6 %; P2 Paga Menos 353,41 €, Sempre a Poupar 351,88 €; P3 Portugal 33 518,73 €, estrangeiro 33 081,28 €.
+     Células Observable com prefixo ip1…, ip2…, ip3…. -->
+
+```{=html}
+<div class="indice largo">
+  <p class="links-topico"><a href="#/iva">Ver o resumo teórico</a></p>
+  <ol class="duas-colunas">
+    <li><a href="#/iva-p1">A fatura da eletricidade — Exame 2024, 2.ª fase: qual é a taxa de IVA?</a></li>
+    <li><a href="#/iva-p2">Compras online — Exame 2019, 1.ª fase: IVA a acrescer ou IVA incluído?</a></li>
+    <li><a href="#/iva-p3">O automóvel do Ivo — Exame 2015, 1.ª fase: a que soma se aplica o IVA?</a></li>
+  </ol>
+</div>
+```
+
+## Problema 1 · A fatura da eletricidade [exame]{.etiqueta} {#iva-p1}
+
+::: {.columns}
+::: {.column width="40%"}
+[💡]{style="font-size:3em"}
+
+| Parcela | Preço sem IVA | IVA |
+|:--|:-:|:-:|
+| C | 0,1476 € por kWh | ? |
+| IEC | 0,001 € por kWh | 23 % |
+| PC | 0,1263 € por dia | 23 % |
+| AR | 0,0299 € por dia | 6 % |
+:::
+::: {.column width="60%" .texto-passo}
+O funcionamento de um jogo de Sala de Fuga acarreta diversas despesas, nomeadamente com a eletricidade. Admite que o valor a pagar ($V$), em euros, resulta da aplicação da fórmula
+$$V = C + IEC + PC + AR + CA + TE$$
+em que $C$ é o consumo e $IEC$ o imposto especial de consumo, calculados em função do total de kWh consumidos; $PC$ é a potência contratada e $AR$ o acesso às redes, calculados em função do número de dias de consumo; $CA$ é a contribuição audiovisual, de valor final 3,02 €, e $TE$ é a taxa de exploração, de valor final 0,09 €.
+
+Sobre algumas das parcelas incide ainda o IVA. Na tabela, está o preço unitário dessas parcelas, sem IVA, e a taxa de IVA aplicada, exceto a do consumo ($C$).
+
+Num período de **31 dias**, em que foram consumidos **450 kWh**, o valor a pagar foi **79,87 €**.
+
+[Qual é a taxa de IVA aplicada ao consumo ($C$)?]{.pergunta}
+
+Apresenta a tua resposta em percentagem, arredondada às unidades. Caso procedas a arredondamentos nos cálculos intermédios, conserva quatro casas decimais.
+
+[Exame Nacional de MACS, 2024, 2.ª fase (adaptado)]{.fonte}
+:::
+:::
+
+## Problema 1 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[🧾 As parcelas que já se sabem, com IVA]{.tcartao}
+
+- IEC: $450\times 0{,}001 = 0{,}45$ → $0{,}45\times 1{,}23 \approx 0{,}5535$ €
+- PC: $31\times 0{,}1263 = 3{,}9153$ → $3{,}9153\times 1{,}23 \approx 4{,}8158$ €
+- AR: $31\times 0{,}0299 = 0{,}9269$ → $0{,}9269\times 1{,}06 \approx 0{,}9825$ €
+- CA e TE: $3{,}02 + 0{,}09 = 3{,}11$ €
+:::
+::: {.fragment}
+Soma: $0{,}5535 + 4{,}8158 + 0{,}9825 + 3{,}11 = 9{,}4618$ €
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+O consumo, **com IVA**, é o que falta para 79,87 €:
+$$C = 79{,}87 - 9{,}4618 = 70{,}4082 \text{ €}$$
+:::
+
+::: {.fragment}
+O consumo, **sem IVA**: $450\times 0{,}1476 = 66{,}42$ €
+:::
+
+::: {.fragment}
+$$\frac{70{,}4082}{66{,}42} \approx 1{,}0600 = 1 + 0{,}06$$
+:::
+
+::: {.destaque .teal .fragment}
+A taxa de IVA aplicada ao consumo é **6 %**.
+:::
+:::
+:::
+
+## Problema 1 · Explora
+
+::: {.columns}
+::: {.column width="36%" .texto-passo}
+Muda o consumo, os dias e a taxa de IVA do consumo, e vê como muda a fatura.
+
+```{ojs}
+//| echo: false
+viewof ip1Taxa = Inputs.radio([6, 13, 23], {value: 6, label: "IVA de C (%)"})
+viewof ip1k = Inputs.range([0, 900], {value: 450, step: 10, label: "Consumo (kWh)"})
+viewof ip1d = Inputs.range([1, 62], {value: 31, step: 1, label: "Dias"})
+```
+:::
+::: {.column width="64%"}
+```{ojs}
+//| echo: false
+ip1F = x => x.toLocaleString("pt-PT", {minimumFractionDigits: 2, maximumFractionDigits: 2})
+ip1P = [
+  {p: "C", sem: ip1k * 0.1476, t: ip1Taxa},
+  {p: "IEC", sem: ip1k * 0.001, t: 23},
+  {p: "PC", sem: ip1d * 0.1263, t: 23},
+  {p: "AR", sem: ip1d * 0.0299, t: 6},
+  {p: "CA + TE", sem: 3.11, t: 0}
+].map(d => ({...d, iva: d.sem * d.t / 100}))
+ip1V = d3.sum(ip1P, d => d.sem + d.iva)
+Plot.plot({
+  width: 900, height: 330, marginTop: 20, marginLeft: 90, marginRight: 210, marginBottom: 50, style: {fontSize: "20px"},
+  x: {tickFormat: fmtPT, label: "euros →", grid: true}, y: {label: null, domain: ip1P.map(d => d.p)},
+  color: {domain: ["sem IVA", "IVA"], range: ["#94a3b8", "#dc2626"]},
+  marks: [
+    Plot.barX(ip1P.flatMap(d => [{p: d.p, k: "sem IVA", v: d.sem}, {p: d.p, k: "IVA", v: d.iva}]), Plot.stackX({x: "v", y: "p", fill: "k"})),
+    Plot.text(ip1P, {x: d => d.sem + d.iva, y: "p", text: d => `${ip1F(d.sem + d.iva)} €` + (d.t ? ` (IVA ${d.t} %)` : ""), dx: 8, textAnchor: "start", fontSize: 18})
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+html`<p style="font-size:26px; margin:.2em 0">Valor a pagar: <b>${ip1F(ip1V)} €</b>, dos quais <b style="color:#dc2626">${ip1F(d3.sum(ip1P, d => d.iva))} €</b> de IVA (a vermelho).</p>
+<p style="font-size:22px; color:#64748b; margin:.2em 0">Com 450 kWh, 31 dias e IVA de C a 6 %, dá 79,87 €, como no enunciado.</p>`
+```
+:::
+:::
+
+## Problema 2 · Compras online [exame]{.etiqueta} {#iva-p2}
+
+::: {.texto-passo}
+Nas compras na loja online «Paga Menos», os portes de envio dependem da massa da encomenda, como mostra o gráfico. O Nuno pretende adquirir equipamento informático e selecionou duas propostas:
+:::
+
+::: {.columns}
+::: {.column width="38%"}
+```{ojs}
+//| echo: false
+ip2Esc = [[0, 2, 5.70], [2, 3, 7.60], [3, 4, 10.80], [4, 5, 12.50], [5, 6, 14.60], [6, 7, 17.20], [7, 8.6, 21.25]]
+ip2Portes = m => (ip2Esc.find(([a, b]) => m > a && m <= b) || ip2Esc[ip2Esc.length - 1])[2]
+Plot.plot({
+  width: 560, height: 400, marginTop: 20, marginLeft: 70, marginRight: 20, marginBottom: 55, style: {fontSize: "18px"},
+  x: {label: "Massa da encomenda (kg) →", domain: [0, 8.6], ticks: [2, 3, 4, 5, 6, 7]},
+  y: {label: "↑ Portes de envio (€)", domain: [0, 23], ticks: ip2Esc.map(d => d[2]), tickFormat: d => d.toFixed(2).replace(".", ",")},
+  marks: [
+    Plot.ruleY(ip2Esc, {y: d => d[2], x1: 0, x2: d => d[0], stroke: "#94a3b8", strokeDasharray: "4 4"}),
+    Plot.ruleX(ip2Esc.slice(1), {x: d => d[0], y1: 0, y2: d => d[2], stroke: "#94a3b8", strokeDasharray: "4 4"}),
+    Plot.link(ip2Esc, {x1: d => d[0], x2: d => d[1], y1: d => d[2], y2: d => d[2], stroke: "#111", strokeWidth: 3}),
+    Plot.dot(ip2Esc, {x: d => d[0], y: d => d[2], r: 6, fill: "white", stroke: "#111", strokeWidth: 2}),
+    Plot.dot(ip2Esc.slice(0, -1), {x: d => d[1], y: d => d[2], r: 6, fill: "#111"})
+  ]
+})
+```
+:::
+::: {.column width="31%" .texto-passo}
+::: {.cartao}
+[Loja «Paga Menos»]{.tcartao}
+
+- Preço-base: **258,22 €** (acresce IVA a 23 %)
+- Portes: ver o gráfico
+- Entrega até 72 h; até 48 h acresce a Tarifa Expresso: 12 h **35 €**, 24 h **30 €**, 48 h **25 €**
+:::
+:::
+::: {.column width="31%" .texto-passo}
+::: {.cartao .mostarda}
+[Loja «Sempre a Poupar»]{.tcartao}
+
+- Preço: **347,88 €** (IVA incluído)
+- Portes: **12 €**
+- Entrega até 48 h
+- A cada conjunto de 10 pontos de fidelização, um desconto de **2 €**
+:::
+:::
+:::
+
+::: {.texto-passo}
+O Nuno tem **46 pontos** na loja «Sempre a Poupar». O equipamento tem **3,4 kg** e o prazo de entrega pretendido é, no máximo, **48 horas**.
+
+[Verifica qual das propostas é a mais vantajosa.]{.pergunta}
+
+[Exame Nacional de MACS, 2019, 1.ª fase (adaptado)]{.fonte}
+:::
+
+## Problema 2 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[🛒 Loja «Paga Menos»]{.tcartao}
+
+- Equipamento com IVA: $258{,}22\times 1{,}23 \approx 317{,}61$ €
+- Portes (3,4 kg): $10{,}80$ €
+- Tarifa Expresso (48 h): $25$ €
+:::
+::: {.fragment}
+$$317{,}61 + 10{,}80 + 25 = 353{,}41 \text{ €}$$
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+::: {.cartao .mostarda}
+[🛒 Loja «Sempre a Poupar»]{.tcartao}
+
+- Equipamento: $347{,}88$ € (já com IVA)
+- Portes: $12$ €
+- 46 pontos = 4 conjuntos de 10: desconto de $4\times 2 = 8$ €
+:::
+:::
+::: {.fragment}
+$$347{,}88 + 12 - 8 = 351{,}88 \text{ €}$$
+:::
+
+::: {.destaque .teal .fragment}
+$351{,}88 < 353{,}41$: a proposta da loja **«Sempre a Poupar»** é a mais vantajosa.
+:::
+
+::: {.destaque .coral .fragment}
+Para comparar, os dois preços têm de estar **com IVA**: o da «Paga Menos» ainda não o tinha.
+:::
+:::
+:::
+
+## Problema 2 · Explora
+
+::: {.columns}
+::: {.column width="38%" .texto-passo}
+```{ojs}
+//| echo: false
+viewof ip2m = Inputs.range([0.1, 10], {value: 3.4, step: 0.1, label: "Massa (kg)"})
+viewof ip2prazo = Inputs.radio(["12 h", "24 h", "48 h", "72 h"], {value: "48 h", label: "Prazo"})
+viewof ip2pts = Inputs.range([0, 100], {value: 46, step: 1, label: "Pontos"})
+```
+:::
+::: {.column width="62%"}
+```{ojs}
+//| echo: false
+ip2F = x => x.toLocaleString("pt-PT", {minimumFractionDigits: 2, maximumFractionDigits: 2})
+ip2Tarifa = ({"12 h": 35, "24 h": 30, "48 h": 25, "72 h": 0})[ip2prazo]
+ip2A = Math.round(258.22 * 1.23 * 100) / 100 + ip2Portes(ip2m) + ip2Tarifa
+ip2SPserve = ip2prazo === "48 h" || ip2prazo === "72 h"
+ip2B = 347.88 + 12 - 2 * Math.floor(ip2pts / 10)
+html`<div style="font-size:26px">
+<p style="margin:.3em 0"><b>Paga Menos:</b> 317,61 + ${ip2F(ip2Portes(ip2m))} (portes)${ip2Tarifa ? ` + ${ip2Tarifa} (expresso)` : ""} = <b>${ip2F(ip2A)} €</b></p>
+<p style="margin:.3em 0"><b>Sempre a Poupar:</b> ${ip2SPserve ? html`347,88 + 12 − ${2 * Math.floor(ip2pts / 10)} (pontos) = <b>${ip2F(ip2B)} €</b>` : html`<span style="color:#64748b">não entrega em ${ip2prazo}</span>`}</p>
+<p style="margin:.6em 0; font-weight:700; color:#1d4ed8">${!ip2SPserve ? "Só a Paga Menos garante este prazo." : ip2A < ip2B ? `Mais vantajosa: Paga Menos (poupa ${ip2F(ip2B - ip2A)} €).` : ip2A > ip2B ? `Mais vantajosa: Sempre a Poupar (poupa ${ip2F(ip2A - ip2B)} €).` : "Custam o mesmo."}</p>
+</div>`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 900, height: 400, marginTop: 30, marginLeft: 70, marginRight: 230, marginBottom: 50, style: {fontSize: "20px"},
+  x: {label: "massa (kg) →", domain: [0, 10]}, y: {tickFormat: fmtPT, label: "↑ custo total (€)", domain: [310, 380], grid: true},
+  marks: [
+    Plot.line(d3.range(0.01, 10.001, 0.01), {x: d => d, y: d => 317.61 + ip2Portes(d) + ip2Tarifa, stroke: "#1d4ed8", strokeWidth: 3, curve: "step-after"}),
+    ip2SPserve ? Plot.ruleY([ip2B], {stroke: "#ea580c", strokeWidth: 3}) : null,
+    Plot.text([10], {x: d => d, y: () => 317.61 + 21.25 + ip2Tarifa, text: () => "Paga Menos", dx: 8, textAnchor: "start", fill: "#1d4ed8", fontSize: 22, fontWeight: 700}),
+    ip2SPserve ? Plot.text([10], {x: d => d, y: () => ip2B, text: () => "Sempre a Poupar", dx: 8, textAnchor: "start", fill: "#ea580c", fontSize: 22, fontWeight: 700}) : null,
+    Plot.ruleX([ip2m], {stroke: "#64748b", strokeDasharray: "6 4"}),
+    Plot.dot([ip2m], {x: d => d, y: () => ip2A, r: 8, fill: "#1d4ed8"})
+  ]
+})
+```
+:::
+:::
+
+## Problema 3 · O automóvel do Ivo [exame]{.etiqueta} {#iva-p3}
+
+::: {.columns}
+::: {.column width="14%" .centro}
+[🚗]{style="font-size:4em"}
+:::
+::: {.column width="86%" .texto-passo}
+O Ivo, que vive no estrangeiro, veio de férias à sua terra natal, Avelares, em Portugal. Como queria comprar um automóvel, dirigiu-se a um stand, onde foi informado de que, ao preço base (preço sem impostos), é adicionado o Imposto Sobre Veículos (ISV) e, a esta soma, é aplicado o IVA à taxa de 23 %. Por exemplo, um automóvel com um preço base de 12 500 euros e com um ISV de 7883 euros terá o preço de venda ao público
+$$PVP = (12\,500 + 7883)\times 1{,}23 = 25\,071{,}10 \text{ euros}$$
+
+O Ivo respondeu: «Penso que a vossa proposta não me interessa, porque no país onde vivo a taxa de IVA é de 18 % e é aplicada somente ao preço base do automóvel. Depois de se ter aplicado o IVA, adiciona-se o ISV para determinar o PVP do automóvel.»
+
+Em casa, o Ivo recordou-se de que, no país onde vive, o ISV é **superior em 28 %** ao praticado em Portugal. O automóvel que lhe interessa tem um preço base de **18 000 euros** nos dois países, e o ISV em Portugal é de **9251 euros**.
+
+[A que conclusão terá chegado o Ivo? Justifica a tua resposta.]{.pergunta}
+
+[Exame Nacional de MACS, 2015, 1.ª fase (adaptado)]{.fonte}
+:::
+:::
+
+## Problema 3 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[🇵🇹 Em Portugal]{.tcartao}
+IVA sobre a soma do preço base com o ISV:
+$$(18\,000 + 9251)\times 1{,}23 = 33\,518{,}73 \text{ €}$$
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+::: {.cartao .mostarda}
+[🌍 No país onde o Ivo vive]{.tcartao}
+ISV: $9251\times 1{,}28 = 11\,841{,}28$ €
+
+IVA só sobre o preço base, e depois o ISV:
+$$18\,000\times 1{,}18 + 11\,841{,}28 = 33\,081{,}28 \text{ €}$$
+:::
+:::
+
+::: {.destaque .teal .fragment}
+$33\,081{,}28 < 33\,518{,}73$: no país onde vive, o automóvel fica **437,45 € mais barato**. O Ivo tinha razão: a proposta não lhe interessa.
+:::
+:::
+:::
+
+## Problema 3 · Explora
+
+::: {.columns}
+::: {.column width="36%" .texto-passo}
+O ISV lá fora é sempre 28 % maior. Muda o preço base e o ISV em Portugal. O gráfico mostra quanto mais custa em Portugal.
+
+```{ojs}
+//| echo: false
+viewof ip3b = Inputs.range([5000, 40000], {value: 18000, step: 500, label: "Preço base (€)"})
+viewof ip3i = Inputs.range([0, 20000], {value: 9251, step: 1, label: "ISV em Portugal (€)"})
+```
+
+```{ojs}
+//| echo: false
+ip3F = x => x.toLocaleString("pt-PT", {minimumFractionDigits: 2, maximumFractionDigits: 2})
+ip3PT = b => (b + ip3i) * 1.23
+ip3Est = b => b * 1.18 + ip3i * 1.28
+html`<div style="font-size:24px">
+<p style="margin:.3em 0; color:#1d4ed8">Portugal: <b>${ip3F(ip3PT(ip3b))} €</b></p>
+<p style="margin:.3em 0; color:#ea580c">Lá fora: <b>${ip3F(ip3Est(ip3b))} €</b></p>
+<p style="margin:.5em 0; font-weight:700">${ip3PT(ip3b) > ip3Est(ip3b) ? `Lá fora é mais barato (${ip3F(ip3PT(ip3b) - ip3Est(ip3b))} €).` : ip3PT(ip3b) < ip3Est(ip3b) ? `Em Portugal é mais barato (${ip3F(ip3Est(ip3b) - ip3PT(ip3b))} €).` : "Custa o mesmo."}</p>
+</div>`
+```
+:::
+::: {.column width="64%"}
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 900, height: 470, marginTop: 40, marginLeft: 80, marginRight: 40, marginBottom: 50, style: {fontSize: "20px"},
+  x: {tickFormat: fmtPT, label: "preço base (€) →", domain: [5000, 40000]},
+  y: {tickFormat: fmtPT, label: "↑ Portugal − lá fora (€)", domain: [-1000, 2000], grid: true},
+  marks: [
+    Plot.ruleY([0], {stroke: "#111"}),
+    Plot.line([5000, 40000], {x: d => d, y: d => ip3PT(d) - ip3Est(d), stroke: "#7c3aed", strokeWidth: 3}),
+    Plot.text([[34000, 1700]], {x: d => d[0], y: d => d[1], text: () => "Portugal mais caro", fill: "#1d4ed8", fontSize: 22, fontWeight: 700}),
+    Plot.text([[34000, -700]], {x: d => d[0], y: d => d[1], text: () => "Portugal mais barato", fill: "#ea580c", fontSize: 22, fontWeight: 700}),
+    Plot.ruleX([ip3i], {stroke: "#94a3b8", strokeDasharray: "4 4"}),
+    Plot.text([ip3i], {x: d => d, y: () => 1900, text: () => "preço base = ISV", dx: 6, textAnchor: "start", fill: "#64748b", fontSize: 18}),
+    Plot.ruleX([ip3b], {stroke: "#64748b", strokeDasharray: "6 4"}),
+    Plot.dot([ip3b], {x: d => d, y: d => ip3PT(d) - ip3Est(d), r: 8, fill: "#7c3aed"})
+  ]
+})
+```
+
+::: {.destaque .fragment}
+A diferença é $0{,}05\times(\text{preço base} - \text{ISV})$ e anula-se quando o **preço base é igual ao ISV**: com preço base maior do que o ISV, Portugal fica mais caro; com preço base menor, fica mais barato.
+:::
+:::
+:::
