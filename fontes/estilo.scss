@@ -282,3 +282,6 @@ $p1: $azul; $p2: $vermelho; $p3: $laranja; $p4: $violeta;
 .reveal .iva-junto .iva-conta, .reveal .iva-junto .iva-entrega { font-size: .85em; }
 .reveal .iva-junto + .iva-estado { margin-top: 24px; }
 .reveal .iva-junto ~ .iva-legenda { margin-top: 18px; font-size: 19px; }
+.reveal .iva-junto .iva-seta .iva-mais { margin-top: 44px; font-size: .95em; }
+.reveal .iva-seta .iva-total { margin-top: 8px; font-size: .95em; color: $vermelho; }
+.reveal .iva-seta .iva-total b { color: $vermelho; }
