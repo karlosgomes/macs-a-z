@@ -23,9 +23,10 @@
     document.documentElement.classList.toggle("na-capa", naCapa);
     const s = Reveal.getSlide(0);
     if (!s) return;
+    s.classList.remove("center"); s.style.top = "0px";   // índice em cima, a 50px da faixa, como no Matemática A...Z (2026-12-25, pedido do utilizador)
     s.style.paddingTop = "0px";
     const folga = document.querySelector(".faixa-capa").getBoundingClientRect().bottom - s.getBoundingClientRect().top;
-    s.style.paddingTop = Math.max(0, folga / Reveal.getScale() + 40) + "px";
+    s.style.paddingTop = Math.max(0, folga / Reveal.getScale() + 50) + "px";
   }
   function botoes() {
     const lista = [

@@ -192,7 +192,7 @@ $p1: $azul; $p2: $vermelho; $p3: $laranja; $p4: $violeta;
 // medidas em px iguais às do Matemática A...Z (lá o texto base é 30px)
 .reveal .slides section#indice { font-family: $palatino; text-align: center; }
 .reveal .slides section#indice > h1 { font-family: $palatino; color: #222; font-weight: 600; font-size: 39px; margin: 0; text-align: center; }
-.reveal #indice .indice { text-align: left; margin: 30px auto 0; width: 1100px; font-size: 34.5px; line-height: 1.7; }
+.reveal #indice .indice { text-align: left; margin: 50px auto 0; width: 1100px; font-size: 34.5px; line-height: 1.7; }
 // dois capítulos lado a lado (desde o Capítulo 2, caso contínuo)
 .reveal #indice .indice:has(.topico + .topico) { width: 1480px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 50px; font-size: 30px; line-height: 1.6; }
 // três capítulos lado a lado (desde o Capítulo 3, 2026-12-25, pedido do utilizador: em coluna não cabia)
