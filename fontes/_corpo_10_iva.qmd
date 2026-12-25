@@ -39,68 +39,50 @@ Vamos seguir **uma mesa de madeira**, desde a serração até à casa de quem a 
 :::
 :::
 
-## O percurso de uma mesa: os preços
+## O percurso de uma mesa
 
 ```{=html}
-<div class="iva-cadeia">
-  <div class="iva-etapa"><span class="iva-ico">🌲</span><b>Serração</b><small>corta e vende a madeira</small></div>
+<div class="iva-cadeia iva-junto">
+  <div class="iva-etapa"><span class="iva-ico">🌲</span><b>Serração</b><small>corta e vende a madeira</small>
+    <div class="iva-conta fragment" data-fragment-index="9">pagou <b>0 €</b>*<br>cobrou <b>23 €</b></div>
+    <div class="iva-entrega fragment" data-fragment-index="10">entrega<br><b>23 €</b></div></div>
   <div class="iva-seta">
     <span class="fragment" data-fragment-index="1">madeira<br><b>100 €</b></span>
     <span class="iva-mais fragment" data-fragment-index="2">+ 23 € de IVA<br>= <b>123 €</b></span>
   </div>
-  <div class="iva-etapa"><span class="iva-ico">🏭</span><b>Fábrica</b><small>faz a mesa</small></div>
+  <div class="iva-etapa"><span class="iva-ico">🏭</span><b>Fábrica</b><small>faz a mesa</small>
+    <div class="iva-conta fragment" data-fragment-index="11">pagou <b>23 €</b><br>cobrou <b>69 €</b></div>
+    <div class="iva-entrega fragment" data-fragment-index="12">entrega<br><b>69 − 23 = 46 €</b></div></div>
   <div class="iva-seta">
     <span class="fragment" data-fragment-index="3">mesa<br><b>300 €</b></span>
     <span class="iva-mais fragment" data-fragment-index="4">+ 69 € de IVA<br>= <b>369 €</b></span>
   </div>
-  <div class="iva-etapa"><span class="iva-ico">📦</span><b>Armazenista</b><small>distribui pelas lojas</small></div>
+  <div class="iva-etapa"><span class="iva-ico">📦</span><b>Armazenista</b><small>distribui pelas lojas</small>
+    <div class="iva-conta fragment" data-fragment-index="13">pagou <b>69 €</b><br>cobrou <b>92 €</b></div>
+    <div class="iva-entrega fragment" data-fragment-index="14">entrega<br><b>92 − 69 = 23 €</b></div></div>
   <div class="iva-seta">
     <span class="fragment" data-fragment-index="5">mesa<br><b>400 €</b></span>
     <span class="iva-mais fragment" data-fragment-index="6">+ 92 € de IVA<br>= <b>492 €</b></span>
   </div>
-  <div class="iva-etapa"><span class="iva-ico">🏬</span><b>Loja</b><small>vende ao público</small></div>
+  <div class="iva-etapa"><span class="iva-ico">🏬</span><b>Loja</b><small>vende ao público</small>
+    <div class="iva-conta fragment" data-fragment-index="15">pagou <b>92 €</b><br>cobrou <b>138 €</b></div>
+    <div class="iva-entrega fragment" data-fragment-index="16">entrega<br><b>138 − 92 = 46 €</b></div></div>
   <div class="iva-seta">
     <span class="fragment" data-fragment-index="7">mesa<br><b>600 €</b></span>
     <span class="iva-mais fragment" data-fragment-index="8">+ 138 € de IVA<br>= <b>738 €</b></span>
   </div>
-  <div class="iva-etapa iva-final"><span class="iva-ico">🏠</span><b>Consumidor</b><small>leva a mesa para casa</small></div>
-</div>
-<p class="iva-legenda">Os preços a negrito por cima da seta são <b>sem IVA</b>; o IVA (23 %) junta-se em cada venda.</p>
-<div class="destaque coral fragment iva-nota" data-fragment-index="9">Cada empresa <b>paga IVA quando compra</b> e <b>cobra IVA quando vende</b>. Então quanto entrega cada uma ao Estado?</div>
-```
-
-## Quanto entrega cada um ao Estado?
-
-```{=html}
-<div class="iva-cadeia iva-contas">
-  <div class="iva-etapa"><span class="iva-ico">🌲</span><b>Serração</b>
-    <div class="iva-conta fragment" data-fragment-index="1">cobrou <b>23 €</b><br>pagou <b>0 €</b>*</div>
-    <div class="iva-entrega fragment" data-fragment-index="2">entrega <b>23 €</b></div></div>
-  <div class="iva-seta-curta">→</div>
-  <div class="iva-etapa"><span class="iva-ico">🏭</span><b>Fábrica</b>
-    <div class="iva-conta fragment" data-fragment-index="3">cobrou <b>69 €</b><br>pagou <b>23 €</b></div>
-    <div class="iva-entrega fragment" data-fragment-index="4">entrega <b>69 − 23 = 46 €</b></div></div>
-  <div class="iva-seta-curta">→</div>
-  <div class="iva-etapa"><span class="iva-ico">📦</span><b>Armazenista</b>
-    <div class="iva-conta fragment" data-fragment-index="5">cobrou <b>92 €</b><br>pagou <b>69 €</b></div>
-    <div class="iva-entrega fragment" data-fragment-index="6">entrega <b>92 − 69 = 23 €</b></div></div>
-  <div class="iva-seta-curta">→</div>
-  <div class="iva-etapa"><span class="iva-ico">🏬</span><b>Loja</b>
-    <div class="iva-conta fragment" data-fragment-index="7">cobrou <b>138 €</b><br>pagou <b>92 €</b></div>
-    <div class="iva-entrega fragment" data-fragment-index="8">entrega <b>138 − 92 = 46 €</b></div></div>
-  <div class="iva-seta-curta">→</div>
-  <div class="iva-etapa iva-final"><span class="iva-ico">🏠</span><b>Consumidor</b>
-    <div class="iva-conta fragment" data-fragment-index="1">pagou <b>138 €</b> de IVA<br>e não recebe nada de volta</div></div>
+  <div class="iva-etapa iva-final"><span class="iva-ico">🏠</span><b>Consumidor</b><small>leva a mesa para casa</small>
+    <div class="iva-conta fragment" data-fragment-index="17">pagou <b>138 €</b> de IVA e não recebe nada de volta</div></div>
 </div>
 <div class="iva-estado">🏛️ O Estado recebe:
-  <span class="fragment" data-fragment-index="2">23 €</span>
-  <span class="fragment" data-fragment-index="4">+ 46 €</span>
-  <span class="fragment" data-fragment-index="6">+ 23 €</span>
-  <span class="fragment" data-fragment-index="8">+ 46 €</span>
-  <span class="fragment" data-fragment-index="9">= <b>138 €</b></span>
+  <span class="fragment" data-fragment-index="10">23 €</span>
+  <span class="fragment" data-fragment-index="12">+ 46 €</span>
+  <span class="fragment" data-fragment-index="14">+ 23 €</span>
+  <span class="fragment" data-fragment-index="16">+ 46 €</span>
+  <span class="fragment" data-fragment-index="18">= <b>138 €</b></span>
 </div>
-<div class="destaque teal fragment iva-nota" data-fragment-index="10">O Estado recebe <b>138 €</b>, exatamente o IVA que o consumidor pagou (600 × 0,23 = 138 €), mas <b>em quatro prestações</b>, uma por cada empresa do percurso.</div>
-<p class="iva-legenda">* Para simplificar, a madeira vem da floresta da própria serração: não pagou IVA nenhum.</p>
+<div class="destaque teal fragment iva-nota" data-fragment-index="19">O Estado recebe <b>138 €</b>, exatamente o IVA que o consumidor pagou (600 × 0,23 = 138 €), mas <b>em quatro prestações</b>, uma por cada empresa do percurso.</div>
+<p class="iva-legenda">Por cima das setas, os preços sem IVA; em cada venda junta-se o IVA (23 %). Cada empresa paga IVA quando compra e cobra IVA quando vende.<br>* Para simplificar, a madeira vem da floresta da própria serração: não pagou IVA nenhum.</p>
 ```
 
 ## Porque se chama «valor acrescentado»?
