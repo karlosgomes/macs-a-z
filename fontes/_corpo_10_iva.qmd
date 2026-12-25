@@ -1,0 +1,209 @@
+# O percurso do IVA {#iva .capitulo data-rotulo="3.2 · Resumo"}
+
+<!-- Escrito à mão (sem gerador). Capítulo 3 · Modelos Matemáticos em Finanças, 3.2 (2026-12-25, pedido do utilizador:
+     «slides que mostrem o percurso do IVA desde o fabrico de um produto até à venda final»).
+     Exemplo: uma mesa de madeira, serração → fábrica → armazenista → loja → consumidor, IVA a 23 %.
+     Preços sem IVA 100, 300, 400, 600 €; IVA 23, 69, 92, 138 €; entregas 23, 46, 23, 46 € (soma 138 €).
+     Fragmentos com data-fragment-index: um clique por cada valor que entra.
+     Células Observable com prefixo iv… (o runtime é um só para o livro inteiro); fmtPT vem da 3.1. -->
+
+## O que é o IVA?
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[🧾 Imposto sobre o Valor Acrescentado]{.tcartao}
+Paga-se em quase tudo o que se compra e **já vem incluído no preço** que está na etiqueta.
+:::
+::: {.cartao .mostarda .fragment}
+[📊 As taxas (Portugal continental)]{.tcartao}
+
+- **23 %**, a taxa normal: a maior parte das coisas (roupa, móveis, eletrónica…);
+- **13 %**, a taxa intermédia: por exemplo, as refeições nos restaurantes;
+- **6 %**, a taxa reduzida: por exemplo, o pão, o leite, a fruta e os livros.
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+Com IVA a 23 %, um artigo de 100 € sem IVA custa
+$$100\times 1{,}23 = 123 \text{ €}$$
+:::
+
+::: {.destaque .teal .fragment}
+**Quem entrega este dinheiro ao Estado?** Não é só a loja: o IVA vai sendo cobrado e entregue **em cada venda**, desde o fabrico até à venda final.
+:::
+
+::: {.destaque .fragment}
+Vamos seguir **uma mesa de madeira**, desde a serração até à casa de quem a compra.
+:::
+:::
+:::
+
+## O percurso de uma mesa: os preços
+
+```{=html}
+<div class="iva-cadeia">
+  <div class="iva-etapa"><span class="iva-ico">🌲</span><b>Serração</b><small>corta e vende a madeira</small></div>
+  <div class="iva-seta">
+    <span class="fragment" data-fragment-index="1">madeira<br><b>100 €</b></span>
+    <span class="iva-mais fragment" data-fragment-index="2">+ 23 € de IVA<br>= <b>123 €</b></span>
+  </div>
+  <div class="iva-etapa"><span class="iva-ico">🏭</span><b>Fábrica</b><small>faz a mesa</small></div>
+  <div class="iva-seta">
+    <span class="fragment" data-fragment-index="3">mesa<br><b>300 €</b></span>
+    <span class="iva-mais fragment" data-fragment-index="4">+ 69 € de IVA<br>= <b>369 €</b></span>
+  </div>
+  <div class="iva-etapa"><span class="iva-ico">📦</span><b>Armazenista</b><small>distribui pelas lojas</small></div>
+  <div class="iva-seta">
+    <span class="fragment" data-fragment-index="5">mesa<br><b>400 €</b></span>
+    <span class="iva-mais fragment" data-fragment-index="6">+ 92 € de IVA<br>= <b>492 €</b></span>
+  </div>
+  <div class="iva-etapa"><span class="iva-ico">🏬</span><b>Loja</b><small>vende ao público</small></div>
+  <div class="iva-seta">
+    <span class="fragment" data-fragment-index="7">mesa<br><b>600 €</b></span>
+    <span class="iva-mais fragment" data-fragment-index="8">+ 138 € de IVA<br>= <b>738 €</b></span>
+  </div>
+  <div class="iva-etapa iva-final"><span class="iva-ico">🏠</span><b>Consumidor</b><small>leva a mesa para casa</small></div>
+</div>
+<p class="iva-legenda">Os preços a negrito por cima da seta são <b>sem IVA</b>; o IVA (23 %) junta-se em cada venda.</p>
+<div class="destaque coral fragment iva-nota" data-fragment-index="9">Cada empresa <b>paga IVA quando compra</b> e <b>cobra IVA quando vende</b>. Então quanto entrega cada uma ao Estado?</div>
+```
+
+## Quanto entrega cada um ao Estado?
+
+```{=html}
+<div class="iva-cadeia iva-contas">
+  <div class="iva-etapa"><span class="iva-ico">🌲</span><b>Serração</b>
+    <div class="iva-conta fragment" data-fragment-index="1">cobrou <b>23 €</b><br>pagou <b>0 €</b>*</div>
+    <div class="iva-entrega fragment" data-fragment-index="2">entrega <b>23 €</b></div></div>
+  <div class="iva-seta-curta">→</div>
+  <div class="iva-etapa"><span class="iva-ico">🏭</span><b>Fábrica</b>
+    <div class="iva-conta fragment" data-fragment-index="3">cobrou <b>69 €</b><br>pagou <b>23 €</b></div>
+    <div class="iva-entrega fragment" data-fragment-index="4">entrega <b>69 − 23 = 46 €</b></div></div>
+  <div class="iva-seta-curta">→</div>
+  <div class="iva-etapa"><span class="iva-ico">📦</span><b>Armazenista</b>
+    <div class="iva-conta fragment" data-fragment-index="5">cobrou <b>92 €</b><br>pagou <b>69 €</b></div>
+    <div class="iva-entrega fragment" data-fragment-index="6">entrega <b>92 − 69 = 23 €</b></div></div>
+  <div class="iva-seta-curta">→</div>
+  <div class="iva-etapa"><span class="iva-ico">🏬</span><b>Loja</b>
+    <div class="iva-conta fragment" data-fragment-index="7">cobrou <b>138 €</b><br>pagou <b>92 €</b></div>
+    <div class="iva-entrega fragment" data-fragment-index="8">entrega <b>138 − 92 = 46 €</b></div></div>
+  <div class="iva-seta-curta">→</div>
+  <div class="iva-etapa iva-final"><span class="iva-ico">🏠</span><b>Consumidor</b>
+    <div class="iva-conta fragment" data-fragment-index="1">pagou <b>138 €</b> de IVA<br>e não recebe nada de volta</div></div>
+</div>
+<div class="iva-estado">🏛️ O Estado recebe:
+  <span class="fragment" data-fragment-index="2">23 €</span>
+  <span class="fragment" data-fragment-index="4">+ 46 €</span>
+  <span class="fragment" data-fragment-index="6">+ 23 €</span>
+  <span class="fragment" data-fragment-index="8">+ 46 €</span>
+  <span class="fragment" data-fragment-index="9">= <b>138 €</b></span>
+</div>
+<div class="destaque teal fragment iva-nota" data-fragment-index="10">O Estado recebe <b>138 €</b>, exatamente o IVA que o consumidor pagou (600 × 0,23 = 138 €), mas <b>em quatro prestações</b>, uma por cada empresa do percurso.</div>
+<p class="iva-legenda">* Para simplificar, a madeira vem da floresta da própria serração: não pagou IVA nenhum.</p>
+```
+
+## Porque se chama «valor acrescentado»?
+
+::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<table class="iva-tabela">
+  <thead><tr><th></th><th>compra por</th><th>vende por</th><th>valor acrescentado</th><th>entrega ao Estado</th></tr></thead>
+  <tbody>
+    <tr class="fragment"><td>🌲 Serração</td><td>0 €</td><td>100 €</td><td><b>100 €</b></td><td>23 €</td></tr>
+    <tr class="fragment"><td>🏭 Fábrica</td><td>100 €</td><td>300 €</td><td><b>200 €</b></td><td>46 €</td></tr>
+    <tr class="fragment"><td>📦 Armazenista</td><td>300 €</td><td>400 €</td><td><b>100 €</b></td><td>23 €</td></tr>
+    <tr class="fragment"><td>🏬 Loja</td><td>400 €</td><td>600 €</td><td><b>200 €</b></td><td>46 €</td></tr>
+    <tr class="fragment iva-total"><td>Total</td><td></td><td></td><td><b>600 €</b></td><td><b>138 €</b></td></tr>
+  </tbody>
+</table>
+```
+:::
+::: {.column width="42%" .texto-passo}
+::: {.fragment}
+Cada empresa entrega ao Estado **23 % do valor que acrescentou** à mesa:
+$$200\times 0{,}23 = 46 \text{ €}$$
+:::
+
+::: {.destaque .teal .fragment}
+Os valores acrescentados somam o **preço final sem IVA** (600 €); por isso as entregas somam o **IVA do preço final** (138 €).
+:::
+
+::: {.destaque .coral .fragment}
+As empresas só **cobram e entregam**: quem paga o imposto todo é o **consumidor final**, que não o pode descontar.
+:::
+:::
+:::
+
+## Explora: outro produto, outra taxa
+
+::: {.columns}
+::: {.column width="38%" .texto-passo}
+Escolhe quanto valor acrescenta cada etapa e a taxa de IVA.
+
+```{ojs}
+//| echo: false
+viewof ivTaxa = Inputs.radio([6, 13, 23], {value: 23, label: "Taxa de IVA (%)"})
+viewof ivV1 = Inputs.range([0, 300], {value: 100, step: 10, label: "Serração (€)"})
+viewof ivV2 = Inputs.range([0, 300], {value: 200, step: 10, label: "Fábrica (€)"})
+viewof ivV3 = Inputs.range([0, 300], {value: 100, step: 10, label: "Armazenista (€)"})
+viewof ivV4 = Inputs.range([0, 300], {value: 200, step: 10, label: "Loja (€)"})
+```
+:::
+::: {.column width="62%"}
+```{ojs}
+//| echo: false
+ivEtapas = ["Serração", "Fábrica", "Armazenista", "Loja"]
+ivCores = ["#16a34a", "#1d4ed8", "#7c3aed", "#ea580c"]
+ivFmt = x => x.toLocaleString("pt-PT", {minimumFractionDigits: 0, maximumFractionDigits: 2})
+ivDados = [ivV1, ivV2, ivV3, ivV4].map((v, i) => ({etapa: ivEtapas[i], va: v, iva: Math.round(v * ivTaxa) / 100}))
+ivFinal = ivV1 + ivV2 + ivV3 + ivV4
+ivTotal = Math.round(ivFinal * ivTaxa) / 100
+Plot.plot({
+  width: 900, height: 260, marginTop: 30, marginLeft: 20, marginRight: 20, marginBottom: 50, style: {fontSize: "20px"},
+  x: {tickFormat: fmtPT, label: "IVA entregue ao Estado (€) →", domain: [0, Math.max(30, ivTotal * 1.05)]},
+  y: {axis: null},
+  color: {domain: ivEtapas, range: ivCores},
+  marks: [
+    Plot.barX(ivDados, Plot.stackX({x: "iva", y: () => "", fill: "etapa", inset: 1})),
+    Plot.text(ivDados.filter(d => d.iva >= ivTotal * 0.09), Plot.stackX({x: "iva", y: () => "", text: d => `${ivFmt(d.iva)} €`, fill: "white", fontSize: 20, fontWeight: 700}))
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+html`<div style="font-size:24px; margin-top:.3em">
+<p style="margin:.2em 0">${ivDados.map((d, i) => `<span style="color:${ivCores[i]}; font-weight:700">${d.etapa}: ${ivFmt(d.iva)} €</span>`).join(" · ")}</p>
+<p style="margin:.6em 0 .2em">Preço final: <b>${ivFmt(ivFinal)} €</b> sem IVA, <b>${ivFmt(ivFinal + ivTotal)} €</b> com IVA.</p>
+<p style="margin:.2em 0; font-weight:700; color:#1d4ed8">O consumidor paga ${ivFmt(ivTotal)} € de IVA = ${ivTaxa} % de ${ivFmt(ivFinal)} €, e o Estado recebe o mesmo, às prestações.</p>
+</div>`
+```
+:::
+:::
+
+## Em resumo
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[🧾 Em cada venda]{.tcartao}
+preço com IVA = preço sem IVA $\times\left(1 + \frac{\text{taxa}}{100}\right)$
+:::
+::: {.cartao .mostarda .fragment}
+[🏭 Cada empresa entrega ao Estado]{.tcartao}
+o IVA que **cobrou** na venda **menos** o IVA que **pagou** na compra, ou seja, a taxa aplicada ao **valor que acrescentou**.
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.cartao .verde .fragment}
+[🏛️ No fim do percurso]{.tcartao}
+o Estado recebeu, somando as prestações, o IVA do preço final.
+:::
+::: {.cartao .coral .fragment}
+[🏠 Quem paga]{.tcartao}
+é o **consumidor final**: é ele que suporta o imposto todo.
+:::
+:::
+:::
