@@ -195,6 +195,8 @@ $p1: $azul; $p2: $vermelho; $p3: $laranja; $p4: $violeta;
 .reveal #indice .indice { text-align: left; margin: 30px auto 0; width: 1100px; font-size: 34.5px; line-height: 1.7; }
 // dois capítulos lado a lado (desde o Capítulo 2, caso contínuo)
 .reveal #indice .indice:has(.topico + .topico) { width: 1480px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 50px; font-size: 30px; line-height: 1.6; }
+// três capítulos lado a lado (desde o Capítulo 3, 2026-12-25, pedido do utilizador: em coluna não cabia)
+.reveal #indice .indice:has(.topico + .topico + .topico) { width: 1540px; grid-template-columns: 1fr 1fr 1fr; column-gap: 36px; font-size: 24px; line-height: 1.55; }
 .reveal #indice .indice .topico { border-left: 5px solid #1d4ed8; padding: 4px 0 4px 24px; margin-bottom: 28px; }
 .reveal #indice .indice .nome-topico { margin: 0; font-size: 1.25em; font-weight: 600; color: #111; }
 .reveal #indice .indice .links-topico { margin: 0 0 4px; }
