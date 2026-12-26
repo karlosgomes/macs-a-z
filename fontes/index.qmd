@@ -25,6 +25,7 @@ pagetitle: "MACS A...Z — Matemática Aplicada às Ciências Sociais"
   <div class="topico">
     <p class="nome-topico">Modelos Matemáticos em Finanças</p>
     <p class="links-topico"><span class="metodo">Percentagens e o percurso do IVA</span> · <a href="#/iva">Resumo</a> · <a href="#/iva-problemas">Problemas</a></p>
+    <p class="links-topico"><span class="metodo">Juros simples e compostos</span> · <a href="#/jur">Resumo</a> · <a href="#/jur-problemas">Problemas</a></p>
     <p class="links-topico"><span class="metodo">Comparar propostas e tarifários</span> · <a href="#/tar">Resumo</a> · <a href="#/tar-problemas">Problemas</a></p>
   </div>
 </div>
@@ -63,5 +64,7 @@ pagetitle: "MACS A...Z — Matemática Aplicada às Ciências Sociais"
 # Modelos Matemáticos em Finanças {#fin .capitulo data-rotulo="Capítulo 3"}
 
 {{< include _corpo_10_iva.qmd >}}
+
+{{< include _corpo_11_juros.qmd >}}
 
 {{< include _corpo_09_tarifarios.qmd >}}

@@ -15,6 +15,7 @@ FONTES = {
     "_fonte_continuo/_07_selecionador_unico_modelo.qmd": "selecionador_unico.py",
     "_fonte_continuo/_08_ultimo_a_diminuir_modelo.qmd": "ultimo_a_diminuir.py",
     "_corpo_10_iva.qmd": "preco_com_iva.py",
+    "_corpo_11_juros.qmd": "capitalizacao_mensal.py",
 }
 BLOCO = re.compile(r"(```\{\.python[^}]*\}\n)(.*?)(\n```\n)((?:\n\[[^\n]*\{\.app-python[^\n]*\}\n)*)", re.S)
 

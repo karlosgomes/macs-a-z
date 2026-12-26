@@ -285,3 +285,11 @@ $p1: $azul; $p2: $vermelho; $p3: $laranja; $p4: $violeta;
 .reveal .iva-junto .iva-seta .iva-mais { margin-top: 44px; font-size: .95em; }
 .reveal .iva-seta .iva-total { margin-top: 8px; font-size: .95em; color: $vermelho; }
 .reveal .iva-seta .iva-total b { color: $vermelho; }
+
+// ---------- tabelas que se preenchem linha a linha (3.2 Juros, 2026-12-26) ----------
+.reveal table.tab-passos { font-size: 30px; border-collapse: collapse; margin-top: 10px; }
+.reveal table.tab-passos th { font-size: .82em; color: $azul; border-bottom: 2px solid $azul; padding: 6px 14px; }
+.reveal table.tab-passos td { white-space: nowrap; padding: 7px 14px; border-bottom: 1px solid $linha; text-align: center; }
+.reveal table.tab-passos td:first-child { white-space: nowrap; }
+.reveal table.tab-passos.tab-larga { margin: 30px auto 40px; font-size: 28px; }
+.reveal table.tab-passos.tab-larga td:first-child { text-align: left; font-weight: 700; }

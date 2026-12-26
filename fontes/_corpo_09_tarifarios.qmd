@@ -1,6 +1,6 @@
-# Comparar propostas e tarifários {#tar .capitulo data-rotulo="3.2 · Resumo"}
+# Comparar propostas e tarifários {#tar .capitulo data-rotulo="3.3 · Resumo"}
 
-<!-- Escrito à mão (sem gerador). Capítulo 3 · Modelos Matemáticos em Finanças, 3.2 (era a 3.1 até 2026-12-26: o utilizador pôs os tarifários depois dos juros; os diapositivos das percentagens e do Python do IVA passaram para a 3.1 «Percentagens e o percurso do IVA»).
+<!-- Escrito à mão (sem gerador). Capítulo 3 · Modelos Matemáticos em Finanças, 3.3 (era a 3.1 até 2026-12-26: o utilizador pôs os tarifários depois dos juros; os diapositivos das percentagens e do Python do IVA passaram para a 3.1 «Percentagens e o percurso do IVA»).
      Problemas: itens de exame da compilação ~/…/MACS/2024_25/10CLH1/Modelos_Financeiros/modelos_financeiros.pdf.
      As células Observable usam nomes com prefixo (tr…, t1…, t6…): o runtime é um só para o livro inteiro. -->
 

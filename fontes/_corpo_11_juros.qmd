@@ -1,0 +1,678 @@
+# Juros simples e compostos {#jur .capitulo data-rotulo="3.2 · Resumo"}
+
+<!-- Escrito à mão (sem gerador). Capítulo 3 · Modelos Matemáticos em Finanças, 3.2 (2026-12-26, pedido do utilizador).
+     Segue as Aprendizagens Essenciais de MACS 10.º ano (pp. 32–33): juro simples e composto, períodos de capitalização,
+     capital inicial e tempo mínimo, Python (programa da capitalização mensal das AE).
+     Exemplo do resumo: 1000 € a 3 % ao ano. Simples: 1030, 1060, 1090, 1120, 1150. Composto: 1030; 1060,90; 1092,73; 1125,51; 1159,27.
+     Capitalizações: 1000 € a 6 % ao ano, 2 anos: 1123,60 / 1125,51 / 1126,49 / 1127,16. Ao contrário: 2000 : 1,03^5 ≈ 1725,22 €; 1000 → 1200 € em 7 anos.
+     Problemas da compilação …/MACS/2024_25/10CLH1/Modelos_Financeiros/modelos_financeiros.pdf (escolhidos pelo utilizador):
+     P1 Carla 2013 1.ª F (6 %), P2 Jerónimo 2011 2.ª F (29 717 €), P3 Mariana 2018 1.ª F (3551 € × 3400 €), P4 António 2010 2.ª F, 32.2 (1560 € × 1275 €).
+     Células Observable com prefixo j0… (resumo) e jp1…jp4 (problemas). -->
+
+## Capital, juro e taxa
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[🏦 Um depósito]{.tcartao}
+Depositas **1000 €** num banco, a uma **taxa de juro de 3 % ao ano**.
+:::
+::: {.cartao .verde .fragment}
+[💶 Ao fim de um ano]{.tcartao}
+o banco paga-te o **juro**: $1000\times 0{,}03 = 30$ €.
+
+Ficas com $1000 + 30 = 1030$ €.
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+**As palavras e as letras:**
+
+- **capital inicial** $C$: o dinheiro depositado (1000 €);
+- **taxa de juro** $i$, por período, em dízima: $3\,\% = 0{,}03$;
+- **período de capitalização**: de quanto em quanto tempo se paga o juro (ano, semestre, trimestre, mês);
+- **capital final** $C_n$: o que tens ao fim de $n$ períodos.
+:::
+
+::: {.destaque .teal .fragment}
+E no segundo ano? Há duas maneiras de contar o juro: **simples** ou **composto**.
+:::
+:::
+:::
+
+## Juro simples
+
+::: {.columns}
+::: {.column width="56%"}
+```{=html}
+<table class="tab-passos">
+  <thead><tr><th>ano</th><th>conta</th><th>capital</th><th>juro do ano</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td></td><td>1000 €</td><td></td></tr>
+    <tr class="fragment"><td>1</td><td>1000 + 30</td><td>1030 €</td><td>30 €</td></tr>
+    <tr class="fragment"><td>2</td><td>1030 + 30</td><td>1060 €</td><td>30 €</td></tr>
+    <tr class="fragment"><td>3</td><td>1060 + 30</td><td>1090 €</td><td>30 €</td></tr>
+    <tr class="fragment"><td>4</td><td>1090 + 30</td><td>1120 €</td><td>30 €</td></tr>
+    <tr class="fragment"><td>5</td><td>1120 + 30</td><td>1150 €</td><td>30 €</td></tr>
+  </tbody>
+</table>
+```
+:::
+::: {.column width="44%" .texto-passo}
+::: {.fragment}
+O juro é sempre **3 % do capital inicial**: 30 € todos os anos.
+:::
+
+::: {.fragment}
+Ao fim de $n$ anos, juntaram-se $n$ juros iguais:
+$$C_n = C + C\times n\times i$$
+$$C_5 = 1000 + 1000\times 5\times 0{,}03 = 1150 \text{ €}$$
+:::
+
+::: {.destaque .teal .fragment}
+O capital **cresce sempre o mesmo** (+30 € por ano): é um **modelo linear**.
+:::
+:::
+:::
+
+## Juro composto
+
+::: {.columns}
+::: {.column width="56%"}
+```{=html}
+<table class="tab-passos">
+  <thead><tr><th>ano</th><th>conta</th><th>capital</th><th>juro do ano</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td></td><td>1000 €</td><td></td></tr>
+    <tr class="fragment"><td>1</td><td>1000 × 1,03</td><td>1030 €</td><td>30 €</td></tr>
+    <tr class="fragment"><td>2</td><td>1030 × 1,03</td><td>1060,90 €</td><td>30,90 €</td></tr>
+    <tr class="fragment"><td>3</td><td>1060,90 × 1,03</td><td>1092,73 €</td><td>31,83 €</td></tr>
+    <tr class="fragment"><td>4</td><td>1092,73 × 1,03</td><td>1125,51 €</td><td>32,78 €</td></tr>
+    <tr class="fragment"><td>5</td><td>1125,51 × 1,03</td><td>1159,27 €</td><td>33,76 €</td></tr>
+  </tbody>
+</table>
+```
+:::
+::: {.column width="44%" .texto-passo}
+::: {.fragment}
+O juro de cada ano **junta-se ao capital** e, no ano seguinte, **também rende juro**: o juro do ano vai aumentando.
+:::
+
+::: {.fragment}
+Cada ano multiplica por $1 + i = 1{,}03$:
+$$C_n = C\times(1 + i)^n$$
+$$C_5 = 1000\times 1{,}03^5 \approx 1159{,}27 \text{ €}$$
+:::
+
+::: {.destaque .teal .fragment}
+O capital é **multiplicado sempre pelo mesmo número** (×1,03 por ano): é um **modelo exponencial**.
+:::
+:::
+:::
+
+## Simples ou composto?
+
+::: {.columns}
+::: {.column width="34%" .texto-passo}
+```{ojs}
+//| echo: false
+viewof j0C = Inputs.range([100, 5000], {value: 1000, step: 100, label: "Capital (€)"})
+viewof j0i = Inputs.range([1, 15], {value: 3, step: 0.5, label: "Taxa anual (%)"})
+viewof j0n = Inputs.range([1, 40], {value: 30, step: 1, label: "Anos"})
+```
+
+```{ojs}
+//| echo: false
+j0F = x => x.toLocaleString("pt-PT", {minimumFractionDigits: 2, maximumFractionDigits: 2})
+j0S = n => j0C * (1 + n * j0i / 100)
+j0K = n => j0C * (1 + j0i / 100) ** n
+html`<div style="font-size:24px">
+<p style="margin:.3em 0; color:#1d4ed8">Simples: <b>${j0F(j0S(j0n))} €</b></p>
+<p style="margin:.3em 0; color:#ea580c">Composto: <b>${j0F(j0K(j0n))} €</b></p>
+<p style="margin:.3em 0">Diferença: <b>${j0F(j0K(j0n) - j0S(j0n))} €</b></p>
+</div>`
+```
+
+::: {.destaque .fragment}
+No 1.º ano dão o mesmo; depois, o **composto ganha sempre**, e a diferença aumenta cada vez mais depressa.
+:::
+:::
+::: {.column width="66%"}
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 960, height: 560, marginTop: 30, marginLeft: 80, marginRight: 140, marginBottom: 50, style: {fontSize: "20px"},
+  x: {label: "anos →", domain: [0, j0n]}, y: {tickFormat: fmtPT, label: "↑ capital (€)", grid: true, domain: [0, j0K(j0n) * 1.05]},
+  marks: [
+    Plot.line(d3.range(0, j0n + 1), {x: d => d, y: j0S, stroke: "#1d4ed8", strokeWidth: 3}),
+    Plot.dot(d3.range(0, j0n + 1), {x: d => d, y: j0S, fill: "#1d4ed8", r: j0n > 20 ? 3 : 5}),
+    Plot.line(d3.range(0, j0n + 1), {x: d => d, y: j0K, stroke: "#ea580c", strokeWidth: 3}),
+    Plot.dot(d3.range(0, j0n + 1), {x: d => d, y: j0K, fill: "#ea580c", r: j0n > 20 ? 3 : 5}),
+    Plot.text([j0n], {x: d => d, y: j0S, text: () => "simples", dx: 10, textAnchor: "start", fill: "#1d4ed8", fontSize: 22, fontWeight: 700}),
+    Plot.text([j0n], {x: d => d, y: j0K, text: () => "composto", dx: 10, textAnchor: "start", fill: "#ea580c", fontSize: 22, fontWeight: 700})
+  ]
+})
+```
+:::
+:::
+
+## Períodos de capitalização
+
+::: {.columns}
+::: {.column width="56%"}
+::: {.texto-passo}
+**1000 €** a uma taxa de **6 % ao ano**, em juro composto, durante **2 anos**.
+:::
+
+```{=html}
+<table class="tab-passos">
+  <thead><tr><th>juros pagos</th><th>k</th><th>taxa de cada período</th><th>conta</th><th>capital final</th></tr></thead>
+  <tbody>
+    <tr class="fragment"><td>uma vez por ano</td><td>1</td><td>6 %</td><td>1000 × 1,06²</td><td>1123,60 €</td></tr>
+    <tr class="fragment"><td>semestralmente</td><td>2</td><td>6 % : 2 = 3 %</td><td>1000 × 1,03⁴</td><td>1125,51 €</td></tr>
+    <tr class="fragment"><td>trimestralmente</td><td>4</td><td>6 % : 4 = 1,5 %</td><td>1000 × 1,015⁸</td><td>1126,49 €</td></tr>
+    <tr class="fragment"><td>mensalmente</td><td>12</td><td>6 % : 12 = 0,5 %</td><td>1000 × 1,005²⁴</td><td>1127,16 €</td></tr>
+  </tbody>
+</table>
+```
+:::
+::: {.column width="44%" .texto-passo}
+::: {.fragment}
+Com $k$ capitalizações por ano, a taxa de cada período é $\frac{i}{k}$ e, em $n$ anos, há $k\times n$ períodos:
+$$C_n = C\times\left(1 + \frac{i}{k}\right)^{k n}$$
+:::
+
+::: {.destaque .teal .fragment}
+Com a mesma taxa anual, **quanto mais vezes se pagam os juros, mais capital** no fim: o juro começa a render juro mais cedo.
+:::
+:::
+:::
+
+## Ao contrário: quanto depositar? quanto tempo?
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[💰 Quanto depositar hoje?]{.tcartao}
+Para ter **2000 €** daqui a **5 anos**, a 3 % ao ano (juro composto):
+:::
+::: {.fragment}
+$$C\times 1{,}03^5 = 2000$$
+$$C = \frac{2000}{1{,}03^5} \approx 1725{,}22 \text{ €}$$
+:::
+::: {.destaque .teal .fragment}
+Para saber o capital inicial, **divide-se** o capital final por $(1+i)^n$.
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.cartao .mostarda}
+[⏳ Quanto tempo?]{.tcartao}
+1000 € a 3 % ao ano (juro composto): quando passa dos **1200 €**?
+:::
+
+```{=html}
+<table class="tab-passos">
+  <thead><tr><th>anos</th><th>capital</th></tr></thead>
+  <tbody>
+    <tr class="fragment"><td>5</td><td>1000 × 1,03⁵ ≈ 1159,27 €</td></tr>
+    <tr class="fragment"><td>6</td><td>1000 × 1,03⁶ ≈ 1194,05 €</td></tr>
+    <tr class="fragment"><td>7</td><td>1000 × 1,03⁷ ≈ <b>1229,87 €</b></td></tr>
+  </tbody>
+</table>
+```
+
+::: {.destaque .teal .fragment}
+Só ao fim de **7 anos**. Como na folha de cálculo: ano a ano, até passar o objetivo.
+:::
+:::
+:::
+
+## Em Python: a capitalização mensal
+
+::: {.columns}
+::: {.column width="58%"}
+```{.python}
+# capital final com capitalização mensal ao fim de n meses
+ci = 300        # capital inicial
+r = 0.03        # taxa de juro anual
+n = 10          # número de meses
+cf = ci * (1 + r / 12) ** n
+print("O valor final ao fim de", n, "meses é", round(cf, 2), "€")
+```
+
+[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyBjYXBpdGFsIGZpbmFsIGNvbSBjYXBpdGFsaXphw6fDo28gbWVuc2FsIGFvIGZpbSBkZSBuIG1lc2VzCmNpID0gMzAwICAgICAgICAjIGNhcGl0YWwgaW5pY2lhbApyID0gMC4wMyAgICAgICAgIyB0YXhhIGRlIGp1cm8gYW51YWwKbiA9IDEwICAgICAgICAgICMgbsO6bWVybyBkZSBtZXNlcwpjZiA9IGNpICogKDEgKyByIC8gMTIpICoqIG4KcHJpbnQoIk8gdmFsb3IgZmluYWwgYW8gZmltIGRlIiwgbiwgIm1lc2VzIMOpIiwgcm91bmQoY2YsIDIpLCAi4oKsIikK&nome=capitalizacao_mensal.py){.app-python target="_blank"}
+:::
+::: {.column width="42%" .texto-passo}
+Exemplo das Aprendizagens Essenciais de MACS (10.º ano), adaptado.
+
+::: {.fragment}
+`r / 12` é a taxa de cada mês e `** n` eleva a $n$: é a fórmula $C\times\left(1+\frac{i}{k}\right)^{k n}$ com $k = 12$.
+:::
+
+::: {.fragment}
+**Experimenta mudar o programa:** usa um ciclo `for` para escrever o capital **mês a mês**, ou descobre ao fim de quantos meses os 300 € passam dos 310 €.
+:::
+:::
+:::
+
+## Em resumo
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[📏 Juro simples: linear]{.tcartao}
+$C_n = C + C\times n\times i$: o juro é sempre calculado sobre o capital inicial.
+:::
+::: {.cartao .mostarda .fragment}
+[📈 Juro composto: exponencial]{.tcartao}
+$C_n = C\times(1+i)^n$: o juro de cada período passa a render juro.
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.cartao .verde .fragment}
+[🗓️ $k$ capitalizações por ano]{.tcartao}
+$C_n = C\times\left(1+\frac{i}{k}\right)^{k n}$: taxa $\frac{i}{k}$ em cada período, $k\times n$ períodos.
+:::
+::: {.cartao .coral .fragment}
+[🔁 Ao contrário]{.tcartao}
+Capital inicial: divide-se. Tempo mínimo: período a período, até passar o objetivo.
+:::
+:::
+:::
+
+
+# Juros simples e compostos — Problemas {#jur-problemas .lista-problemas .problemas-az}
+
+```{=html}
+<div class="indice largo">
+  <p class="links-topico"><a href="#/jur">Ver o resumo teórico</a></p>
+  <ol class="duas-colunas">
+    <li><a href="#/jur-p1">As poupanças da Carla — Exame 2013, 1.ª fase: qual é a taxa trimestral?</a></li>
+    <li><a href="#/jur-p2">O depósito do senhor Jerónimo — Exame 2011, 2.ª fase: simples ou composto?</a></li>
+    <li><a href="#/jur-p3">A viagem da Mariana — Exame 2018, 1.ª fase: depósito ou fundo de investimento?</a></li>
+    <li><a href="#/jur-p4">O aluguer do António — Exame 2010, 2.ª fase: mais 20 € ou o dobro?</a></li>
+  </ol>
+</div>
+```
+
+## Problema 1 · As poupanças da Carla [exame]{.etiqueta} {#jur-p1}
+
+::: {.columns}
+::: {.column width="14%" .centro}
+[🏦]{style="font-size:4em"}
+:::
+::: {.column width="86%" .texto-passo}
+Com o objetivo de rentabilizar as suas poupanças, a Carla pesquisou na Internet instituições financeiras da localidade de Bicas.
+
+A instituição financeira PIPA oferece a garantia da obtenção de **1680 euros** por um depósito inicial de **1500 euros**, em regime de juros simples, num prazo de aplicação igual a **seis meses**, com uma **taxa de juro trimestral**.
+
+Segundo essa instituição financeira, o capital final é dado pela expressão $C_n = C + C\times n\times i$, em que $C_n$ é o capital final, $C$ o capital inicial, $n$ o número de períodos de capitalização e $i$ a taxa de juro referente ao período de capitalização.
+
+[Determina a taxa de juro trimestral que a instituição PIPA propõe para o depósito inicial de 1500 euros, tendo em consideração a garantia oferecida.]{.pergunta}
+
+Apresenta o resultado na forma de percentagem.
+
+[Exame Nacional de MACS, 2013, 1.ª fase (adaptado)]{.fonte}
+:::
+:::
+
+## Problema 1 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[🗓️ Quantos períodos?]{.tcartao}
+A taxa é **trimestral** e seis meses são **dois trimestres**: $n = 2$.
+:::
+::: {.destaque .coral .fragment}
+Cuidado: $n$ conta **trimestres**, não meses ($n = 2$, e não 6).
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+$$1680 = 1500 + 1500\times 2\times i$$
+$$180 = 3000\, i$$
+$$i = \frac{180}{3000} = 0{,}06$$
+:::
+
+::: {.destaque .teal .fragment}
+A taxa de juro trimestral é **6 %**.
+:::
+:::
+:::
+
+## Problema 1 · Explora
+
+::: {.columns}
+::: {.column width="36%" .texto-passo}
+Procura a taxa trimestral que garante os 1680 € ao fim de 2 trimestres.
+
+```{ojs}
+//| echo: false
+viewof jp1i = Inputs.range([0, 12], {value: 3, step: 0.5, label: "Taxa trimestral (%)"})
+```
+
+```{ojs}
+//| echo: false
+jp1C = n => 1500 + 1500 * n * jp1i / 100
+html`<p style="font-size:26px">Ao fim de 2 trimestres: <b>${jp1C(2).toLocaleString("pt-PT", {minimumFractionDigits: 2, maximumFractionDigits: 2})} €</b></p>
+<p style="font-size:26px; font-weight:700; color:${jp1C(2) === 1680 ? "#16a34a" : "#1d4ed8"}">${jp1C(2) === 1680 ? "É esta: os 1680 € garantidos!" : jp1C(2) < 1680 ? "Ainda não chega aos 1680 €." : "Passa dos 1680 €."}</p>`
+```
+:::
+::: {.column width="64%"}
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 920, height: 480, marginTop: 30, marginLeft: 80, marginRight: 120, marginBottom: 50, style: {fontSize: "20px"},
+  x: {label: "trimestres →", domain: [0, 4], ticks: [0, 1, 2, 3, 4], tickFormat: d => String(d)}, y: {tickFormat: fmtPT, label: "↑ capital (€)", domain: [1450, 2250], ticks: d3.range(1500, 2300, 100), grid: true},
+  marks: [
+    Plot.ruleY([1680], {stroke: "#16a34a", strokeWidth: 2, strokeDasharray: "6 4"}),
+    Plot.text([1680], {x: () => 4, y: d => d, text: () => "1680 €", dx: 8, textAnchor: "start", fill: "#16a34a", fontSize: 22, fontWeight: 700}),
+    Plot.line([0, 1, 2, 3, 4], {x: d => d, y: jp1C, stroke: "#1d4ed8", strokeWidth: 3}),
+    Plot.dot([0, 1, 3, 4], {x: d => d, y: jp1C, fill: "#1d4ed8", r: 6}),
+    Plot.dot([2], {x: d => d, y: jp1C, fill: "#ea580c", r: 10})
+  ]
+})
+```
+:::
+:::
+
+## Problema 2 · O depósito do senhor Jerónimo [exame]{.etiqueta} {#jur-p2}
+
+::: {.columns}
+::: {.column width="48%"}
+| Evolução do depósito (instituição A) | |
+|:--|--:|
+| $A_0$: capital depositado no final de 2004 | 25 000,00 € |
+| $A_1$: capital acumulado no final de 2005 | 25 625,00 € |
+| $A_2$: capital acumulado no final de 2006 | 26 265,63 € |
+| $A_3$: capital acumulado no final de 2007 | 26 922,27 € |
+| $A_4$: capital acumulado no final de 2008 | 27 595,32 € |
+:::
+::: {.column width="52%" .texto-passo}
+O senhor Jerónimo depositou a quantia de 25 000,00 € numa conta na instituição financeira A. O depósito evoluiu como se apresenta na tabela.
+
+O senhor Jerónimo decidiu prolongar a permanência do capital depositado na sua conta na instituição A, nas mesmas condições, **por mais três anos**.
+
+[Determina o capital acumulado no final de 2011.]{.pergunta}
+
+Apresenta o resultado arredondado às unidades.
+
+[Exame Nacional de MACS, 2011, 2.ª fase (adaptado)]{.fonte}
+:::
+:::
+
+## Problema 2 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[➖ Diferenças de um ano para o outro]{.tcartao}
+625,00 · 640,63 · 656,64 · 673,05: **não são iguais**, logo não é juro simples.
+:::
+::: {.fragment}
+::: {.cartao .mostarda}
+[➗ Quocientes de um ano para o outro]{.tcartao}
+$\frac{25\,625}{25\,000} = 1{,}025$ · $\frac{26\,265{,}63}{25\,625} \approx 1{,}025$ · … sempre **1,025**: é **juro composto** a **2,5 %** ao ano.
+:::
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+Do final de 2004 ao final de 2011 são **7 anos**:
+$$A_7 = 25\,000\times 1{,}025^7 \approx 29\,717{,}14$$
+:::
+
+::: {.fragment}
+(Ou, a partir de 2008: $27\,595{,}32\times 1{,}025^3 \approx 29\,717{,}14$.)
+:::
+
+::: {.destaque .teal .fragment}
+No final de 2011, o capital acumulado é **29 717 €**.
+:::
+:::
+:::
+
+## Problema 2 · Explora
+
+::: {.columns}
+::: {.column width="34%" .texto-passo}
+```{ojs}
+//| echo: false
+viewof jp2ate = Inputs.range([2008, 2030], {value: 2011, step: 1, label: "Até ao final de"})
+viewof jp2simples = Inputs.toggle({label: "E se fosse juro simples?", value: false})
+```
+
+```{ojs}
+//| echo: false
+jp2K = a => 25000 * 1.025 ** (a - 2004)
+jp2S = a => 25000 + 625 * (a - 2004)
+jp2F = x => x.toLocaleString("pt-PT", {minimumFractionDigits: 2, maximumFractionDigits: 2})
+html`<div style="font-size:24px">
+<p style="margin:.3em 0; color:#ea580c">Composto (2,5 %): <b>${jp2F(jp2K(jp2ate))} €</b></p>
+${jp2simples ? html`<p style="margin:.3em 0; color:#1d4ed8">Simples (+625 € por ano): <b>${jp2F(jp2S(jp2ate))} €</b></p>` : ""}
+</div>`
+```
+:::
+::: {.column width="66%"}
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 960, height: 540, marginTop: 30, marginLeft: 90, marginRight: 40, marginBottom: 50, style: {fontSize: "20px"},
+  x: {label: "final do ano →", domain: [2004, jp2ate], ticks: d3.range(2004, jp2ate + 1, jp2ate - 2004 > 12 ? 2 : 1), tickFormat: d => String(d)}, y: {tickFormat: fmtPT, label: "↑ capital (€)", grid: true},
+  marks: [
+    jp2simples ? Plot.line(d3.range(2004, jp2ate + 1), {x: d => d, y: jp2S, stroke: "#1d4ed8", strokeWidth: 3, strokeDasharray: "8 5"}) : null,
+    Plot.line(d3.range(2004, jp2ate + 1), {x: d => d, y: jp2K, stroke: "#ea580c", strokeWidth: 3}),
+    Plot.dot(d3.range(2004, jp2ate + 1), {x: d => d, y: jp2K, fill: d => d <= 2008 ? "#111" : "#ea580c", r: 6}),
+    Plot.text([2008], {x: d => d, y: jp2K, text: () => "dados da tabela", dy: -18, fill: "#111", fontSize: 18})
+  ]
+})
+```
+:::
+:::
+
+## Problema 3 · A viagem da Mariana [exame]{.etiqueta} {#jur-p3}
+
+::: {.columns}
+::: {.column width="55%" .texto-passo}
+No início de 2010, a Mariana consultou o seu gestor de conta para decidir a melhor maneira de investir um capital de **2800 euros** que pretendia vir a utilizar no **início de 2016**. O gestor apresentou-lhe duas alternativas, de acordo com as quais o capital não poderia ser movimentado até ao início de 2016.
+
+::: {.cartao}
+[Alternativa 1]{.tcartao}
+Depósito bancário em juro composto, com uma **taxa de juro anual de 4 %**, com **juros pagos semestralmente**. O capital final ao fim de $n$ anos é $C_n = C\times\left(1 + \frac{i}{k}\right)^{k n}$ ($C$ capital investido, $i$ taxa de juro anual, $k$ número de capitalizações por ano, $n$ número de anos).
+:::
+::: {.cartao .mostarda}
+[Alternativa 2]{.tcartao}
+Adquirir unidades de participação (UP) de um fundo de investimento. Por exemplo, se uma UP valer 12 euros, com 120 euros compram-se 10 UP. As UP podem depois ser vendidas pelo seu valor no momento da venda.
+:::
+:::
+::: {.column width="45%" .texto-passo}
+```{ojs}
+//| echo: false
+jp3Pts = [[2010, 14], [2010.5, 24], [2010.85, 34], [2011.1, 38.2], [2011.6, 38], [2012, 37], [2012.5, 32], [2013, 25.5], [2013.6, 21.3], [2014, 22], [2014.6, 24.2], [2015.2, 25.5], [2015.5, 24.8], [2016, 17]]
+jp3v = t => { const k = jp3Pts.findIndex(p => p[0] >= t); if (k <= 0) return jp3Pts[0][1]; const [a, va] = jp3Pts[k - 1], [b, vb] = jp3Pts[k]; return va + (vb - va) * (t - a) / (b - a) }
+Plot.plot({
+  width: 620, height: 380, marginTop: 20, marginLeft: 60, marginRight: 20, marginBottom: 50, style: {fontSize: "18px"},
+  x: {label: "Ano →", domain: [2010, 2016.3], ticks: [2010, 2012, 2014, 2016], tickFormat: d => String(d)},
+  y: {label: "↑ Valor de cada UP (€)", domain: [0, 42], ticks: [14, 17, 22, 37]},
+  marks: [
+    Plot.arrow([[2010, 0, 2016.3, 0], [2010, 0, 2010, 42]], {x1: d => d[0], y1: d => d[1], x2: d => d[2], y2: d => d[3], stroke: "#111", strokeWidth: 1.5, headLength: 10}),
+    Plot.link([[2012, 37], [2014, 22], [2016, 17]], {x1: () => 2010, x2: d => d[0], y1: d => d[1], y2: d => d[1], stroke: "#64748b", strokeDasharray: "5 4"}),
+    Plot.link([[2012, 37], [2014, 22], [2016, 17]], {x1: d => d[0], x2: d => d[0], y1: () => 0, y2: d => d[1], stroke: "#64748b", strokeDasharray: "5 4"}),
+    Plot.line(jp3Pts, {x: d => d[0], y: d => d[1], curve: "catmull-rom", stroke: "#111", strokeWidth: 2.5})
+  ]
+})
+```
+
+A Mariana optou pela Alternativa 1. No início de 2016, consultou, por curiosidade, o gráfico da evolução do valor de cada UP.
+
+[Terá a Mariana optado pela alternativa mais rentável?]{.pergunta}
+
+Apresenta o capital final do depósito, arredondado às unidades, e o que teria obtido com as UP. Caso procedas a arredondamentos nos cálculos intermédios, conserva quatro casas decimais.
+
+[Exame Nacional de MACS, 2018, 1.ª fase (adaptado)]{.fonte}
+:::
+:::
+
+## Problema 3 · Resolução
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao}
+[🏦 Alternativa 1: o depósito]{.tcartao}
+Juros semestrais: $k = 2$; de 2010 a 2016: $n = 6$ anos.
+$$C_6 = 2800\times\left(1 + \frac{0{,}04}{2}\right)^{2\times 6} = 2800\times 1{,}02^{12}\approx 3551 \text{ €}$$
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+::: {.cartao .mostarda}
+[📉 Alternativa 2: as UP]{.tcartao}
+Em 2010, cada UP valia 14 €: $2800 : 14 = 200$ UP.
+
+Em 2016, cada UP valia 17 €: $200\times 17 = 3400$ €.
+:::
+:::
+
+::: {.destaque .teal .fragment}
+$3551 > 3400$: **sim**, a Mariana optou pela alternativa mais rentável.
+:::
+
+::: {.destaque .coral .fragment}
+As UP chegaram a valer 37 € (em 2012), mas o que conta é o valor **no momento da venda**.
+:::
+:::
+:::
+
+## Problema 3 · Explora
+
+::: {.columns}
+::: {.column width="34%" .texto-passo}
+E se a Mariana pudesse levantar tudo noutra altura?
+
+```{ojs}
+//| echo: false
+viewof jp3t = Inputs.range([2010, 2016], {value: 2016, step: 0.5, label: "Levantar em"})
+```
+
+```{ojs}
+//| echo: false
+jp3Dep = t => 2800 * 1.02 ** (2 * (t - 2010))
+jp3UP = t => 200 * jp3v(t)
+jp3F = x => x.toLocaleString("pt-PT", {maximumFractionDigits: 0})
+html`<div style="font-size:24px">
+<p style="margin:.3em 0; color:#1d4ed8">Depósito: <b>${jp3F(jp3Dep(jp3t))} €</b></p>
+<p style="margin:.3em 0; color:#ea580c">200 UP: <b>${jp3F(jp3UP(jp3t))} €</b></p>
+<p style="margin:.5em 0; font-weight:700">${jp3UP(jp3t) > jp3Dep(jp3t) ? "Aqui, as UP rendiam mais." : "Aqui, o depósito rendia mais."}</p>
+</div>`
+```
+
+::: {.destaque .fragment}
+O depósito cresce sempre, devagar e com certeza; o fundo pode subir muito, mas também descer.
+:::
+:::
+::: {.column width="66%"}
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 960, height: 540, marginTop: 30, marginLeft: 80, marginRight: 130, marginBottom: 50, style: {fontSize: "20px"},
+  x: {label: "Ano →", domain: [2010, 2016], ticks: d3.range(2010, 2017), tickFormat: d => String(d)}, y: {tickFormat: fmtPT, label: "↑ valor (€)", grid: true, domain: [0, 8000]},
+  marks: [
+    Plot.line(d3.range(2010, 2016.01, 0.05), {x: d => d, y: jp3UP, stroke: "#ea580c", strokeWidth: 3}),
+    Plot.line(d3.range(2010, 2016.01, 0.5), {x: d => d, y: jp3Dep, stroke: "#1d4ed8", strokeWidth: 3, curve: "step-after"}),
+    Plot.text([2016], {x: d => d, y: jp3Dep, text: () => "depósito", dx: 10, dy: jp3Dep(2016) > jp3UP(2016) ? -14 : 14, textAnchor: "start", fill: "#1d4ed8", fontSize: 22, fontWeight: 700}),
+    Plot.text([2016], {x: d => d, y: jp3UP, text: () => "200 UP", dx: 10, dy: jp3Dep(2016) > jp3UP(2016) ? 14 : -14, textAnchor: "start", fill: "#ea580c", fontSize: 22, fontWeight: 700}),
+    Plot.ruleX([jp3t], {stroke: "#64748b", strokeDasharray: "6 4"}),
+    Plot.dot([jp3t], {x: d => d, y: jp3Dep, r: 8, fill: "#1d4ed8"}),
+    Plot.dot([jp3t], {x: d => d, y: jp3UP, r: 8, fill: "#ea580c"})
+  ]
+})
+```
+:::
+:::
+
+## Problema 4 · O aluguer do António [exame]{.etiqueta} {#jur-p4}
+
+::: {.columns}
+::: {.column width="14%" .centro}
+[🏠]{style="font-size:4em"}
+:::
+::: {.column width="86%" .texto-passo}
+O António vai fazer obras em casa e decidiu alugar uma casa durante as obras. Ficou indeciso entre duas modalidades de pagamento do aluguer:
+
+- **Modalidade A:** paga 125 € na primeira semana, 145 € na segunda semana, e assim sucessivamente, pagando, em cada semana, **mais 20 €** do que pagou na semana anterior;
+- **Modalidade B:** paga 5 € na primeira semana, 10 € na segunda semana e, em cada uma das semanas seguintes, **o dobro** do que pagou na semana anterior.
+
+Considera que o António está a pensar alugar a casa por **8 semanas**.
+
+[Indica, justificando, a modalidade que permite ao António pagar menos no somatório dos valores de aluguer pagos em 8 semanas.]{.pergunta}
+
+Na tua resposta, indica o valor a pagar em cada semana e o somatório das 8 semanas, em cada modalidade, e conclui qual é a mais vantajosa.
+
+[Exame Nacional de MACS, 2010, 2.ª fase (adaptado)]{.fonte}
+:::
+:::
+
+## Problema 4 · Resolução
+
+```{=html}
+<table class="tab-passos tab-larga">
+  <thead><tr><th>semana</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>total</th></tr></thead>
+  <tbody>
+    <tr class="fragment"><td>A (+20 €)</td><td>125</td><td>145</td><td>165</td><td>185</td><td>205</td><td>225</td><td>245</td><td>265</td><td><b>1560 €</b></td></tr>
+    <tr class="fragment"><td>B (×2)</td><td>5</td><td>10</td><td>20</td><td>40</td><td>80</td><td>160</td><td>320</td><td>640</td><td><b>1275 €</b></td></tr>
+  </tbody>
+</table>
+```
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.destaque .teal .fragment}
+$1275 < 1560$: em 8 semanas, a **modalidade B** é a mais vantajosa para o António.
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.destaque .coral .fragment}
+A modalidade A cresce sempre **20 €** (linear); a B **duplica** (exponencial). Na 8.ª semana, a B já custa 640 €: com mais uma semana, deixaria de compensar.
+:::
+:::
+:::
+
+## Problema 4 · Explora
+
+::: {.columns}
+::: {.column width="34%" .texto-passo}
+```{ojs}
+//| echo: false
+viewof jp4n = Inputs.range([1, 12], {value: 8, step: 1, label: "Semanas"})
+```
+
+```{ojs}
+//| echo: false
+jp4A = n => 125 * n + 10 * n * (n - 1)
+jp4B = n => 5 * (2 ** n - 1)
+html`<div style="font-size:24px">
+<p style="margin:.3em 0; color:#1d4ed8">A: <b>${fmtPT(jp4A(jp4n))} €</b> (última semana: ${125 + 20 * (jp4n - 1)} €)</p>
+<p style="margin:.3em 0; color:#ea580c">B: <b>${fmtPT(jp4B(jp4n))} €</b> (última semana: ${fmtPT(5 * 2 ** (jp4n - 1))} €)</p>
+<p style="margin:.5em 0; font-weight:700">${jp4A(jp4n) < jp4B(jp4n) ? "Compensa a modalidade A." : "Compensa a modalidade B."}</p>
+</div>`
+```
+:::
+::: {.column width="66%"}
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 960, height: 540, marginTop: 30, marginLeft: 90, marginRight: 60, marginBottom: 50, style: {fontSize: "20px"},
+  x: {label: "semanas →", domain: [0.5, jp4n + 0.5], ticks: d3.range(1, jp4n + 1)}, y: {tickFormat: fmtPT, label: "↑ total pago (€)", grid: true},
+  marks: [
+    Plot.line(d3.range(1, jp4n + 1), {x: d => d, y: jp4A, stroke: "#1d4ed8", strokeWidth: 3}),
+    Plot.dot(d3.range(1, jp4n + 1), {x: d => d, y: jp4A, fill: "#1d4ed8", r: 6}),
+    Plot.line(d3.range(1, jp4n + 1), {x: d => d, y: jp4B, stroke: "#ea580c", strokeWidth: 3}),
+    Plot.dot(d3.range(1, jp4n + 1), {x: d => d, y: jp4B, fill: "#ea580c", r: 6}),
+    Plot.text([jp4n], {x: d => d, y: jp4A, text: () => "A", dx: 12, textAnchor: "start", fill: "#1d4ed8", fontSize: 24, fontWeight: 700}),
+    Plot.text([jp4n], {x: d => d, y: jp4B, text: () => "B", dx: 12, textAnchor: "start", fill: "#ea580c", fontSize: 24, fontWeight: 700})
+  ]
+})
+```
+:::
+:::
