@@ -209,12 +209,12 @@ p = float(input("Qual é o preço base do artigo? "))
 iva = int(input("Taxa de IVA (6, 13 ou 23)? "))
 if iva == 6 or iva == 13 or iva == 23:
     pf = p * (1 + iva / 100)
-    print("Preço com IVA:", round(pf, 2), "€")
+    print(f"Preço com IVA: {pf:.2f} €")
 else:
-    print("Não existe a taxa de IVA de", iva, "%")
+    print(f"Não existe a taxa de IVA de {iva} %")
 ```
 
-[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyBwcmXDp28gY29tIElWQSBhIHBhcnRpciBkbyBwcmXDp28gYmFzZQpwID0gZmxvYXQoaW5wdXQoIlF1YWwgw6kgbyBwcmXDp28gYmFzZSBkbyBhcnRpZ28%2FICIpKQppdmEgPSBpbnQoaW5wdXQoIlRheGEgZGUgSVZBICg2LCAxMyBvdSAyMyk%2FICIpKQppZiBpdmEgPT0gNiBvciBpdmEgPT0gMTMgb3IgaXZhID09IDIzOgogICAgcGYgPSBwICogKDEgKyBpdmEgLyAxMDApCiAgICBwcmludCgiUHJlw6dvIGNvbSBJVkE6Iiwgcm91bmQocGYsIDIpLCAi4oKsIikKZWxzZToKICAgIHByaW50KCJOw6NvIGV4aXN0ZSBhIHRheGEgZGUgSVZBIGRlIiwgaXZhLCAiJSIpCg%3D%3D&nome=preco_com_iva.py){.app-python target="_blank"}
+[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyBwcmXDp28gY29tIElWQSBhIHBhcnRpciBkbyBwcmXDp28gYmFzZQpwID0gZmxvYXQoaW5wdXQoIlF1YWwgw6kgbyBwcmXDp28gYmFzZSBkbyBhcnRpZ28%2FICIpKQppdmEgPSBpbnQoaW5wdXQoIlRheGEgZGUgSVZBICg2LCAxMyBvdSAyMyk%2FICIpKQppZiBpdmEgPT0gNiBvciBpdmEgPT0gMTMgb3IgaXZhID09IDIzOgogICAgcGYgPSBwICogKDEgKyBpdmEgLyAxMDApCiAgICBwcmludChmIlByZcOnbyBjb20gSVZBOiB7cGY6LjJmfSDigqwiKQplbHNlOgogICAgcHJpbnQoZiJOw6NvIGV4aXN0ZSBhIHRheGEgZGUgSVZBIGRlIHtpdmF9ICUiKQo%3D&nome=preco_com_iva.py){.app-python target="_blank"}
 :::
 ::: {.column width="42%" .texto-passo}
 Exemplo das Aprendizagens Essenciais de MACS (10.º ano), adaptado.

@@ -286,10 +286,10 @@ ci = 300        # capital inicial
 r = 0.03        # taxa de juro anual
 n = 10          # número de meses
 cf = ci * (1 + r / 12) ** n
-print("Ao fim de", n, "meses:", round(cf, 2), "€")
+print(f"Ao fim de {n} meses: {cf:.2f} €")
 ```
 
-[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyBjYXBpdGFsaXphw6fDo28gbWVuc2FsOiBjYXBpdGFsIGFvIGZpbSBkZSBuIG1lc2VzCmNpID0gMzAwICAgICAgICAjIGNhcGl0YWwgaW5pY2lhbApyID0gMC4wMyAgICAgICAgIyB0YXhhIGRlIGp1cm8gYW51YWwKbiA9IDEwICAgICAgICAgICMgbsO6bWVybyBkZSBtZXNlcwpjZiA9IGNpICogKDEgKyByIC8gMTIpICoqIG4KcHJpbnQoIkFvIGZpbSBkZSIsIG4sICJtZXNlczoiLCByb3VuZChjZiwgMiksICLigqwiKQo%3D&nome=capitalizacao_mensal.py){.app-python target="_blank"}
+[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyBjYXBpdGFsaXphw6fDo28gbWVuc2FsOiBjYXBpdGFsIGFvIGZpbSBkZSBuIG1lc2VzCmNpID0gMzAwICAgICAgICAjIGNhcGl0YWwgaW5pY2lhbApyID0gMC4wMyAgICAgICAgIyB0YXhhIGRlIGp1cm8gYW51YWwKbiA9IDEwICAgICAgICAgICMgbsO6bWVybyBkZSBtZXNlcwpjZiA9IGNpICogKDEgKyByIC8gMTIpICoqIG4KcHJpbnQoZiJBbyBmaW0gZGUge259IG1lc2VzOiB7Y2Y6LjJmfSDigqwiKQo%3D&nome=capitalizacao_mensal.py){.app-python target="_blank"}
 
 ::: {.texto-passo}
 Exemplo das Aprendizagens Essenciais de MACS (10.º ano), adaptado.
@@ -312,7 +312,7 @@ if op == 1:
     n = int(input("Anos? "))
     for i in range(1, n + 1):
         c = ci * (1 + r / 100) ** i
-        print("C({}) = {:.2f} €".format(i, c))
+        print(f"C({i}) = {c:.2f} €")
 elif op == 2:
     cf = float(input("Capital pretendido? "))
     c = ci
@@ -320,12 +320,12 @@ elif op == 2:
     while c < cf:
         c = c * (1 + r / 100)
         anos = anos + 1
-    print("São precisos", anos, "anos:", round(c, 2), "€")
+    print(f"São precisos {anos} anos: {c:.2f} €")
 else:
     print("Opção inválida")
 ```
 
-[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyBqdXJvcyBjb21wb3N0b3M6IGNhcGl0YWwgYW5vIGEgYW5vIG91IHRlbXBvCnByaW50KCIxIC0gQ2FwaXRhbCBmaW5hbCwgYW5vIGEgYW5vIikKcHJpbnQoIjIgLSBUZW1wbyBwYXJhIGNoZWdhciBhIHVtIGNhcGl0YWwiKQpvcCA9IGludChpbnB1dCgiT3DDp8Ojbz8gIikpCmNpID0gZmxvYXQoaW5wdXQoIkNhcGl0YWwgaW5pY2lhbD8gIikpCnIgPSBmbG9hdChpbnB1dCgiVGF4YSBhbnVhbCAoJSk%2FICIpKQppZiBvcCA9PSAxOgogICAgbiA9IGludChpbnB1dCgiQW5vcz8gIikpCiAgICBmb3IgaSBpbiByYW5nZSgxLCBuICsgMSk6CiAgICAgICAgYyA9IGNpICogKDEgKyByIC8gMTAwKSAqKiBpCiAgICAgICAgcHJpbnQoIkMoe30pID0gezouMmZ9IOKCrCIuZm9ybWF0KGksIGMpKQplbGlmIG9wID09IDI6CiAgICBjZiA9IGZsb2F0KGlucHV0KCJDYXBpdGFsIHByZXRlbmRpZG8%2FICIpKQogICAgYyA9IGNpCiAgICBhbm9zID0gMAogICAgd2hpbGUgYyA8IGNmOgogICAgICAgIGMgPSBjICogKDEgKyByIC8gMTAwKQogICAgICAgIGFub3MgPSBhbm9zICsgMQogICAgcHJpbnQoIlPDo28gcHJlY2lzb3MiLCBhbm9zLCAiYW5vczoiLCByb3VuZChjLCAyKSwgIuKCrCIpCmVsc2U6CiAgICBwcmludCgiT3DDp8OjbyBpbnbDoWxpZGEiKQo%3D&nome=juros.py){.app-python target="_blank"}
+[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyBqdXJvcyBjb21wb3N0b3M6IGNhcGl0YWwgYW5vIGEgYW5vIG91IHRlbXBvCnByaW50KCIxIC0gQ2FwaXRhbCBmaW5hbCwgYW5vIGEgYW5vIikKcHJpbnQoIjIgLSBUZW1wbyBwYXJhIGNoZWdhciBhIHVtIGNhcGl0YWwiKQpvcCA9IGludChpbnB1dCgiT3DDp8Ojbz8gIikpCmNpID0gZmxvYXQoaW5wdXQoIkNhcGl0YWwgaW5pY2lhbD8gIikpCnIgPSBmbG9hdChpbnB1dCgiVGF4YSBhbnVhbCAoJSk%2FICIpKQppZiBvcCA9PSAxOgogICAgbiA9IGludChpbnB1dCgiQW5vcz8gIikpCiAgICBmb3IgaSBpbiByYW5nZSgxLCBuICsgMSk6CiAgICAgICAgYyA9IGNpICogKDEgKyByIC8gMTAwKSAqKiBpCiAgICAgICAgcHJpbnQoZiJDKHtpfSkgPSB7YzouMmZ9IOKCrCIpCmVsaWYgb3AgPT0gMjoKICAgIGNmID0gZmxvYXQoaW5wdXQoIkNhcGl0YWwgcHJldGVuZGlkbz8gIikpCiAgICBjID0gY2kKICAgIGFub3MgPSAwCiAgICB3aGlsZSBjIDwgY2Y6CiAgICAgICAgYyA9IGMgKiAoMSArIHIgLyAxMDApCiAgICAgICAgYW5vcyA9IGFub3MgKyAxCiAgICBwcmludChmIlPDo28gcHJlY2lzb3Mge2Fub3N9IGFub3M6IHtjOi4yZn0g4oKsIikKZWxzZToKICAgIHByaW50KCJPcMOnw6NvIGludsOhbGlkYSIpCg%3D%3D&nome=juros.py){.app-python target="_blank"}
 
 ::: {.texto-passo}
 `for`: sabe-se quantas vezes; `while`: não se sabe. Opção 2 com 1000, 3 e 1200 dá **7 anos**.
