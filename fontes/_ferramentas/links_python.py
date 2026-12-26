@@ -30,8 +30,9 @@ for ficheiro, nome in FONTES.items():
     s = f.read_text()
     def sub(m):
         codigo = m.group(2) + "\n"
+        outro = re.search(r'nome="([^"]+)"', m.group(1))   # {.python nome="juros.py"}: nome próprio para esse bloco
         return (m.group(1) + m.group(2) + m.group(3) +
-                f'\n[▶ Abrir e correr na app Python]({link(codigo, nome)}){{.app-python target="_blank"}}\n')
+                f'\n[▶ Abrir e correr na app Python]({link(codigo, outro.group(1) if outro else nome)}){{.app-python target="_blank"}}\n')
     novo, n = BLOCO.subn(sub, s)
     f.write_text(novo)
     print(f"{ficheiro}: {n} bloco(s)")

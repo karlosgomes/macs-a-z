@@ -276,30 +276,60 @@ Só ao fim de **7 anos**. Como na folha de cálculo: ano a ano, até passar o ob
 :::
 :::
 
-## Em Python: a capitalização mensal
+## Em Python: capital final e tempo
 
 ::: {.columns}
-::: {.column width="58%"}
+::: {.column width="44%" .codigo-longo}
 ```{.python}
-# capital final com capitalização mensal ao fim de n meses
+# capitalização mensal: capital ao fim de n meses
 ci = 300        # capital inicial
 r = 0.03        # taxa de juro anual
 n = 10          # número de meses
 cf = ci * (1 + r / 12) ** n
-print("O valor final ao fim de", n, "meses é", round(cf, 2), "€")
+print("Ao fim de", n, "meses:", round(cf, 2), "€")
 ```
 
-[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyBjYXBpdGFsIGZpbmFsIGNvbSBjYXBpdGFsaXphw6fDo28gbWVuc2FsIGFvIGZpbSBkZSBuIG1lc2VzCmNpID0gMzAwICAgICAgICAjIGNhcGl0YWwgaW5pY2lhbApyID0gMC4wMyAgICAgICAgIyB0YXhhIGRlIGp1cm8gYW51YWwKbiA9IDEwICAgICAgICAgICMgbsO6bWVybyBkZSBtZXNlcwpjZiA9IGNpICogKDEgKyByIC8gMTIpICoqIG4KcHJpbnQoIk8gdmFsb3IgZmluYWwgYW8gZmltIGRlIiwgbiwgIm1lc2VzIMOpIiwgcm91bmQoY2YsIDIpLCAi4oKsIikK&nome=capitalizacao_mensal.py){.app-python target="_blank"}
-:::
-::: {.column width="42%" .texto-passo}
+[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyBjYXBpdGFsaXphw6fDo28gbWVuc2FsOiBjYXBpdGFsIGFvIGZpbSBkZSBuIG1lc2VzCmNpID0gMzAwICAgICAgICAjIGNhcGl0YWwgaW5pY2lhbApyID0gMC4wMyAgICAgICAgIyB0YXhhIGRlIGp1cm8gYW51YWwKbiA9IDEwICAgICAgICAgICMgbsO6bWVybyBkZSBtZXNlcwpjZiA9IGNpICogKDEgKyByIC8gMTIpICoqIG4KcHJpbnQoIkFvIGZpbSBkZSIsIG4sICJtZXNlczoiLCByb3VuZChjZiwgMiksICLigqwiKQo%3D&nome=capitalizacao_mensal.py){.app-python target="_blank"}
+
+::: {.texto-passo}
 Exemplo das Aprendizagens Essenciais de MACS (10.º ano), adaptado.
 
 ::: {.fragment}
 `r / 12` é a taxa de cada mês e `** n` eleva a $n$: é a fórmula $C\times\left(1+\frac{i}{k}\right)^{k n}$ com $k = 12$.
 :::
-
+:::
+:::
+::: {.column width="56%" .codigo-longo}
 ::: {.fragment}
-**Experimenta mudar o programa:** usa um ciclo `for` para escrever o capital **mês a mês**, ou descobre ao fim de quantos meses os 300 € passam dos 310 €.
+```{.python nome="juros.py"}
+# juros compostos: capital ano a ano ou tempo
+print("1 - Capital final, ano a ano")
+print("2 - Tempo para chegar a um capital")
+op = int(input("Opção? "))
+ci = float(input("Capital inicial? "))
+r = float(input("Taxa anual (%)? "))
+if op == 1:
+    n = int(input("Anos? "))
+    for i in range(1, n + 1):
+        c = ci * (1 + r / 100) ** i
+        print("C({}) = {:.2f} €".format(i, c))
+elif op == 2:
+    cf = float(input("Capital pretendido? "))
+    c = ci
+    anos = 0
+    while c < cf:
+        c = c * (1 + r / 100)
+        anos = anos + 1
+    print("São precisos", anos, "anos:", round(c, 2), "€")
+else:
+    print("Opção inválida")
+```
+
+[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyBqdXJvcyBjb21wb3N0b3M6IGNhcGl0YWwgYW5vIGEgYW5vIG91IHRlbXBvCnByaW50KCIxIC0gQ2FwaXRhbCBmaW5hbCwgYW5vIGEgYW5vIikKcHJpbnQoIjIgLSBUZW1wbyBwYXJhIGNoZWdhciBhIHVtIGNhcGl0YWwiKQpvcCA9IGludChpbnB1dCgiT3DDp8Ojbz8gIikpCmNpID0gZmxvYXQoaW5wdXQoIkNhcGl0YWwgaW5pY2lhbD8gIikpCnIgPSBmbG9hdChpbnB1dCgiVGF4YSBhbnVhbCAoJSk%2FICIpKQppZiBvcCA9PSAxOgogICAgbiA9IGludChpbnB1dCgiQW5vcz8gIikpCiAgICBmb3IgaSBpbiByYW5nZSgxLCBuICsgMSk6CiAgICAgICAgYyA9IGNpICogKDEgKyByIC8gMTAwKSAqKiBpCiAgICAgICAgcHJpbnQoIkMoe30pID0gezouMmZ9IOKCrCIuZm9ybWF0KGksIGMpKQplbGlmIG9wID09IDI6CiAgICBjZiA9IGZsb2F0KGlucHV0KCJDYXBpdGFsIHByZXRlbmRpZG8%2FICIpKQogICAgYyA9IGNpCiAgICBhbm9zID0gMAogICAgd2hpbGUgYyA8IGNmOgogICAgICAgIGMgPSBjICogKDEgKyByIC8gMTAwKQogICAgICAgIGFub3MgPSBhbm9zICsgMQogICAgcHJpbnQoIlPDo28gcHJlY2lzb3MiLCBhbm9zLCAiYW5vczoiLCByb3VuZChjLCAyKSwgIuKCrCIpCmVsc2U6CiAgICBwcmludCgiT3DDp8OjbyBpbnbDoWxpZGEiKQo%3D&nome=juros.py){.app-python target="_blank"}
+
+::: {.texto-passo}
+`for`: sabe-se quantas vezes; `while`: não se sabe. Opção 2 com 1000, 3 e 1200 dá **7 anos**.
+:::
 :::
 :::
 :::

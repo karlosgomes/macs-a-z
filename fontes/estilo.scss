@@ -295,3 +295,4 @@ $p1: $azul; $p2: $vermelho; $p3: $laranja; $p4: $violeta;
 .reveal table.tab-passos.tab-larga td:first-child { text-align: left; font-weight: 700; }
 .reveal table.tab-passos.compacta { font-size: 22px; margin-top: 16px; }
 .reveal table.tab-passos.compacta th, .reveal table.tab-passos.compacta td { padding: 4px 9px; }
+.reveal .codigo-longo pre code { max-height: none; }   // programas compridos sem barra de deslocamento (3.2 Juros)
