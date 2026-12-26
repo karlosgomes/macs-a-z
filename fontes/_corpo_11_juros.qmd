@@ -126,6 +126,7 @@ viewof j0n = Inputs.range([1, 40], {value: 30, step: 1, label: "Anos"})
 j0F = x => x.toLocaleString("pt-PT", {minimumFractionDigits: 2, maximumFractionDigits: 2})
 j0S = n => j0C * (1 + n * j0i / 100)
 j0K = n => j0C * (1 + j0i / 100) ** n
+j0Ult = f => { let n = j0n; while (n > 0 && f(n) > 10000) n--; return n }   // último ano que cabe no gráfico
 html`<div style="font-size:24px">
 <p style="margin:.3em 0; color:#1d4ed8">Simples: <b>${j0F(j0S(j0n))} €</b></p>
 <p style="margin:.3em 0; color:#ea580c">Composto: <b>${j0F(j0K(j0n))} €</b></p>
@@ -142,14 +143,14 @@ No 1.º ano dão o mesmo; depois, o **composto ganha sempre**, e a diferença au
 //| echo: false
 Plot.plot({
   width: 960, height: 560, marginTop: 30, marginLeft: 80, marginRight: 140, marginBottom: 50, style: {fontSize: "20px"},
-  x: {label: "anos →", domain: [0, j0n]}, y: {tickFormat: fmtPT, label: "↑ capital (€)", grid: true, domain: [0, j0K(j0n) * 1.05]},
+  x: {label: "anos →", domain: [0, 40]}, y: {tickFormat: fmtPT, label: "↑ capital (€)", grid: true, domain: [0, 10000]},   // eixos fixos (pedido do utilizador, 2026-12-26)
   marks: [
-    Plot.line(d3.range(0, j0n + 1), {x: d => d, y: j0S, stroke: "#1d4ed8", strokeWidth: 3}),
-    Plot.dot(d3.range(0, j0n + 1), {x: d => d, y: j0S, fill: "#1d4ed8", r: j0n > 20 ? 3 : 5}),
-    Plot.line(d3.range(0, j0n + 1), {x: d => d, y: j0K, stroke: "#ea580c", strokeWidth: 3}),
-    Plot.dot(d3.range(0, j0n + 1), {x: d => d, y: j0K, fill: "#ea580c", r: j0n > 20 ? 3 : 5}),
-    Plot.text([j0n], {x: d => d, y: j0S, text: () => "simples", dx: 10, textAnchor: "start", fill: "#1d4ed8", fontSize: 22, fontWeight: 700}),
-    Plot.text([j0n], {x: d => d, y: j0K, text: () => "composto", dx: 10, textAnchor: "start", fill: "#ea580c", fontSize: 22, fontWeight: 700})
+    Plot.line(d3.range(0, j0n + 1), {x: d => d, y: j0S, clip: true, stroke: "#1d4ed8", strokeWidth: 3}),
+    Plot.dot(d3.range(0, j0n + 1), {x: d => d, y: j0S, clip: true, fill: "#1d4ed8", r: j0n > 20 ? 3 : 5}),
+    Plot.line(d3.range(0, j0n + 1), {x: d => d, y: j0K, clip: true, stroke: "#ea580c", strokeWidth: 3}),
+    Plot.dot(d3.range(0, j0n + 1), {x: d => d, y: j0K, clip: true, fill: "#ea580c", r: j0n > 20 ? 3 : 5}),
+    Plot.text([j0Ult(j0S)], {x: d => d, y: j0S, text: () => "simples", dx: 10, textAnchor: "start", fill: "#1d4ed8", fontSize: 22, fontWeight: 700}),
+    Plot.text([j0Ult(j0K)], {x: d => d, y: j0K, text: () => "composto", dx: 10, textAnchor: "start", fill: "#ea580c", fontSize: 22, fontWeight: 700})
   ]
 })
 ```
