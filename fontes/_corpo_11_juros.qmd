@@ -189,6 +189,54 @@ Com a mesma taxa anual, **quanto mais vezes se pagam os juros, mais capital** no
 :::
 :::
 
+## Explora: muda o $k$
+
+::: {.columns}
+::: {.column width="40%" .texto-passo}
+**1000 €** em juro composto. Escolhe a taxa anual, os anos e de quanto em quanto tempo se pagam os juros.
+
+```{ojs}
+//| echo: false
+viewof jkI = Inputs.range([1, 10], {value: 6, step: 0.5, label: "Taxa anual (%)"})
+viewof jkN = Inputs.range([1, 10], {value: 10, step: 1, label: "Anos"})
+viewof jkK = Inputs.radio(new Map([["anual", 1], ["semestral", 2], ["trimestral", 4], ["mensal", 12], ["diária", 365]]), {value: 1, label: "Juros"})
+```
+
+```{ojs}
+//| echo: false
+jkLinhas = [[1, "anual"], [2, "semestral"], [4, "trimestral"], [12, "mensal"], [365, "diária"]]
+jkCor = new Map([[1, "#1d4ed8"], [2, "#16a34a"], [4, "#7c3aed"], [12, "#ea580c"], [365, "#dc2626"]])
+jkFinal = k => 1000 * (1 + jkI / 100 / k) ** (k * jkN)
+jkF = x => x.toLocaleString("pt-PT", {minimumFractionDigits: 2, maximumFractionDigits: 2})
+jkTaxa = k => (jkI / k).toLocaleString("pt-PT", {maximumFractionDigits: 4}) + " %"
+html`<table class="tab-passos compacta">
+<thead><tr><th>juros</th><th>k</th><th>taxa</th><th>períodos</th><th>no fim</th></tr></thead>
+<tbody>${jkLinhas.map(([k, nome]) => html`<tr style="${k === jkK ? `background:#eff6ff; font-weight:700; color:${jkCor.get(k)}` : "color:#64748b"}">
+<td>${nome}</td><td>${k}</td><td>${jkTaxa(k)}</td><td>${k * jkN}</td><td>${jkF(jkFinal(k))} €</td></tr>`)}</tbody></table>`
+```
+:::
+::: {.column width="60%"}
+```{ojs}
+//| echo: false
+jkPassos = k => d3.range(0, k * jkN + 1).map(j => ({t: j / k, c: 1000 * (1 + jkI / 100 / k) ** j}))
+Plot.plot({
+  width: 880, height: 470, marginTop: 30, marginLeft: 80, marginRight: 90, marginBottom: 50, style: {fontSize: "20px"},
+  x: {label: "anos →", domain: [0, 10]}, y: {tickFormat: fmtPT, label: "↑ capital (€)", domain: [1000, 2800], grid: true},   // eixos fixos
+  marks: [
+    ...jkLinhas.filter(([k]) => k !== jkK).map(([k]) => Plot.line(jkPassos(k), {x: "t", y: "c", curve: "step-after", stroke: jkCor.get(k), strokeOpacity: 0.25, strokeWidth: 2})),
+    Plot.line(jkPassos(jkK), {x: "t", y: "c", curve: "step-after", stroke: jkCor.get(jkK), strokeWidth: 4}),
+    Plot.dot([jkN], {x: d => d, y: () => jkFinal(jkK), r: 8, fill: jkCor.get(jkK)}),
+    Plot.text([jkN], {x: d => d, y: () => jkFinal(jkK), text: () => `${jkF(jkFinal(jkK))} €`, dy: -20, fill: jkCor.get(jkK), fontSize: 22, fontWeight: 700})
+  ]
+})
+```
+
+::: {.destaque .teal .fragment}
+Cada degrau é um pagamento de juros: com mais pagamentos, degraus mais pequenos e mais frequentes, e um pouco mais de capital no fim.
+:::
+:::
+:::
+
 ## Ao contrário: quanto depositar? quanto tempo?
 
 ::: {.columns}
