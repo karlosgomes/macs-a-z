@@ -1,11 +1,41 @@
-# O percurso do IVA {#iva .capitulo data-rotulo="3.2 · Resumo"}
+# Percentagens e o percurso do IVA {#iva .capitulo data-rotulo="3.1 · Resumo"}
 
-<!-- Escrito à mão (sem gerador). Capítulo 3 · Modelos Matemáticos em Finanças, 3.2 (2026-12-25, pedido do utilizador:
+<!-- Escrito à mão (sem gerador). Capítulo 3 · Modelos Matemáticos em Finanças, 3.1 (era a 3.2 até 2026-12-26; 2026-12-25, pedido do utilizador:
      «slides que mostrem o percurso do IVA desde o fabrico de um produto até à venda final»).
      Exemplo: uma mesa de madeira, serração → fábrica → armazenista → loja → consumidor, IVA a 23 %.
      Preços sem IVA 100, 300, 400, 600 €; IVA 23, 69, 92, 138 €; entregas 23, 46, 23, 46 € (soma 138 €).
      Fragmentos com data-fragment-index: um clique por cada valor que entra.
-     Células Observable com prefixo iv… (o runtime é um só para o livro inteiro); fmtPT vem da 3.1. -->
+     Células Observable com prefixo iv… (o runtime é um só para o livro inteiro); fmtPT vem dos tarifários (o runtime é um só, a ordem não importa).
+     Os diapositivos «Percentagens» e «Em Python: o preço com IVA» vieram dos tarifários (2026-12-26). -->
+
+## Percentagens: descontos, aumentos e IVA
+
+::: {.columns}
+::: {.column width="50%" .texto-passo}
+::: {.cartao .verde}
+[⬇️ Desconto de $p\,\%$]{.tcartao}
+multiplica-se por $1 - \frac{p}{100}$. Exemplo: 15 % de desconto em 80 € → $80\times 0{,}85 = 68$ €.
+:::
+::: {.cartao .coral .fragment}
+[⬆️ Aumento de $p\,\%$ (IVA, taxas, juros)]{.tcartao}
+multiplica-se por $1 + \frac{p}{100}$. Exemplo: IVA a 23 % sobre 50 € → $50\times 1{,}23 = 61{,}50$ €.
+:::
+:::
+::: {.column width="50%" .texto-passo}
+::: {.fragment}
+**Que desconto foi feito?** Um artigo de 80 € passou a 68 €:
+$$\frac{80 - 68}{80} = 0{,}15 = 15\,\%$$
+:::
+
+::: {.destaque .coral .fragment}
+**Descontos seguidos não se somam:** 20 % e depois mais 10 % dá $0{,}80\times 0{,}90 = 0{,}72$, ou seja, **28 %** de desconto (e não 30 %).
+:::
+
+::: {.destaque .teal .fragment}
+**Preço sem IVA:** se o preço final é 61,50 € com IVA a 23 %, o preço base é $61{,}50 : 1{,}23 = 50$ €.
+:::
+:::
+:::
 
 ## O que é o IVA?
 
@@ -169,6 +199,36 @@ html`<div style="font-size:24px; margin-top:.3em">
 :::
 :::
 
+## Em Python: o preço com IVA
+
+::: {.columns}
+::: {.column width="58%"}
+```{.python}
+# preço com IVA a partir do preço base
+p = float(input("Qual é o preço base do artigo? "))
+iva = int(input("Taxa de IVA (6, 13 ou 23)? "))
+if iva == 6 or iva == 13 or iva == 23:
+    pf = p * (1 + iva / 100)
+    print("Preço com IVA:", round(pf, 2), "€")
+else:
+    print("Não existe a taxa de IVA de", iva, "%")
+```
+
+[▶ Abrir e correr na app Python](https://karlosgomes.github.io/apps-matematica/python/#codigo=IyBwcmXDp28gY29tIElWQSBhIHBhcnRpciBkbyBwcmXDp28gYmFzZQpwID0gZmxvYXQoaW5wdXQoIlF1YWwgw6kgbyBwcmXDp28gYmFzZSBkbyBhcnRpZ28%2FICIpKQppdmEgPSBpbnQoaW5wdXQoIlRheGEgZGUgSVZBICg2LCAxMyBvdSAyMyk%2FICIpKQppZiBpdmEgPT0gNiBvciBpdmEgPT0gMTMgb3IgaXZhID09IDIzOgogICAgcGYgPSBwICogKDEgKyBpdmEgLyAxMDApCiAgICBwcmludCgiUHJlw6dvIGNvbSBJVkE6Iiwgcm91bmQocGYsIDIpLCAi4oKsIikKZWxzZToKICAgIHByaW50KCJOw6NvIGV4aXN0ZSBhIHRheGEgZGUgSVZBIGRlIiwgaXZhLCAiJSIpCg%3D%3D&nome=preco_com_iva.py){.app-python target="_blank"}
+:::
+::: {.column width="42%" .texto-passo}
+Exemplo das Aprendizagens Essenciais de MACS (10.º ano), adaptado.
+
+::: {.fragment}
+Em Portugal continental, as taxas de IVA são **6 %** (reduzida), **13 %** (intermédia) e **23 %** (normal).
+:::
+
+::: {.fragment}
+**Experimenta mudar o programa:** em vez do preço base, pede o **preço final** e calcula o preço sem IVA (divide por $1 + \frac{\text{iva}}{100}$).
+:::
+:::
+:::
+
 ## Em resumo
 
 ::: {.columns}
@@ -195,7 +255,7 @@ o Estado recebeu, somando as prestações, o IVA do preço final.
 :::
 
 
-# O percurso do IVA — Problemas {#iva-problemas .lista-problemas .problemas-az}
+# Percentagens e o percurso do IVA — Problemas {#iva-problemas .lista-problemas .problemas-az}
 
 <!-- Itens de exame da compilação …/MACS/2024_25/10CLH1/Modelos_Financeiros/modelos_financeiros.pdf (2026-12-25, escolhidos pelo utilizador).
      Soluções verificadas em Python: P1 taxa 6 %; P2 Paga Menos 353,41 €, Sempre a Poupar 351,88 €; P3 Portugal 33 518,73 €, estrangeiro 33 081,28 €.

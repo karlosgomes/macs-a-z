@@ -16,7 +16,9 @@ O MACS A...Z é uma só apresentação Reveal.js, feita com Quarto (1.9), organi
                   2.4 Último a Diminuir    · Resumo → Problemas
                   Síntese: os quatro métodos (#sintese-c)
        → Capítulo 3 · Modelos Matemáticos em Finanças
-                  3.1 Comparar propostas e tarifários · Resumo → Problemas (#tar)
+                  3.1 Percentagens e o percurso do IVA · Resumo → Problemas (#iva)
+                  3.2 Juros simples e compostos (por fazer)
+                  3.3 Comparar propostas e tarifários · Resumo → Problemas (#tar; rótulo «3.2» até haver os juros)
 ```
 
 - **Navegação:** **→** passa de secção em secção e **↓** desce dentro de cada secção (`navigation-mode: vertical`). Cada diapositivo tem um link de regresso: «↩ índice» nos resumos e nas aberturas, «↩ problemas» nos problemas.
@@ -34,8 +36,8 @@ O MACS A...Z é uma só apresentação Reveal.js, feita com Quarto (1.9), organi
 | `_fonte_marcadores/_03_marcadores_modelo.qmd` + `linhas.py` | Modelo e gerador dos marcadores (`{{L:linha}}`, `{{S:caso:estados}}`) |
 | `_fonte_licitacoes/problemas_anteriores.qmd` | Problemas que saíram das licitações quando entraram os itens de exame |
 | `_fonte_continuo/_04_valor_modelo.qmd`, `_05_divisor_selecionador_modelo.qmd`, `_06_divisor_unico_modelo.qmd`, `_07_selecionador_unico_modelo.qmd`, `_08_ultimo_a_diminuir_modelo.qmd` + `figuras.py` | Capítulo 2 (caso contínuo): `figuras.py` desenha as figuras em SVG (bolos em setores com `bolo()`, sandwiches, terrenos e parques em faixas com `barra()`), troca cada linha `{{F:nome}}` do modelo pela figura e escreve os `_corpo_04_…`, `_corpo_05_…`, `_corpo_06_…qmd` (**gerados, não editar**). Também desenha o terreno (`terreno()`) e verifica as declarações e distribuições do Divisor Único (`declara`, `distribuicoes`). As contas dos problemas estão lá, em frações, com `assert` |
-| `_corpo_09_tarifarios.qmd` | Capítulo 3, 3.1 Comparar propostas e tarifários: **escrito à mão** (sem gerador; lista com `.problemas-az`, letra dos problemas do Matemática A...Z), com células Observable (Explora) |
-| `_corpo_10_iva.qmd` | Capítulo 3, 3.2 O percurso do IVA: **escrito à mão** (sem gerador), resumo (mesa de madeira da serração ao consumidor, valor acrescentado, Explora) e 3 problemas de exame (eletricidade 2024, compras online 2019, automóvel do Ivo 2015). |
+| `_corpo_09_tarifarios.qmd` | Capítulo 3, Comparar propostas e tarifários (3.2 agora, 3.3 quando houver os juros): **escrito à mão** (sem gerador; lista com `.problemas-az`, letra dos problemas do Matemática A...Z), com células Observable (Explora) |
+| `_corpo_10_iva.qmd` | Capítulo 3, 3.1 Percentagens e o percurso do IVA: **escrito à mão** (sem gerador), resumo (percentagens, Python do IVA, mesa de madeira da serração ao consumidor, valor acrescentado, Explora) e 3 problemas de exame (eletricidade 2024, compras online 2019, automóvel do Ivo 2015). |
 | `_sintese.qmd` | Quadro final: os três métodos do caso discreto |
 | `_sintese_continuo.qmd` | Quadro final do Capítulo 2 (os quatro métodos) e «Como reconhecer o método num enunciado» (escrito à mão, sem gerador) |
 | `_quarto.yml`, `estilo.scss` | Configuração e tema (estilo «clean» do Matemática A...Z) |
